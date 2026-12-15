@@ -1,8 +1,39 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="identidade-visual/marca/prospect-ai-horizontal-assinatura-negativa.svg">
+    <img src="identidade-visual/marca/prospect-ai-horizontal-assinatura.svg" alt="Prospect AI, por DevSpace Web" width="360">
+  </picture>
+</p>
+
 # DevSpace Prospect AI
 
 Painel web da DevSpace Web para organizar, preparar e acompanhar a prospecção comercial. A planilha Google Sheets é a fonte oficial dos dados; o painel prepara a mensagem e abre o WhatsApp (`wa.me`) com o texto pronto. Nada é enviado automaticamente: o usuário revisa e envia.
 
 > A ferramenta organiza, prepara e acompanha. O usuário decide, envia as mensagens e conduz as negociações.
+
+## Telas
+
+Layout aprovado do painel (Proposta E, revisão 2). São protótipos: os nomes de empresas, contatos e telefones são fictícios.
+
+### Painel
+Resultado da prospecção: contatadas, em andamento, negociação, clientes e conversão, atividade por dia, funil entre etapas e empresas por cidade.
+
+<img src="docs/assets/telas/painel.png" alt="Tela Painel com indicadores, gráfico de atividade, funil e mapa por cidade" width="100%">
+
+### Em andamento
+Todas as prospecções ativas, ordenadas pelo prazo de retorno: atrasadas, vencem hoje e próximos dias.
+
+<img src="docs/assets/telas/em-andamento.png" alt="Tela Em andamento com a lista de prospecções por prazo" width="100%">
+
+### Detalhe da empresa
+Painel lateral com a próxima ação, a mensagem pronta e o botão "Registrar e abrir WhatsApp", que grava na planilha antes de abrir a conversa.
+
+<img src="docs/assets/telas/detalhe-empresa.png" alt="Painel lateral com o detalhe da empresa e a próxima ação" width="100%">
+
+### Empresas
+A base de leads da planilha, com abas por situação, filtros e seleção para envio em lote.
+
+<img src="docs/assets/telas/empresas.png" alt="Tela Empresas com a lista de leads, filtros e seleção em lote" width="100%">
 
 ## Estado atual
 
