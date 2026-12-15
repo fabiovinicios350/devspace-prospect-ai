@@ -3,7 +3,7 @@
 > **Responsável por:** stack, componentes, fluxos técnicos, segurança, telas e estrutura do repositório.
 > **Não cobre:** regras de negócio (BUSINESS_RULES.md), colunas (SPREADSHEET_SCHEMA.md), detalhes de API externa (INTEGRATIONS.md).
 >
-> Última revisão: 14/12/2026. A arquitetura anterior (NestJS, PostgreSQL, Redis, BullMQ, quatro engines, n8n) foi superada e está em `archive/2026-12-14-plano-cloud-api/`.
+> Última revisão: 15/12/2026 (telas e interface alinhadas à R22). A arquitetura anterior (NestJS, PostgreSQL, Redis, BullMQ, quatro engines, n8n) foi superada e está em `archive/2026-12-14-plano-cloud-api/`.
 
 ## 1. Visão geral [APROVADO]
 
@@ -54,16 +54,20 @@ As regras do fluxo ficam no backend, puras e testáveis sem a planilha. O fronte
 
 Na fila em lote, cada "Próxima" repete os passos 1 a 4 para a empresa seguinte.
 
-## 5. Telas [APROVADO como estrutura; visual a validar antes de implementar]
+## 5. Telas [APROVADO, R22: Proposta E rev. 2]
 
-| Tela | Conteúdo |
-| --- | --- |
-| Dashboard | Lista "Hoje" no topo; cartões de andamento; funil entre etapas com perdas; taxas de conversão com o número de base; ritmo de abordagens por semana; conversão e quantidade por grupo de segmento, cidade e solução recomendada; faixa "Base" (empresas, sem site, site com problemas, pontuação ≥ 60, pontuação média). Filtros de período e lote |
-| Prospecções | Lista com busca e filtros (status, cidade, bairro, grupo e segmento, pontuação, solução, presença digital, lote, tem número de WhatsApp, não contatar, data do próximo contato); visualizações prontas: Começar por aqui (não abordadas com pontuação ≥ 60), Precisam de novo contato, Sem resposta após lembrete, Em negociação, Futuros clientes, Sem número de WhatsApp; seleção múltipla para a fila em lote |
-| Acompanhamento | Agenda por data do próximo contato: atrasados, hoje, próximos 7 dias, depois |
-| Detalhe (painel lateral) | Cabeçalho (status, dias no processo, pontuação, botão principal); contato atual e anteriores; análise da empresa (colunas S a AH); estratégia do segmento; linha do tempo do Histórico com Desfazer |
+Menu com três telas: **Painel**, **Em andamento** e **Empresas**. O detalhe da empresa abre em painel lateral, por cima da tela atual. Não há tela de Histórico: o histórico de cada empresa aparece no painel lateral e tudo continua registrado na aba Histórico de Prospecção. Referência visual: Figma do projeto (páginas "Design System" e "Telas desktop") e `layout-propostas/proposta-e-revisao-2.html`.
 
-Requisitos de interface: responsivo (uso no celular), estados de carregamento, sucesso, erro e vazio, poucos cliques, acessibilidade, componentes reutilizáveis. Indicadores só com dados reais. Identidade visual e tema: **[APROVADO, R21]** ver seção 9.
+| Tela | Papel | Conteúdo |
+| --- | --- | --- |
+| Painel | Resultado | Filtros de período, cidade e segmento; cartões com o número e a parte da base (sem comparação com período anterior); gráfico de atividade no padrão LineChart do Tremor; funil da prospecção com a passagem entre etapas; taxa de conversão (Clientes conquistados ÷ Contatadas, sempre com a fração); oportunidades identificadas; empresas por cidade (mapa e tabela; clicar abre Empresas filtrada) |
+| Em andamento | O que fazer | Prospecções ativas (Saudação enviada, Aguardando responsável, Em prospecção, Em negociação e Futuros clientes com data nos próximos 7 dias), ordenadas pelo prazo de retorno (atrasadas, vencem hoje, próximas). Cartões que filtram: Em andamento, Atrasadas, Vencem hoje, Aguardando resposta. Filtros: busca, etapa, prazo, cidade, segmento. "Saudações sugeridas" com a meta de 10 por dia. Ações na linha: botão da etapa, "Respondeu", reagendar, registrar interação, Não interessado |
+| Empresas | Base completa | Lista com busca e filtros (status, cidade, bairro, grupo e segmento, pontuação, solução, presença digital, lote, tem número de WhatsApp, não contatar, prazo de retorno) com contagens nos próprios filtros; visualizações prontas; seleção múltipla para a fila em lote; nova empresa |
+| Detalhe (painel lateral) | Uma empresa | Cabeçalho (status, dias no processo, pontuação, prazo de retorno); próxima ação com o botão da etapa e a mensagem preparada; contato atual e anteriores; análise da empresa (colunas S a AH); estratégia do segmento; linha do tempo do Histórico com Desfazer |
+
+Ainda sem layout aprovado: Login, Fila de lote, modal Não interessado, Nova empresa, Configurações e Ajuda, telas mobile e tema escuro (página "Pendente de aprovação" do Figma).
+
+Requisitos de interface: responsivo (uso no celular), estados de carregamento, sucesso, erro e vazio, poucos cliques, acessibilidade, componentes reutilizáveis. Indicadores só com dados reais.
 
 ## 6. Segurança
 
@@ -90,11 +94,11 @@ Repositório criado em 15/12/2026 (R25). As pastas `apps/web` (front-end) e `app
 
 TypeScript estrito, sem `any` sem justificativa; erros padronizados; testes para regras de fluxo, número, link, datas e Desfazer; nada é declarado testado sem execução.
 
-## 9. Identidade visual [APROVADO, R21]
+## 9. Identidade visual e interface [APROVADO, R21 e R22]
 
-- Conceito “Grade”: símbolo “P” formado por cinco células; a célula ativa, em tangerina, é a próxima ação. Wordmark “Prospect” em IBM Plex Sans SemiBold e “AI” em IBM Plex Mono dentro de uma célula, com peso menor.
-- Marca própria com assinatura “por DevSpace Web” no login, rodapé e materiais.
-- Cores: grafite #16181D (primária), aço #3D4452 (secundária), tangerina #F26B1D (destaque, nunca texto sobre branco), tangerina texto #B9440B, areia #F0EFEC. Temas claro e escuro.
-- Tipografia: IBM Plex Sans (interface e marca) e IBM Plex Mono (IDs, datas e números).
-- Ícones só da Lucide; Tremor só no dashboard. Status com ícone + nome + cor; “Não contatar” com forma própria.
-- Arquivos finais, tokens Tailwind e guia: pasta `identidade-visual/` do projeto (vai para o repositório quando ele existir).
+- Marca (R21): conceito “Grade”, símbolo “P” formado por cinco células com a célula ativa em tangerina. Wordmark “Prospect” em IBM Plex Sans SemiBold e “AI” em IBM Plex Mono. Assinatura “por DevSpace Web” no login, rodapé e materiais. Cores de marca: grafite #16181D, aço #3D4452, tangerina #F26B1D, areia #F0EFEC.
+- Interface (R22): fonte Plus Jakarta Sans; IBM Plex Mono para IDs, datas e números tabulares; IBM Plex só na logo. Escala de laranja de seis tons com função fixa (50, 100, 300, 500, 600, 700); botão principal laranja 600 (#C94F0E) com texto branco; o resto é neutro.
+- Status: selo neutro com a cor só no ícone; em listas densas, só ícone e nome. Cor forte só para Não contatar (vermelho sólido) e prazo atrasado (texto vermelho).
+- Ícones só da Lucide. Gráficos no padrão Tremor, com componentes copiados (o pacote `@tremor/react` não suporta Tailwind v4).
+- Tema claro aprovado; tema escuro e telas mobile estão no Figma aguardando aprovação.
+- Fonte dos valores: página "Design System" do Figma. No código: `identidade-visual/tokens/tokens.css`. Marca: `identidade-visual/marca/` e `identidade-visual/favicon/`.

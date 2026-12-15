@@ -17,7 +17,6 @@
 | 14/12/2026 | R5 | Exatamente 8 status: Não abordado, Saudação enviada, Aguardando responsável, Em prospecção, Em negociação, Cliente conquistado, Futuro cliente, Não interessado. Ramificações são ações | BUSINESS_RULES |
 | 14/12/2026 | R6 | Reaproveitar a aba Base de leads, acrescentando 7 colunas (AM a AS); nova aba Histórico de Prospecção só de inclusão | SPREADSHEET_SCHEMA |
 | 14/12/2026 | R7 | Modelos de mensagem em arquivo versionado no repositório | ARCHITECTURE |
-| 14/12/2026 | R8 | Telas: Dashboard, Prospecções, Acompanhamento, Detalhe lateral | ARCHITECTURE |
 | 14/12/2026 | R9 | O clique em "Registrar e abrir WhatsApp" registra a ação antes de abrir o wa.me; Desfazer disponível. Confirmado de novo às 14h03 | BUSINESS_RULES |
 | 14/12/2026 | R10 | Envio em lote como fila sequencial, uma aba de WhatsApp reaproveitada | BUSINESS_RULES |
 | 14/12/2026 | R11 | Não contatar como coluna própria, fora dos 8 status, bloqueando em qualquer status e pelo número | BUSINESS_RULES |
@@ -54,6 +53,7 @@
 | 14/12/2026 | D12 | E-mail, senha e 2FA | Substituída pelo login Google (R1) |
 | 14/12/2026 | — | Processos API e worker, Policy Gate, nove entidades novas, RLS, 12 estados | Arquitetura descartada (R0) |
 | 14/12/2026 | — | Importação do Sheets para PostgreSQL | Planilha é a fonte oficial (R0) |
+| 14/12/2026 | R8 | Telas: Dashboard, Prospecções, Acompanhamento, Detalhe lateral | Substituída pela R22 em 15/12/2026: Painel, Em andamento e Empresas, com detalhe em painel lateral |
 
 ## 3. Pendências antigas encerradas
 

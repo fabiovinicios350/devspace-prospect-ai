@@ -1,112 +1,167 @@
 /*
- * Prospect AI — tokens da identidade visual (conceito A "Grade", aprovado em 14/12/2026, R21)
- * Fonte única de cores, fontes, raios e sombras. Tailwind CSS v4 lê pelo @theme.
- * Componentes usam só nomes semânticos (bg-surface, text-muted, bg-st-saudacao…), nunca HEX direto.
- * Tema escuro: classe .dark no <html>.
+ * Prospect AI — tokens de interface
+ * Fonte: Figma único do projeto, página "Design System" (coleções "Prospect AI · Cores" e
+ * "Prospect AI · Espaço e raio", estilos de texto e sombras), conforme o layout aprovado (R22, 15/12/2026).
+ * Marca (logo, símbolo, cores de marca) segue a R21; a interface usa Plus Jakarta Sans (R22).
+ * Tailwind CSS v4 lê pelo @theme. Componentes usam só nomes semânticos (bg-surface, text-muted,
+ * text-st-saudacao…), nunca HEX direto.
+ * Tema escuro: classe .dark no <html>. Os valores escuros vêm do modo "Escuro" do Figma e ainda
+ * aguardam aprovação do Fábio; o tema claro é o aprovado.
+ * Revisão: 15/12/2026 (alinhado ao Figma; versão anterior usava IBM Plex Sans, menu escuro e selos coloridos).
  */
 @import "tailwindcss";
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  /* marca (não mudam com o tema) */
+  /* marca (R21, não mudam com o tema) */
   --brand-grafite: #16181D;
   --brand-aco: #3D4452;
-  --brand-tangerina: #F26B1D;      /* símbolo, foco, item ativo. Nunca texto sobre branco (3,0:1) */
-  --brand-tangerina-texto: #B9440B; /* texto e links em destaque sobre branco (5,4:1) */
+  --brand-tangerina: #F26B1D;
   --brand-areia: #F0EFEC;
 
-  /* semânticos — tema claro */
-  --bg: #F7F7F5;
-  --surface: #FFFFFF;
-  --surface-2: #F0EFEC;
-  --ink: #16181D;          /* 16,6:1 sobre --bg */
-  --muted: #5B6068;        /* 6,3:1 sobre --surface */
-  --line: #E3E2DE;
-  --primary: #16181D;
+  /* laranja: seis tons, seis funções (R22) */
+  --laranja-50: #FFF5EE;   /* fundo de linha selecionada e destaque suave */
+  --laranja-100: #FDE7D9;  /* item ativo do menu, avatar, chip de prioridade */
+  --laranja-300: #F59A63;  /* série secundária e mapa */
+  --laranja-500: #F26B1D;  /* marca: símbolo, foco, barra principal. Nunca com texto branco (3,0:1) */
+  --laranja-600: #C94F0E;  /* botão principal com texto branco (4,6:1) */
+  --laranja-700: #B9440B;  /* hover do botão, links e textos em destaque */
+
+  /* neutros */
+  --bg: #F4F4F2;
+  --surface: #FFFFFF;      /* cartões, tabela, menu lateral, painel lateral */
+  --surface-2: #F6F5F3;
+  --ink: #16181D;
+  --ink-2: #3D4452;
+  --muted: #6B7079;
+  --line: #ECEBE8;
+  --badge: #F3F2EF;        /* fundo do selo de status (neutro) */
+  --inverse: #16181D;
+  --on-inverse: #FFFFFF;
+  --scrim: rgb(22 24 29 / 0.40);
+
+  /* ação e feedback */
   --on-primary: #FFFFFF;
-  --accent: #F26B1D;
-  --accent-ink: #B9440B;
   --focus: #F26B1D;
   --danger: #B42318;
-  --side: #16181D;  --side-ink: #ECEDEF;  --side-muted: #9BA1AA;  --side-active: #23272E;
-  --chart-1: #3D4452;  --chart-2: #F26B1D;  --chart-3: #C9CCD1;
+  --danger-bg: #FDECEA;
+  --success: #17703A;
+  --success-bg: #E3F6EA;
 
-  /* status — fundo / texto (contraste AA conferido) */
-  --st-nao-abordado-bg: #F1F3F5;      --st-nao-abordado-fg: #44505C;
-  --st-saudacao-bg: #E6F3FB;          --st-saudacao-fg: #0B5C8A;
-  --st-aguardando-bg: #FDF3DC;        --st-aguardando-fg: #7A4F00;
-  --st-prospeccao-bg: #ECEBFD;        --st-prospeccao-fg: #4338CA;
-  --st-negociacao-bg: #FCE8F4;        --st-negociacao-fg: #A3195B;
-  --st-conquistado-bg: #E3F6EA;       --st-conquistado-fg: #17703A;
-  --st-futuro-bg: #E0F5F3;            --st-futuro-fg: #0F6B63;
-  --st-nao-interessado-bg: #F4ECEA;   --st-nao-interessado-fg: #8F2D22;
-  --st-nao-contatar-bg: #B42318;      --st-nao-contatar-fg: #FFFFFF;
+  /* gráficos: grafite com o laranja destacando a série principal */
+  --chart-1: #F26B1D;
+  --chart-2: #3D4452;
+  --chart-3: #F59A63;
+
+  /* status: cor só no ícone; o selo é neutro (--badge + --ink-2). Não contatar é sólido. */
+  --st-nao-abordado: #44505C;
+  --st-saudacao: #0B5C8A;
+  --st-aguardando: #7A4F00;
+  --st-prospeccao: #4338CA;
+  --st-negociacao: #A3195B;
+  --st-conquistado: #17703A;
+  --st-futuro: #0F6B63;
+  --st-nao-interessado: #8F2D22;
+  --st-nao-contatar: #B42318;      /* fundo sólido com texto e ícone brancos */
 }
 
+/* PENDENTE DE APROVAÇÃO: tema escuro (modo "Escuro" do Figma) */
 .dark {
+  --laranja-50: #2A1A10;
+  --laranja-100: #3A2212;
+  --laranja-300: #B9592A;
+  --laranja-700: #FF9D63;
+
   --bg: #0F1114;
   --surface: #171A1F;
   --surface-2: #1F2329;
   --ink: #ECEDEF;
+  --ink-2: #C4C9D1;
   --muted: #9BA1AA;
   --line: #2A2F36;
-  --primary: #F26B1D;
-  --on-primary: #16181D;   /* 5,8:1 */
-  --accent: #F26B1D;
-  --accent-ink: #FF9D63;
-  --focus: #FF8A47;
-  --danger: #D92D20;
-  --side: #0B0D10;  --side-ink: #ECEDEF;  --side-muted: #8D939C;  --side-active: #1F2329;
-  --chart-1: #8D96A6;  --chart-2: #FF8A47;  --chart-3: #3A404A;
+  --badge: #23272E;
+  --inverse: #ECEDEF;
+  --on-inverse: #16181D;
+  --scrim: rgb(0 0 0 / 0.60);
 
-  --st-nao-abordado-bg: #232A31;      --st-nao-abordado-fg: #B4BEC8;
-  --st-saudacao-bg: #0E2D40;          --st-saudacao-fg: #7CC7F2;
-  --st-aguardando-bg: #3A2A08;        --st-aguardando-fg: #F2C46B;
-  --st-prospeccao-bg: #23214A;        --st-prospeccao-fg: #A9A3FF;
-  --st-negociacao-bg: #3D1530;        --st-negociacao-fg: #F49AC8;
-  --st-conquistado-bg: #12321F;       --st-conquistado-fg: #7DD69C;
-  --st-futuro-bg: #0E302D;            --st-futuro-fg: #6FD3C7;
-  --st-nao-interessado-bg: #3A1A16;   --st-nao-interessado-fg: #F0A196;
+  --focus: #FF8A47;
+  --danger: #F97066;
+  --danger-bg: #3A1A16;
+  --success: #7DD69C;
+  --success-bg: #12321F;
+
+  --chart-2: #8D96A6;
+
+  --st-nao-abordado: #B4BEC8;
+  --st-saudacao: #7CC7F2;
+  --st-aguardando: #F2C46B;
+  --st-prospeccao: #A9A3FF;
+  --st-negociacao: #F49AC8;
+  --st-conquistado: #7DD69C;
+  --st-futuro: #6FD3C7;
+  --st-nao-interessado: #F0A196;
+  --st-nao-contatar: #D92D20;
 }
 
 @theme inline {
+  --color-laranja-50: var(--laranja-50);
+  --color-laranja-100: var(--laranja-100);
+  --color-laranja-300: var(--laranja-300);
+  --color-laranja-500: var(--laranja-500);
+  --color-laranja-600: var(--laranja-600);
+  --color-laranja-700: var(--laranja-700);
+
   --color-bg: var(--bg);
   --color-surface: var(--surface);
   --color-surface-2: var(--surface-2);
   --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
   --color-muted: var(--muted);
   --color-line: var(--line);
-  --color-primary: var(--primary);
+  --color-badge: var(--badge);
+  --color-inverse: var(--inverse);
+  --color-on-inverse: var(--on-inverse);
+  --color-scrim: var(--scrim);
+
+  /* botão principal = laranja-600 com texto branco; hover = laranja-700 */
+  --color-primary: var(--laranja-600);
+  --color-primary-hover: var(--laranja-700);
   --color-on-primary: var(--on-primary);
-  --color-accent: var(--accent);
-  --color-accent-ink: var(--accent-ink);
+  --color-accent: var(--laranja-500);
+  --color-accent-ink: var(--laranja-700);
   --color-focus: var(--focus);
   --color-danger: var(--danger);
-  --color-side: var(--side);
-  --color-side-ink: var(--side-ink);
-  --color-side-muted: var(--side-muted);
-  --color-side-active: var(--side-active);
+  --color-danger-bg: var(--danger-bg);
+  --color-success: var(--success);
+  --color-success-bg: var(--success-bg);
+
   --color-chart-1: var(--chart-1);
   --color-chart-2: var(--chart-2);
   --color-chart-3: var(--chart-3);
 
-  --color-st-nao-abordado: var(--st-nao-abordado-bg);       --color-st-nao-abordado-fg: var(--st-nao-abordado-fg);
-  --color-st-saudacao: var(--st-saudacao-bg);               --color-st-saudacao-fg: var(--st-saudacao-fg);
-  --color-st-aguardando: var(--st-aguardando-bg);           --color-st-aguardando-fg: var(--st-aguardando-fg);
-  --color-st-prospeccao: var(--st-prospeccao-bg);           --color-st-prospeccao-fg: var(--st-prospeccao-fg);
-  --color-st-negociacao: var(--st-negociacao-bg);           --color-st-negociacao-fg: var(--st-negociacao-fg);
-  --color-st-conquistado: var(--st-conquistado-bg);         --color-st-conquistado-fg: var(--st-conquistado-fg);
-  --color-st-futuro: var(--st-futuro-bg);                   --color-st-futuro-fg: var(--st-futuro-fg);
-  --color-st-nao-interessado: var(--st-nao-interessado-bg); --color-st-nao-interessado-fg: var(--st-nao-interessado-fg);
-  --color-st-nao-contatar: var(--st-nao-contatar-bg);       --color-st-nao-contatar-fg: var(--st-nao-contatar-fg);
+  --color-st-nao-abordado: var(--st-nao-abordado);
+  --color-st-saudacao: var(--st-saudacao);
+  --color-st-aguardando: var(--st-aguardando);
+  --color-st-prospeccao: var(--st-prospeccao);
+  --color-st-negociacao: var(--st-negociacao);
+  --color-st-conquistado: var(--st-conquistado);
+  --color-st-futuro: var(--st-futuro);
+  --color-st-nao-interessado: var(--st-nao-interessado);
+  --color-st-nao-contatar: var(--st-nao-contatar);
 
-  --font-sans: "IBM Plex Sans", system-ui, sans-serif;
+  /* tipografia: interface em Plus Jakarta Sans (R22); IDs e datas em IBM Plex Mono; logo em IBM Plex Sans (R21) */
+  --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+  --font-brand: "IBM Plex Sans", system-ui, sans-serif;
 
-  --radius-sm: 4px;   /* botões, campos, badges */
-  --radius-md: 8px;   /* cards, modais */
-  --shadow-card: 0 1px 2px rgb(16 18 22 / 0.06);
-  --shadow-overlay: 0 12px 32px rgb(16 18 22 / 0.18);
+  /* espaço segue a escala padrão do Tailwind (4, 8, 12, 16, 24, 32 = espaco/1…8 do Figma) */
+  --radius-sm: 6px;     /* campos, chips */
+  --radius-md: 10px;    /* botões secundários, filtros */
+  --radius-lg: 16px;    /* cartões, painel lateral */
+  --radius-pill: 999px; /* botões principais, selos */
+
+  --shadow-card: 0 1px 3px rgb(16 18 22 / 0.06);
+  --shadow-overlay: 0 12px 40px rgb(16 18 22 / 0.18);
 }
 
 /* Foco visível padrão */
