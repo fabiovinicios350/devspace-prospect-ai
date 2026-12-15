@@ -7,8 +7,8 @@
 
 ## 1. Premissas
 
-- Disponibilidade do Fábio: 2 a 3 horas por dia.
-- Estimativa total: 62 a 82 horas, ou seja, 21 a 41 dias de trabalho. Sem histórico de velocidade: recalibrar ao fim da F1.
+- Estimativa total: 62 a 82 horas. Sem histórico de velocidade: recalibrar ao fim da F1.
+- F1 começa só pelo back-end; front-end e deploy ficam para depois (R29).
 - Primeiro uso real ao fim da F3: abordar, registrar e acompanhar já funcionam.
 - Validação jurídica (D1) antes da primeira abordagem real, em paralelo às fases.
 

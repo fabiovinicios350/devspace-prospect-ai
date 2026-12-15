@@ -79,7 +79,7 @@ Não troque nem acrescente peça relevante sem aprovação do Fábio.
 | Gráficos | Padrão Tremor **sem o pacote `@tremor/react`** (não suporta Tailwind v4): use os componentes copia-e-cola do site tremor.so, adaptados aos tokens |
 | Modelos de mensagem | Arquivo de configuração versionado no repositório (R7) |
 
-`packages/shared` (tipos, schemas Zod, status, transições, modelos de mensagem compartilhados entre web e api) é **PROPOSTA**: peça aprovação antes de criar. A estrutura interna de `apps/web` e `apps/api` também deve ser proposta ao Fábio na F1, antes de criada.
+`packages/shared` (tipos, schemas Zod, status, transições, modelos de mensagem compartilhados entre web e api) é **PROPOSTA**: peça aprovação antes de criar. A estrutura interna de `apps/api` foi aprovada em 15/12/2026 (R26, detalhe em `apps/api/README.md`); a de `apps/web` deve ser proposta ao Fábio antes de criada.
 
 Fuso horário: todas as datas e a saudação por horário usam **America/Sao_Paulo**, nunca o fuso do servidor (o Cloud Run roda em UTC).
 
@@ -146,7 +146,7 @@ Esses valores ficam em variáveis de ambiente no desenvolvimento local e no Secr
 
 No código:
 - Nenhuma credencial no front-end. Toda rota da API exige sessão; CSRF coberto por SameSite e verificação de origem.
-- No Cloud Run, a identidade do serviço dispensa arquivo de chave. Localmente, a chave fica fora do repositório.
+- No Cloud Run, a identidade do serviço dispensa arquivo de chave. Localmente, usa-se personificação da conta de serviço pelo gcloud: nenhum arquivo de chave é criado (R28).
 - Entradas validadas com Zod.
 - Logs estruturados **sem** nome, telefone ou texto de mensagem: só ID da empresa e tipo de ação.
 
@@ -180,7 +180,7 @@ No código:
 
 ## 9. Como trabalhar neste projeto
 
-O Fábio tem de 2 a 3 horas por dia para o projeto. Trabalhe como parceiro técnico: pense criticamente, questione o que gerar custo ou complexidade sem necessidade e prefira a solução mais simples que resolve.
+Trabalhe como parceiro técnico: pense criticamente, questione o que gerar custo ou complexidade sem necessidade e prefira a solução mais simples que resolve.
 
 **Antes de implementar:**
 1. Leia este arquivo e os documentos donos da tarefa.
@@ -190,7 +190,7 @@ O Fábio tem de 2 a 3 horas por dia para o projeto. Trabalhe como parceiro técn
 5. Pequenos ajustes técnicos dentro do escopo autorizado podem ser feitos direto, desde que relatados.
 
 **Durante:**
-- Fatias pequenas, que caibam em uma sessão de 2 a 3 horas.
+- Passos pequenos, cada um com seu PR e validação. Não divida o plano por horas diárias (R30).
 - Fatias verticais: cada funcionalidade com back-end, front-end e testes juntos, para o Fábio ver funcionando.
 - TypeScript estrito, sem `any` sem justificativa. Erros padronizados. Sem duplicar lógica: regra de negócio mora em um lugar só (back-end).
 - Testes Vitest obrigatórios para: transições de status, Não contatar (inclusive pelo número), normalização do número, montagem do link `wa.me` (com `encodeURIComponent`), saudação por horário (fuso de São Paulo), prazo de retorno, data de prospecção, limite do lote e Desfazer.
@@ -246,4 +246,4 @@ Sugestão de fatias da F1: (1) proposta da estrutura e esqueleto Fastify + Vite 
 | P3 | Em qual mensagem entra a opção de saída exigida pela base legal | Primeiro envio real |
 | P6 | Prazo de retenção de dados e validação jurídica | Primeiro envio real |
 | — | Layouts de Login, Fila de lote, modal Não interessado, Nova empresa, Configurações, mobile e tema escuro | A implementação dessas telas |
-| — | `packages/shared` e a estrutura interna de `apps/` | Início da F1 (propor e aprovar) |
+| — | `packages/shared` e a estrutura interna de `apps/web` | Início do front-end (propor e aprovar) |

@@ -7,7 +7,7 @@
 
 ## 1. Google Sheets API [APROVADO]
 
-- **Autenticação:** conta de serviço de um projeto Google Cloud do Fábio, com permissão de editor apenas nesta planilha. Revogar = remover o compartilhamento.
+- **Autenticação:** conta de serviço de um projeto Google Cloud do Fábio, com permissão de editor apenas nesta planilha e nenhum papel no projeto. Revogar = remover o compartilhamento. Sem arquivo de chave: no Cloud Run, identidade do serviço; localmente, personificação pelo gcloud (R28).
 - **Uso:** leitura das abas Base de leads, Histórico de Prospecção e Estratégia comercial; gravação por `spreadsheets.batchUpdate` / `values.batchUpdate`.
 - **Limites:** 300 leituras e 300 escritas por minuto por projeto, 60 por minuto por usuário; sem custo ([Google, consultado em 14/12/2026](https://developers.google.com/sheets/api/limits)). Uso esperado: dezenas de chamadas por hora.
 - **Cache:** leitura mantida em memória por poucos segundos; toda gravação relê a linha antes.
@@ -16,7 +16,8 @@
 
 ## 2. Login Google [APROVADO]
 
-- Google Sign-In (OpenID Connect). O backend valida o token e só aceita o e-mail configurado (o do Fábio).
+- Google Sign-In (OpenID Connect) pelo fluxo de redirecionamento no servidor (R27): `/auth/google` leva ao Google, que volta em `/auth/google/callback` com o código; o backend troca o código, valida o ID token e só aceita o e-mail configurado (o do Fábio). A tela de login só precisa do botão "Entrar com Google".
+- Tela de consentimento OAuth em modo "Em teste", com o e-mail do Fábio como único usuário de teste, e só os escopos `openid`, `email` e `profile`.
 - 2FA vem da própria conta Google.
 - Sessão em cookie httpOnly, secure, expiração de 7 dias.
 
