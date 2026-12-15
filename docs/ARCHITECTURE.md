@@ -74,7 +74,7 @@ Requisitos de interface: responsivo (uso no celular), estados de carregamento, s
 - Entradas validadas com Zod; textos gravados na planilha escapados para não virarem fórmula (prefixo `'` quando começam com `=`, `+`, `-`, `@`).
 - Planilha compartilhada só com o Fábio e com a conta de serviço.
 
-## 7. Estrutura do repositório [PROPOSTA]
+## 7. Estrutura do repositório [APROVADO apps/web e apps/api em 15/12/2026; packages/shared ainda PROPOSTA]
 
 ```
 apps/web        React + Vite
