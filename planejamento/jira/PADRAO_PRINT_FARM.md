@@ -86,14 +86,16 @@ As instruções do Project pedem, em cada card, objetivo, requisitos, critérios
 | DSW-588 Desenvolvimento relacionado a Autenticação e usuários | Back-end | 556, 628, 629 |
 | DSW-428 Desenvolvimento Pagina Login | Front-end | 557, 591-595 |
 | DSW-431 Desenvolvimento relacionado ao Google Sheets | Back-end | 558, 559, 560, 630 |
-| DSW-430 Desenvolvimento Aba Prospecções | Front-end | 561, 562, 566, 596-599 |
+| DSW-430 Desenvolvimento Aba Empresas | Front-end | 561, 562, 566, 596-599 |
 | DSW-587 Desenvolvimento Detalhe da Empresa | Front-end | 563, 564, 573, 600-605 |
 | DSW-545 Desenvolvimento relacionado a Prospecção | Back-end | 565, 567-571, 582, 631 |
 | DSW-589 Desenvolvimento relacionado a Mensagens | Back-end | 572, 575, 633, 634, 635 |
 | DSW-546 Desenvolvimento Fila de Envio em Lote | Front-end | 574, 606-609 |
-| DSW-440 Desenvolvimento Aba Acompanhamento | Front-end | 576, 577, 610-613 |
+| DSW-440 Desenvolvimento Aba Em andamento | Front-end | 576, 577, 610-613 |
 | DSW-590 Desenvolvimento relacionado ao Dashboard | Back-end | 578, 632 |
-| DSW-441 Desenvolvimento Aba Dashboard | Front-end | 579, 580, 581, 614-617 |
+| DSW-441 Desenvolvimento Aba Painel | Front-end | 579, 580, 581, 614-617 |
 | DSW-442 Melhorias Prospect AI 2.0 | Planejamento | 584 |
 
 Observação: DSW-558 aparece como Done sem código existente (não foi alterado).
+
+Atualização de 15/12/2026: as tarefas DSW-430, DSW-440 e DSW-441 foram renomeadas para Empresas, Em andamento e Painel, conforme a R22.
