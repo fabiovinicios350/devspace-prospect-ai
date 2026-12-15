@@ -20,6 +20,8 @@ Fase de planejamento concluída; a implementação (F1 · Fundação) ainda não
 
 | Pasta | Conteúdo |
 | --- | --- |
+| [apps/web/](apps/web/) | Front-end (React + Vite), ainda vazio |
+| [apps/api/](apps/api/) | Back-end (Fastify), ainda vazio |
 | [docs/](docs/) | Fonte oficial da verdade: visão, arquitetura, regras de negócio, planilha, integrações, roadmap e decisões ([DECISIONS.md](docs/DECISIONS.md)) |
 | [docs/archive/](docs/archive/) | Plano anterior (WhatsApp Cloud API + IA), superado em 14/12/2026 e mantido como histórico |
 | [identidade-visual/](identidade-visual/) | Marca aprovada (R21): logos SVG, favicons, tokens CSS e os conceitos avaliados |

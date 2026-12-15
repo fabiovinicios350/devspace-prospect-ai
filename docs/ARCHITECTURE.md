@@ -84,7 +84,7 @@ docs/           documentação oficial (fonte da verdade)
 Dockerfile
 ```
 
-Quando o repositório for criado, esta pasta `docs/` passa a viver nele.
+Repositório criado em 15/12/2026 (R25). As pastas `apps/web` (front-end) e `apps/api` (back-end) já existem, vazias; `packages/shared` e o `Dockerfile` entram na F1, quando houver código.
 
 ## 8. Padrões
 
