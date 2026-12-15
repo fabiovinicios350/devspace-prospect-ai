@@ -1,0 +1,78 @@
+# Registro de decisões
+
+> **Responsável por:** decisões técnicas e de produto tomadas pelo Fábio, vigentes e superadas, e pendências.
+> **Regra:** decisão substituída não é apagada; recebe a marca SUPERADA e o motivo. O detalhe de cada decisão vigente vive no documento dono.
+>
+> Última revisão: 15/12/2026.
+
+## 1. Decisões vigentes
+
+| Data | Id | Decisão | Documento dono |
+| --- | --- | --- | --- |
+| 14/12/2026 | R0 | Redefinição do produto: painel enxuto sobre a planilha Google Sheets, envio manual por wa.me, sem IA, sem Cloud API, sem banco próprio | PROJECT_OVERVIEW |
+| 14/12/2026 | R1 | Cloud Run + login Google aceito só para o e-mail do Fábio + conta de serviço com acesso só à planilha | ARCHITECTURE, INTEGRATIONS |
+| 14/12/2026 | R2 | Mensagem 1 só saudação; Mensagem 2 (solicitar responsável) separada | BUSINESS_RULES |
+| 14/12/2026 | R3 | Fastify no backend (substitui NestJS + Prisma) | ARCHITECTURE |
+| 14/12/2026 | R4 | Link wa.me gerado na hora pelo painel, não armazenado; a planilha guarda só o número | SPREADSHEET_SCHEMA |
+| 14/12/2026 | R5 | Exatamente 8 status: Não abordado, Saudação enviada, Aguardando responsável, Em prospecção, Em negociação, Cliente conquistado, Futuro cliente, Não interessado. Ramificações são ações | BUSINESS_RULES |
+| 14/12/2026 | R6 | Reaproveitar a aba Base de leads, acrescentando 7 colunas (AM a AS); nova aba Histórico de Prospecção só de inclusão | SPREADSHEET_SCHEMA |
+| 14/12/2026 | R7 | Modelos de mensagem em arquivo versionado no repositório | ARCHITECTURE |
+| 14/12/2026 | R8 | Telas: Dashboard, Prospecções, Acompanhamento, Detalhe lateral | ARCHITECTURE |
+| 14/12/2026 | R9 | O clique em "Registrar e abrir WhatsApp" registra a ação antes de abrir o wa.me; Desfazer disponível. Confirmado de novo às 14h03 | BUSINESS_RULES |
+| 14/12/2026 | R10 | Envio em lote como fila sequencial, uma aba de WhatsApp reaproveitada | BUSINESS_RULES |
+| 14/12/2026 | R11 | Não contatar como coluna própria, fora dos 8 status, bloqueando em qualquer status e pelo número | BUSINESS_RULES |
+| 14/12/2026 | R12 | Data de prospecção gravada uma vez, na primeira saudação | BUSINESS_RULES |
+| 14/12/2026 | R13 | Transições extras: Futuro cliente → Em prospecção (retomar); Não interessado → status anterior (reabrir com motivo) | BUSINESS_RULES |
+| 14/12/2026 | R14 | Mensagem 4 (agradecimento) aprovada | BUSINESS_RULES |
+| 14/12/2026 | R15 | Fluxo aprovado prevalece; aba Estratégia comercial só como apoio no detalhe | BUSINESS_RULES |
+| 14/12/2026 | R16 | Sem resposta: um único lembrete após 5 a 7 dias | BUSINESS_RULES |
+| 14/12/2026 | D1 | Base legal: legítimo interesse documentado, fonte por empresa, saída fácil, validação jurídica antes da primeira abordagem real | BUSINESS_RULES |
+| 14/12/2026 | D4 | Primeira mensagem só com saudação (mantida por R2, agora sem template da Meta) | BUSINESS_RULES |
+| 14/12/2026 | D13 | Exclusão apaga os dados e mantém só o número com Não contatar (adaptada: sem banco) | BUSINESS_RULES |
+| 14/12/2026 | — | Leads gerados pelo Claude só entram com fonte verificável (coluna Fonte das informações) | BUSINESS_RULES |
+| 14/12/2026 | R17 | Saudação: Bom dia antes das 12h, Boa tarde das 12h às 17h59, Boa noite a partir das 18h (encerra P1) | BUSINESS_RULES |
+| 14/12/2026 | R18 | Estrutura da planilha autorizada e aplicada: colunas AM a AS, 8 status, aba Histórico de Prospecção, fórmulas do Dashboard (encerra P8) | SPREADSHEET_SCHEMA |
+| 14/12/2026 | R19 | Limite: até 20 empresas por lote e até 40 Mensagens 1 por dia (encerra P4) | BUSINESS_RULES |
+| 14/12/2026 | R20 | Dois textos de lembrete, sem frase de saída (encerra P2; a saída da D1 segue em P3) | BUSINESS_RULES |
+| 14/12/2026 | R21 | Identidade visual: conceito A “Grade” (grafite #16181D + tangerina #F26B1D, símbolo “P” de células com a célula ativa, IBM Plex Sans/Mono). Marca própria com assinatura “por DevSpace Web”; “AI” com peso menor na logo, nome mantido. Encerra P5 (D15) | ARCHITECTURE (seção 9) e /identidade-visual/ |
+| 15/12/2026 | R22 | Layout do painel aprovado: Proposta E rev. 2. Menu Painel, Em andamento e Empresas; detalhe da empresa em painel lateral; aba Histórico fora do menu (histórico no painel lateral e na aba da planilha). Fonte da interface Plus Jakarta Sans (logo segue IBM Plex, R21). Botão principal laranja #C94F0E com texto branco; status em selo neutro com cor só no ícone; Painel sem comparação com período anterior; gráfico de linha no padrão LineChart do Tremor; conversão = Clientes conquistados ÷ Contatadas. Meta de 10 Saudações por dia (o limite de 40 da R19 continua) | Figma da marca e do painel (https://www.figma.com/design/1qFtgP1lbotnjvByiJNGaE); layout-propostas/proposta-e-revisao-2.html |
+| 15/12/2026 | R23 | Prazo de retorno: a coluna AQ "Data do próximo contato" passa a ser o prazo de retorno e é preenchida com +1 dia a cada avanço (Futuro cliente: data obrigatória; Cliente conquistado e Não interessado: vazia). Prazo vencido = atrasada. O lembrete continua só após 5 a 7 dias sem resposta (BUSINESS_RULES §7) | SPREADSHEET_SCHEMA (AQ), BUSINESS_RULES |
+| 15/12/2026 | R24 | Região do Cloud Run: southamerica-east1 (São Paulo). Latência medida do computador do Fábio: cerca de 20 ms contra 165 ms ou mais em us-central1. Preço 40% maior (Tier 2), mas o uso previsto fica dentro da camada gratuita nas duas regiões. Alerta de orçamento de R$ 20 por mês, avisos em 50%, 90% e 100% (o alerta avisa, não bloqueia gastos). Sem mapeamento de domínio nativo nessa região; domínio próprio segue opcional. Escolha delegada pelo Fábio. Encerra P7 | INTEGRATIONS (seção 4) |
+| 15/12/2026 | R25 | Repositório público no GitHub: fabiovinicios350/devspace-prospect-ai. Por ser público, nunca entram credenciais, chaves, ID ou link da planilha, dados de leads nem e-mails pessoais; esses valores ficam em variáveis de ambiente e no Secret Manager | README do repositório |
+
+## 2. Decisões superadas
+
+| Data | Id | Decisão original | Motivo |
+| --- | --- | --- | --- |
+| 14/12/2026 | D3 | Número atual em coexistência via parceiro da Meta | Sem Cloud API (R0) |
+| 14/12/2026 | D6 | Engines como módulos em apps/api; packages compartilhados | Engines descartadas; nova estrutura em ARCHITECTURE |
+| 14/12/2026 | D7 | NestJS + Prisma, RLS | Sem banco; substituída por R3 |
+| 14/12/2026 | D8 | Estado mora no lead; conversas com dados técnicos | Sem conversas no sistema; status é coluna da Base (R5) |
+| 14/12/2026 | D9 | IA aplica bloqueios; toda saída aprovada | Sem IA (R0) |
+| 14/12/2026 | D10 | Hospedagem adiada para a fase 3 | Decidida em R1 |
+| 14/12/2026 | D11 | n8n no MVP | Nada para orquestrar (R0) |
+| 14/12/2026 | D12 | E-mail, senha e 2FA | Substituída pelo login Google (R1) |
+| 14/12/2026 | — | Processos API e worker, Policy Gate, nove entidades novas, RLS, 12 estados | Arquitetura descartada (R0) |
+| 14/12/2026 | — | Importação do Sheets para PostgreSQL | Planilha é a fonte oficial (R0) |
+
+## 3. Pendências antigas encerradas
+
+| Id | Pendência | Destino |
+| --- | --- | --- |
+| D2 | Critérios de elegibilidade | Encerrada: viram filtros e a visualização "Começar por aqui" |
+| D5 | Volume esperado | Encerrada: virou o limite por lote e por dia (R19) |
+| D14 | Horários, limites e follow-ups | Encerrada: saudação por horário (R17), lembrete único (R16 e R20), limite (R19) |
+| D16 | Modelo da Claude e custo | Encerrada: sem IA no MVP |
+| D17 | Supressão global no SaaS | Encerrada: SaaS fora do MVP |
+| D18 | OAuth ou conta de serviço; importação | Encerrada por R1; não há importação |
+| D19 | Fluxo de ligação | Encerrada: "Registrar interação" cobre; ligação é conduzida pelo Fábio |
+| D20 | Parceiro da Meta | Encerrada: sem Cloud API |
+| P5 | Identidade visual e tema (D15) | Encerrada por R21 |
+| P7 | Região do Cloud Run e alerta de orçamento | Encerrada por R24 |
+
+## 4. Pendências abertas
+
+| Id | Pendência | Bloqueia |
+| --- | --- | --- |
+| P3 | Em qual mensagem entra a opção de saída (D1) | Primeira abordagem real |
+| P6 | Prazo de retenção e validação jurídica (D1, D13) | Primeira abordagem real |

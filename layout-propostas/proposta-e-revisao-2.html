@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Proposta E revisada</title>
+<meta name="claude:search" content="Revisão de uma proposta de layout para um painel interno de prospecção comercial: painel com filtros, indicadores calculados da planilha, gráfico de barras, funil e mapa por cidade; telas Hoje, Empresas e Histórico; padronização de cores de status e escala de laranja; tabela de indicadores com cálculo e fonte. Seletor de fonte para comparar.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Manrope:wght@400;500;600;700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#EFEEEB,#0F1114);--paper:light-dark(#FFFFFF,#171A1F);--soft:light-dark(#F6F5F3,#1F2329);--ink:light-dark(#16181D,#ECEDEF);--mut:light-dark(#5B6068,#9BA1AA);--line:light-dark(#E3E2DE,#2A2F36);--acc:#F26B1D;--acci:light-dark(#B9440B,#FF9D63);--f:"Plus Jakarta Sans"}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--f),system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.08;margin:0 0 .45em;font-weight:700;letter-spacing:-.02em}
+h1{font-size:clamp(32px,4.6vw,48px)}
+h2{font-size:clamp(26px,3.2vw,36px)}
+h3{font-size:19px;letter-spacing:-.01em}
+p{margin:0 0 1em;max-width:70ch}
+ul{margin:0 0 1em;padding-left:1.2em}li{margin:.3em 0}
+a{color:var(--acci)}
+code{font:500 .9em "IBM Plex Mono",monospace}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+.lead{font-size:clamp(17px,1.6vw,20px);color:var(--mut);max-width:64ch}
+.tag{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:var(--acci);background:light-dark(#FDE7D9,#3A2416);padding:5px 12px;border-radius:99px;margin-bottom:16px}
+.white{background:var(--paper)}
+.stage{position:relative;overflow:hidden;border-radius:18px;box-shadow:0 24px 60px rgb(16 18 22/.14);margin:22px 0 10px}
+.stage>.mk{position:absolute;top:0;left:0;transform-origin:0 0}
+.fonts{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
+.fonts button{font:600 15px var(--ff),sans-serif;min-height:44px;padding:0 16px;border-radius:99px;border:1px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer}
+.fonts button[aria-pressed=true]{background:#16181D;color:#fff;border-color:#16181D}
+button:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.note{font-size:14px;color:var(--mut)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:24px 40px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:20px 22px}
+.changes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:14px;margin-top:8px}
+.changes div{background:var(--paper);border-radius:16px;padding:18px 20px;border:1px solid var(--line)}
+.changes b{display:block;margin-bottom:4px}
+.changes s{color:var(--mut)}
+.fs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px}
+.fs>div{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:18px 20px}
+.fs .big{font-size:30px;font-weight:700;letter-spacing:-.02em;line-height:1.1;margin:6px 0}
+.fs small{display:block;color:var(--mut);font-size:14px}
+.fs>.rec{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc)}
+.phones{display:flex;flex-wrap:wrap;gap:28px;justify-content:center}
+.ph{width:min(100%,300px);border:9px solid #16181D;border-radius:36px;overflow:hidden;background:#16181D}
+.ph .stage{border-radius:0;box-shadow:none;margin:0}
+.flag{border-left:4px solid var(--acc);padding:14px 18px;background:var(--paper);border-radius:0 12px 12px 0;margin:0 0 12px}
+.flag b{display:block}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:14px;color:var(--mut);font-weight:600}
+.scroll{overflow-x:auto}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;font-weight:600}}
+
+/* ======= MOCK ======= */
+.mk{--bg:#F4F4F2;--sf:#FFFFFF;--s2:#F6F5F3;--ink:#16181D;--ink2:#3D4452;--mut:#6B7079;--ln:#ECEBE8;--acc:#F26B1D;--acci:#B9440B;--accs:#FDE7D9;
+--na:#F1F3F5;--naf:#44505C;--sa:#E6F3FB;--saf:#0B5C8A;--ag:#FDF3DC;--agf:#7A4F00;--pr:#ECEBFD;--prf:#4338CA;--ne:#FCE8F4;--nef:#A3195B;--co:#E3F6EA;--cof:#17703A;--fu:#E0F5F3;--fuf:#0F6B63;--ni:#F4ECEA;--nif:#8F2D22;--nc:#B42318;--ncf:#fff;
+font:13px/1.45 var(--f),sans-serif;color:var(--ink);background:var(--bg);width:1280px;height:800px;display:grid;overflow:hidden;text-align:left;position:relative}
+.mk .i{flex:none;vertical-align:-3px}
+.mk .m{color:var(--mut)}
+.mk .mono{font:500 11.5px "IBM Plex Mono",monospace}
+.mk .row{display:flex;gap:10px;align-items:center}
+.mk .sb{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.mk .bd{display:inline-flex;align-items:center;gap:5px;border-radius:99px;padding:3px 10px 3px 8px;font-weight:600;font-size:11.5px;white-space:nowrap}
+.mk .bd.na{background:var(--na);color:var(--naf)}.mk .bd.sa{background:var(--sa);color:var(--saf)}.mk .bd.ag{background:var(--ag);color:var(--agf)}.mk .bd.pr{background:var(--pr);color:var(--prf)}.mk .bd.ne{background:var(--ne);color:var(--nef)}.mk .bd.co{background:var(--co);color:var(--cof)}.mk .bd.fu{background:var(--fu);color:var(--fuf)}.mk .bd.ni{background:var(--ni);color:var(--nif)}.mk .bd.nc{background:var(--nc);color:var(--ncf)}
+.mk .side{background:var(--sf);border-right:1px solid var(--ln);padding:22px 16px;display:flex;flex-direction:column;gap:2px}
+.mk .logo{display:flex;align-items:center;gap:9px;font-weight:700;font-size:17px;letter-spacing:-.01em;padding:0 8px 22px}
+.mk .logo small{font:500 11px "IBM Plex Mono",monospace;border:1px solid #D5D4D0;border-radius:4px;padding:0 4px;color:var(--ink2)}
+.mk .gl{font-size:11px;font-weight:600;color:var(--mut);padding:14px 10px 6px}
+.mk .it{display:flex;gap:11px;align-items:center;padding:9px 10px;border-radius:10px;color:var(--ink2);font-weight:500}
+.mk .it.on{background:var(--accs);color:var(--acci);font-weight:600}
+.mk .it em{margin-left:auto;font-style:normal;font-size:11px;font-weight:700;background:var(--acc);color:#16181D;border-radius:99px;padding:1px 8px}
+.mk .main{padding:22px 28px;display:flex;flex-direction:column;gap:18px;overflow:hidden}.mk .main.dg{display:grid;grid-template-rows:auto auto 300px minmax(0,1fr)}.mk .main.dg>div{min-height:0}.mk .main.dg .card{overflow:hidden}.mk .nm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600;display:block}
+.mk h6{margin:0;font-size:24px;font-weight:700;letter-spacing:-.02em}
+.mk .srch{display:flex;align-items:center;gap:8px;border:1px solid var(--ln);border-radius:99px;padding:8px 14px;color:var(--mut);background:var(--sf);min-width:240px}
+.mk .ib{width:36px;height:36px;border-radius:99px;border:1px solid var(--ln);background:var(--sf);display:grid;place-items:center;color:var(--ink2);position:relative}
+.mk .ib b{position:absolute;top:7px;right:8px;width:7px;height:7px;border-radius:50%;background:var(--acc)}
+.mk .btn{display:inline-flex;align-items:center;gap:7px;border-radius:99px;padding:8px 15px;font-weight:600;font-size:12.5px;white-space:nowrap;border:1px solid transparent}
+.mk .b1{background:var(--acc);color:#16181D}
+.mk .b2{background:var(--sf);border-color:var(--ln);color:var(--ink)}
+.mk .bdark{background:#16181D;color:#fff}
+.mk .wa{background:#E7F7EE;color:#17703A}
+.mk .card{background:var(--sf);border-radius:16px;padding:18px;box-shadow:0 1px 2px rgb(16 18 22/.05);border:1px solid var(--ln)}
+.mk .ct{font-weight:700;font-size:14px}
+.mk .kpi .n{font-size:30px;font-weight:700;letter-spacing:-.02em;line-height:1.1;margin:6px 0 4px}
+.mk .chip{display:inline-flex;gap:3px;align-items:center;font-weight:600;font-size:11px;border-radius:99px;padding:2px 7px}
+.mk .up{background:#E3F6EA;color:#17703A}.mk .dn{background:#FDECEA;color:#B42318}.mk .neu{background:var(--s2);color:var(--ink2)}
+.mk .ico{width:34px;height:34px;border-radius:10px;background:var(--s2);display:grid;place-items:center;color:var(--ink2)}
+.mk .av{width:32px;height:32px;border-radius:50%;background:var(--accs);color:var(--acci);display:grid;place-items:center;font-weight:700;font-size:11.5px;flex:none}
+.mk .li{display:flex;gap:11px;align-items:center;padding:10px 0;border-bottom:1px solid var(--ln)}
+.mk .li:last-child{border-bottom:0}
+.mk table{border-collapse:collapse;width:100%}
+.mk th{font-weight:600;color:var(--mut);font-size:11.5px;text-align:left;padding:11px 12px;border-bottom:1px solid var(--ln);background:var(--s2)}
+.mk td{padding:11px 12px;border-bottom:1px solid var(--ln);vertical-align:middle;font-size:12.5px;text-align:left}
+.mk td b{font-weight:600;display:block}.mk td{white-space:nowrap;padding:11px 9px}.mk th{padding:11px 9px;white-space:nowrap}
+.mk .cbx{width:15px;height:15px;border:1.5px solid #CFCDC8;border-radius:4px;display:inline-block}
+.mk .cbx.on{background:#16181D;border-color:#16181D}
+.mk .tabs{display:flex;gap:22px;border-bottom:1px solid var(--ln)}
+.mk .tabs span{padding:0 2px 10px;color:var(--mut);font-weight:500;display:inline-flex;gap:6px;align-items:center}
+.mk .tabs span.on{color:var(--ink);font-weight:600;box-shadow:inset 0 -2px 0 var(--acc)}
+.mk .tabs em{font-style:normal;font-size:10.5px;background:var(--s2);border-radius:99px;padding:0 7px;color:var(--ink2);font-weight:600}
+.mk .late{color:#B42318;font-weight:600}
+.mk .seg{display:flex;height:12px;border-radius:99px;overflow:hidden;gap:3px}
+.mk .meter{height:8px;background:var(--s2);border-radius:99px;overflow:hidden}.mk .meter i{display:block;height:100%;background:var(--acc);border-radius:99px}
+.mk .scrim{position:absolute;inset:0;background:rgb(22 24 29/.28)}
+.mk .drawer{position:absolute;top:12px;right:12px;bottom:12px;width:470px;background:var(--sf);border-radius:18px;box-shadow:0 24px 60px rgb(16 18 22/.3);padding:22px;display:flex;flex-direction:column;gap:16px;overflow:hidden}
+.mk .prev{border:1.5px dashed #CFCDC8;border-radius:12px;padding:12px 14px;background:var(--s2);line-height:1.55}
+.mk .tl{position:relative;padding-left:22px;margin-bottom:12px}
+.mk .tl::before{content:"";position:absolute;left:5px;top:16px;bottom:-12px;width:1.5px;background:var(--ln)}
+.mk .tl:last-child::before{display:none}
+.mk .tl i{position:absolute;left:0;top:4px;width:12px;height:12px;border-radius:50%;border:2px solid #CFCDC8;background:var(--sf)}
+.mk .tl i.a{border-color:var(--acc);background:var(--acc)}
+.mk .toast{position:absolute;display:flex;gap:12px;align-items:center;background:#16181D;color:#ECEDEF;border-radius:14px;padding:11px 16px;box-shadow:0 12px 32px rgb(16 18 22/.25);font-size:12.5px}
+.mk .toast a{color:#FF9D63;font-weight:700;display:inline-flex;gap:4px;align-items:center}
+.mk .mapw path{stroke:#fff;stroke-width:1.4}
+.mk .mapw text{font:600 11px var(--f),sans-serif;fill:#16181D;stroke:#fff;stroke-width:3px;paint-order:stroke}
+</style>
+</head>
+<body>
+<style>
+.mk{--o50:#FFF5EE;--o100:#FDE7D9;--o300:#F59A63;--o500:#F26B1D;--o600:#C94F0E;--o700:#B9440B}
+.mk .b1{background:var(--o600);color:#fff}
+.mk .it.on{background:var(--o100);color:var(--o700)}
+.mk .it em{background:var(--o600);color:#fff}
+.mk .sx{display:inline-flex;align-items:center;gap:6px;border-radius:99px;padding:3px 10px 3px 8px;font-weight:600;font-size:11.5px;white-space:nowrap;background:#F3F2EF;color:#3D4452}
+.mk .sx .i{color:var(--c)}
+.mk .sx.nc{background:#B42318;color:#fff}.mk .sx.nc .i{color:#fff}
+.mk .st{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:#3D4452;white-space:nowrap}.mk .st .i{color:var(--c)}
+.mk .fb{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--ln);background:var(--sf);border-radius:10px;padding:7px 12px;font-weight:500;white-space:nowrap}
+.mk .fb b{font-weight:600}
+.mk .bar{height:8px;background:#F1F0ED;border-radius:99px;overflow:hidden}.mk .bar i{display:block;height:100%;background:#3D4452;border-radius:99px}
+.mk .bar.o i{background:var(--o500)}
+.mk .bl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center}
+.mk .blr{position:relative;padding:7px 10px;border-radius:8px;z-index:0;white-space:nowrap;display:flex;gap:8px;align-items:center}
+.mk .blr::before{content:"";position:absolute;inset:0;width:var(--w);background:var(--bc,#EDECE9);border-radius:8px;z-index:-1}
+.mk .ax{font-size:10.5px;fill:#6B7079}
+.mk .grp2{display:flex;justify-content:space-between;align-items:center;padding:14px 16px 8px;font-weight:700;font-size:13px}
+.mk .grp2 small{font-weight:500;color:var(--mut);font-size:11.5px}
+.mk .hr{display:grid;grid-template-columns:32px minmax(0,1.35fr) 160px minmax(0,.9fr) auto;gap:12px;align-items:center;padding:10px 16px;border-top:1px solid var(--ln)}
+.mk .why{font-size:11.5px;color:var(--mut);line-height:1.3;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}.mk .hr .m{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+.mk .tog{width:30px;height:18px;border-radius:99px;background:#D9D8D4;position:relative;display:inline-block;flex:none}
+.mk .tog::after{content:"";position:absolute;top:2px;left:2px;width:14px;height:14px;border-radius:50%;background:#fff}
+.mk .tog.on{background:var(--o600)}.mk .tog.on::after{left:14px}
+.mk .chip2{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:600;border-radius:6px;padding:2px 7px;background:#F3F2EF;color:#3D4452;white-space:nowrap}
+.mk .chip2.w{background:var(--o50);color:var(--o700)}
+.sc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px;margin:12px 0}
+.sc div{border-radius:12px;overflow:hidden;border:1px solid var(--line);background:var(--paper);font-size:14px}
+.sc i{display:block;height:56px}
+.sc b{display:block;padding:8px 12px 0}
+.sc small{display:block;padding:0 12px 10px;color:var(--mut);font-size:13px;line-height:1.35}
+.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:0;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:var(--paper)}
+.flow div{padding:18px;border-right:1px solid var(--line)}
+.flow div:last-child{border-right:0}
+.flow b{display:block;font-size:17px;margin-bottom:4px}
+.flow small{display:block;color:var(--mut);font-size:14px}
+.flow .k{font:600 12px "IBM Plex Mono",monospace;color:var(--acci)}
+.op{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
+@media(max-width:860px){.op{grid-template-columns:1fr}}
+.op h3{margin-top:4px}
+.qa dt{font-weight:700;margin-top:12px}.qa dd{margin:4px 0 0}
+.vs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px}
+.vs>div{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:18px 20px}
+.vs .mk{width:auto;height:auto;background:none;display:flex;flex-wrap:wrap;gap:8px}
+</style>
+
+<section class="band">
+ <div class="in">
+  <div class="tag">Proposta E · revisão 2 · para validação, Figma não alterado</div>
+  <h1>Painel, Em andamento e Empresas: três telas, cada uma com um papel claro</h1>
+  <p class="lead">Nesta revisão: a aba Hoje virou Em andamento, com filtros e cards próprios; a meta de saudações caiu para 10 por dia; o prazo de retorno passa a ser preenchido a cada avanço; e a aba Histórico saiu do menu. O Painel continua como na revisão 1.</p>
+  <div class="fonts" role="group" aria-label="Fonte da interface" id="fonts"></div>
+  <div class="stage" data-mk="dash"></div>
+  <p class="note">Painel revisado. Status, atividade e funil com dados de exemplo; oportunidades e empresas por cidade com os números reais da planilha (15/12).</p>
+ </div>
+</section>
+
+<section class="band white" id="ajustes">
+ <div class="in">
+  <h2>Ajustes da revisão 1, mantidos</h2>
+  <div class="scroll"><table class="stack">
+   <thead><tr><th>Pedido</th><th>O que fiz</th><th>Minha opinião</th></tr></thead>
+   <tbody>
+    <tr><td>Texto branco no botão laranja</td><td>Botão em laranja <code>#C94F0E</code> com texto branco.</td><td>Branco sobre o tangerina da marca (<code>#F26B1D</code>) tem contraste 3,0:1 e reprova na acessibilidade. Um tom abaixo passa (4,6:1) e continua laranja.</td></tr>
+    <tr><td>Padronizar os laranjas</td><td>Escala única de 6 tons, cada um com uma função fixa.</td><td>Laranja fica reservado para ação principal, seleção e destaque. Todo o resto é neutro.</td></tr>
+    <tr><td>Tirar comparação com período anterior</td><td>Cards mostram o número e a parte da base ("46% das 115").</td><td>Concordo: variação sem dado histórico seria inventada.</td></tr>
+    <tr><td>Gráfico no padrão Tremor</td><td>Revisão 2: voltou a ser gráfico de linha, agora no padrão do LineChart do Tremor: legenda com traço no topo, eixo Y sem linha, grade horizontal leve, linhas de 2px sem pontos, ponto e linha vertical só no dia sob o cursor, e o tooltip do Tremor (título com a data e uma linha por série).</td><td>Pedido seu. Dias sem atividade aparecem como zero na linha, sem lacuna.</td></tr>
+    <tr><td>Repensar "Status da prospecção"</td><td>Virou "Funil da prospecção": quantas empresas chegaram a cada etapa e a passagem de uma para a outra.</td><td>A distribuição pura por status já aparece nas abas de Empresas. No Painel, o que ajuda a decidir é onde o processo perde gente.</td></tr>
+    <tr><td>Mais dados no mapa</td><td>Seletor no card (Empresas, Contatadas, Com oportunidade) e tabela por cidade ao lado.</td><td>Clicar numa cidade abre Empresas já filtrada.</td></tr>
+    <tr><td>Tirar notificações e "Planilha conectada"</td><td>Removidos.</td><td>Sugiro só um aviso quando a planilha falhar, porque aí nada pode ser registrado.</td></tr>
+    <tr><td>Filtro no topo</td><td>Período, Cidade e Segmento.</td><td>Status não entra no Painel: o próprio funil já separa por status, e filtrar por ele esvaziaria os outros cards.</td></tr>
+   </tbody>
+  </table></div>
+ </div>
+</section>
+
+<section class="band" id="cores">
+ <div class="in">
+  <h2>Status com cor só no ícone</h2>
+  <p class="lead">Você tem razão: 8 fundos coloridos numa lista viram ruído. Proponho um selo neutro em que só o ícone leva a cor do status. Nome e ícone continuam identificando; a cor vira um reforço discreto.</p>
+  <div class="vs">
+   <div><h3>Antes</h3><div class="mk" id="before"></div></div>
+   <div><h3>Proposta</h3><div class="mk" id="after"></div></div>
+  </div>
+  <ul style="margin-top:16px">
+   <li><b>Em listas densas</b> (Em andamento, Próximos contatos, histórico da empresa): só ícone e nome, sem selo.</li>
+   <li><b>Na tabela e no detalhe:</b> o selo neutro.</li>
+   <li><b>Cor forte só para o que pede atenção:</b> Não contatar (vermelho sólido) e data atrasada (texto vermelho).</li>
+   <li><b>Gráficos:</b> tons de grafite com o laranja destacando a etapa ou série principal.</li>
+  </ul>
+  <h3 style="margin-top:22px">Escala de laranja: seis tons, seis funções</h3>
+  <div class="sc" id="scale"></div>
+ </div>
+</section>
+
+<section class="band white" id="indicadores">
+ <div class="in">
+  <h2>Cada indicador no lugar em que ajuda a decidir</h2>
+  <p class="lead">O Painel mostra resultado, Em andamento mostra o que fazer e Empresas traz as contagens nos próprios filtros. Todos são calculados pela planilha ou pela aba Histórico de Prospecção, que continua registrando tudo, mesmo sem tela própria.</p>
+  <div class="scroll"><table class="stack">
+   <thead><tr><th>Indicador</th><th>Cálculo</th><th>Fonte</th><th>Onde</th></tr></thead>
+   <tbody id="ind"></tbody>
+  </table></div>
+  <div class="flag" style="margin-top:18px"><b>Taxa de conversão: Clientes conquistados ÷ Contatadas</b>Contatadas são as empresas com Data de prospecção preenchida, gravada na primeira saudação. Com o filtro de período, entram só as empresas com Data de prospecção no período. Por isso a taxa sobe devagar: uma empresa contatada hoje só vira cliente semanas depois. Em uma base pequena, o número vem sempre acompanhado da fração ("2 de 53").</div>
+  <div class="flag"><b>"Oportunidade" tem dois sentidos, e eu os separo</b><i>Oportunidade identificada</i> é a análise da planilha (sem site, site com problema, solução recomendada). <i>Em negociação</i> é a oportunidade comercial. Usar a mesma palavra para as duas confundiria os números.</div>
+ </div>
+</section>
+
+<section class="band" id="andamento">
+ <div class="in">
+  <h2>Em andamento: todas as prospecções ativas, ordenadas pelo prazo</h2>
+  <p class="lead">A antiga aba Hoje virou Em andamento. Ela lista todas as empresas no meio do processo, e o prazo de retorno decide a ordem: atrasadas primeiro, depois as que vencem hoje e então as próximas.</p>
+  <div class="stage" data-mk="andamento"></div>
+  <div class="op">
+   <dl class="qa">
+    <dt>O que entra</dt><dd>Empresas em Saudação enviada, Aguardando responsável, Em prospecção e Em negociação, mais os Futuros clientes cuja data chega nos próximos 7 dias. Não abordadas ficam em "Saudações sugeridas"; clientes e não interessados saem da lista.</dd>
+    <dt>Os 4 cards</dt><dd><b>Em andamento</b> (total ativo), <b>Atrasadas</b>, <b>Vencem hoje</b> e <b>Aguardando resposta</b> (saudação ou pedido de responsável sem retorno). Cada card também funciona como filtro: clicou, a lista mostra só aquele grupo.</dd>
+   </dl>
+   <dl class="qa">
+    <dt>Filtros</dt><dd>Busca, Etapa, Prazo (atrasadas, hoje, próximos 7 dias), Cidade e Segmento. A ordem padrão é pelo prazo; dá para ordenar por pontuação.</dd>
+    <dt>Ações na linha</dt><dd>Botão da etapa, "Respondeu" nas saudações enviadas (libera o pedido de responsável em lote) e, no menu, reagendar prazo, registrar interação e marcar Não interessado. O histórico de cada empresa continua no detalhe lateral.</dd>
+   </dl>
+  </div>
+  <h3 style="margin-top:20px">Meta de saudações: 10 por dia</h3>
+  <p>O card mostra o progresso até a meta de 10 e o lote já vem com o que falta para batê-la. Tratei 10 como <b>meta</b>: o <b>limite</b> de 40 por dia (R19) continua valendo como trava de segurança e só aparece se for atingido. Se você quiser que 10 seja também o limite, me avise e eu atualizo a regra.</p>
+ </div>
+</section>
+
+<section class="band white" id="prazo">
+ <div class="in">
+  <h2>Prazo de retorno: a mesma coluna, preenchida sozinha a cada avanço</h2>
+  <p class="lead">Concordo com a ideia: cada avanço de status grava uma data limite, e é ela que diz se a empresa está atrasada. Aprovado: em vez de uma coluna nova, a coluna que já existe, "Data do próximo contato" (AQ), é preenchida sozinha com +1 dia a cada avanço.</p>
+  <div class="grid2">
+   <div>
+    <h3>Por que não uma coluna nova</h3>
+    <ul>
+     <li>Duas datas (próximo contato e data máxima) iam discordar entre si, e o painel teria que escolher qual vale.</li>
+     <li>A AQ já existe, já está formatada e já é usada para atrasos. Nada muda na estrutura da planilha.</li>
+     <li>No painel ela passa a se chamar "Prazo de retorno", que descreve melhor o uso.</li>
+    </ul>
+   </div>
+   <div>
+    <h3>Prazo padrão por etapa (aprovado: +1 dia)</h3>
+    <div class="scroll"><table class="stack">
+     <thead><tr><th>Ao registrar</th><th>Prazo</th></tr></thead>
+     <tbody>
+      <tr><td>Saudação enviada</td><td>+1 dia</td></tr>
+      <tr><td>Responsável solicitado</td><td>+1 dia</td></tr>
+      <tr><td>Apresentação enviada</td><td>+1 dia</td></tr>
+      <tr><td>Lembrete enviado</td><td>+1 dia; se vencer sem resposta, fica marcada "Sem resposta após lembrete"</td></tr>
+      <tr><td>Interação registrada</td><td>+1 dia (dá para mudar a data na hora)</td></tr>
+      <tr><td>Negociação iniciada</td><td>+1 dia (dá para mudar a data na hora)</td></tr>
+      <tr><td>Futuro cliente</td><td>Data obrigatória, informada por você</td></tr>
+      <tr><td>Cliente conquistado ou Não interessado</td><td>Sem prazo (a data é limpa)</td></tr>
+     </tbody>
+    </table></div>
+    <p class="note">Prazo de 1 dia quer dizer "olhar de novo amanhã", não "mandar lembrete amanhã". Quando o prazo vence sem resposta, a empresa aparece em Atrasadas com a opção de reagendar ou marcar "Respondeu". O botão "Enviar lembrete" só aparece a partir do 5º dia sem resposta, como manda a regra do lembrete (5 a 7 dias).</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band white" id="detalhe">
+ <div class="in">
+  <h2>Detalhe lateral: abre ao clicar em qualquer prospecção</h2>
+  <p class="lead">O painel lateral da Proposta E volta, agora com o padrão novo de cores. Ele abre por cima de Em andamento ou de Empresas, sem trocar de tela, e reúne a próxima ação, a mensagem preparada, os dados, a análise e o histórico da empresa.</p>
+  <div class="stage" data-mk="drawer"></div>
+  <ul>
+   <li><b>Próxima ação:</b> o botão da etapa e a mensagem com borda tracejada, ainda não registrada.</li>
+   <li><b>Prazo de retorno</b> à vista no topo, com o atraso em vermelho e o atalho para reagendar.</li>
+   <li><b>Aba Histórico:</b> a linha do tempo da empresa, com o Desfazer da última ação. É aqui que o histórico passa a ser consultado.</li>
+   <li><b>Fechar:</b> botão X, tecla Esc ou clique fora. A lista por trás continua na mesma posição.</li>
+  </ul>
+ </div>
+</section>
+<section class="band" id="empresas">
+ <div class="in">
+  <h2>Empresas: a base inteira, com oportunidade e prioridade na tabela</h2>
+  <div class="stage" data-mk="list"></div>
+  <div class="op">
+   <dl class="qa">
+    <dt>Listagem</dt><dd>Uma linha por empresa, ordenada por Pontuação. Colunas: empresa e segmento, cidade, status, oportunidade identificada, pontuação e próximo contato, mais o botão da etapa (ícone, com o nome ao passar o mouse). Contato e telefone ficam no detalhe e entram na busca. As abas com contagem servem de visões rápidas: Todas, Não abordadas, Em andamento, Em negociação, Futuros clientes e Encerradas.</dd>
+    <dt>Filtros</dt><dd>Busca por nome, telefone ou bairro, mais Status, Cidade, Segmento, Oportunidade, Prioridade e Lote. Em "Mais filtros": Sem WhatsApp (hoje 29), Não contatar e Possível duplicidade. Os filtros ficam na URL, então voltar do detalhe mantém a lista igual.</dd>
+   </dl>
+   <dl class="qa">
+    <dt>Detalhes, contatos e oportunidades</dt><dd>Clicar na linha abre o detalhe lateral com quatro abas: <b>Próxima ação</b> (mensagem preparada e botão), <b>Dados e contatos</b> (contato atual, anteriores vindos do Histórico, telefone, links, fonte), <b>Análise</b> (presença digital, oportunidade, solução recomendada, evidências e a Estratégia comercial do segmento) e <b>Histórico</b>.</dd>
+    <dt>Ações em grupo</dt><dd>Selecionar empresas no mesmo status libera "Iniciar lote". Empresas sem WhatsApp ou com Não contatar saem da seleção com aviso.</dd>
+   </dl>
+  </div>
+ </div>
+</section>
+
+<section class="band white" id="fluxo">
+ <div class="in">
+  <h2>Como as telas se ligam numa prospecção</h2>
+  <div class="flow">
+   <div><span class="k">Empresas</span><b>Identificar</b><small>Filtrar por cidade, oportunidade e prioridade; abrir a análise; montar o lote.</small></div>
+   <div><span class="k">Em andamento</span><b>Executar</b><small>Saudações, respostas, lembretes e retornos pelo prazo, cada um com o botão da etapa.</small></div>
+   <div><span class="k">Detalhe</span><b>Registrar</b><small>Mensagem preparada, "Registrar e abrir WhatsApp", decisão do responsável, próxima data.</small></div>
+   <div><span class="k">Detalhe · Histórico</span><b>Conferir</b><small>A linha do tempo da empresa e o Desfazer da última ação ficam no próprio detalhe.</small></div>
+   <div><span class="k">Painel</span><b>Acompanhar</b><small>Funil, conversão, cidades e oportunidades para decidir onde prospectar depois.</small></div>
+  </div>
+  <p style="margin-top:16px">O detalhe é o mesmo componente nas duas telas: o que você registra em Em andamento aparece igual em Empresas. Sem a aba Histórico, a consulta de ações passa a ser sempre por empresa; a aba da planilha continua sendo gravada, porque o funil, a meta do dia e o Desfazer dependem dela.</p>
+ </div>
+</section>
+
+<section class="band" id="decidir">
+ <div class="in grid2">
+  <div>
+   <h2>Para validar antes do Figma</h2>
+   <ul>
+    <li>Em andamento no lugar de Hoje, com os 4 cards e os filtros.</li>
+    <li>Meta de 10 saudações por dia, mantendo o limite de 40 como trava.</li>
+    <li>Prazo de retorno na coluna AQ, preenchido sozinho pelos prazos padrão da tabela.</li>
+    <li>Menu com Painel, Em andamento, Empresas e Configurações, sem Histórico.</li>
+    <li>Detalhe lateral com as abas Próxima ação, Dados, Análise e Histórico.</li>
+    <li>Itens da revisão 1: botão <code>#C94F0E</code>, status neutro, funil, filtros do Painel, fonte Plus Jakarta Sans.</li>
+</ul>
+  </div>
+  <div>
+   <h2>Sugestões extras</h2>
+   <ul>
+    <li><b>"Respondeu" direto na linha.</b> Nas saudações enviadas, marcar quem respondeu libera o pedido de responsável em lote, sem abrir cada empresa.</li>
+    <li><b>Filtro "Sem WhatsApp".</b> Essas 29 empresas não podem receber mensagem; vale uma visão para completar os números.</li>
+    <li><b>Mapa como atalho.</b> Clicar na cidade leva a Empresas filtrada, ligando análise e ação.</li>
+    <li>O mapa continua sendo funcionalidade nova fora do escopo inicial; entra se você confirmar.</li>
+   </ul>
+  </div>
+ </div>
+</section>
+
+<script>
+{
+const ICONS={"circle-dashed": "<path d=\"M10.1 2.182a10 10 0 0 1 3.8 0\" /> <path d=\"M13.9 21.818a10 10 0 0 1-3.8 0\" /> <path d=\"M17.609 3.721a10 10 0 0 1 2.69 2.7\" /> <path d=\"M2.182 13.9a10 10 0 0 1 0-3.8\" /> <path d=\"M20.279 17.609a10 10 0 0 1-2.7 2.69\" /> <path d=\"M21.818 10.1a10 10 0 0 1 0 3.8\" /> <path d=\"M3.721 6.391a10 10 0 0 1 2.7-2.69\" /> <path d=\"M6.391 20.279a10 10 0 0 1-2.69-2.7\" />", "send": "<path d=\"M10.03 15.76a3 3 0 0 0-1.8-1.8l-5.71-2.08a1 1 0 0 1 .1-1.8l17-7a1 1 0 0 1 1.3 1.3l-7 17a1 1 0 0 1-1.86-.04z\" /> <path d=\"M20.7 3.3 9.34 14.66\" />", "hourglass": "<path d=\"M5 22h14\" /> <path d=\"M5 2h14\" /> <path d=\"M17 22v-4.172a2 2 0 0 0-.586-1.414L12 12l-4.414 4.414A2 2 0 0 0 7 17.828V22\" /> <path d=\"M7 2v4.172a2 2 0 0 0 .586 1.414L12 12l4.414-4.414A2 2 0 0 0 17 6.172V2\" />", "messages-square": "<path d=\"M16 10a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 14.286V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z\" /> <path d=\"M20 9a2 2 0 0 1 2 2v10.286a.71.71 0 0 1-1.212.502l-2.202-2.202A2 2 0 0 0 17.172 19H10a2 2 0 0 1-2-2v-1\" />", "handshake": "<path d=\"m11 17 2 2a1 1 0 1 0 3-3\" /> <path d=\"m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4\" /> <path d=\"m21 3 1 11h-2\" /> <path d=\"M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3\" /> <path d=\"M3 4h8\" />", "badge-check": "<path d=\"M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76\" /> <path d=\"m16 9-5.5 5.5L8 12\" />", "calendar-clock": "<path d=\"M16 2v3\" /> <path d=\"M17 15.5v1.7l1 .625\" /> <path d=\"M21 8.936V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h3.935\" /> <path d=\"M3 9h9.873\" /> <path d=\"M8 2v3\" /> <circle cx=\"17\" cy=\"17\" r=\"5\" />", "circle-x": "<circle cx=\"12\" cy=\"12\" r=\"10\" /> <path d=\"m15 9-6 6\" /> <path d=\"m9 9 6 6\" />", "ban": "<circle cx=\"12\" cy=\"12\" r=\"10\" /> <path d=\"M4.929 4.929 19.07 19.071\" />", "layout-dashboard": "<rect width=\"7\" height=\"9\" x=\"3\" y=\"3\" rx=\"1\" /> <rect width=\"7\" height=\"5\" x=\"14\" y=\"3\" rx=\"1\" /> <rect width=\"7\" height=\"9\" x=\"14\" y=\"12\" rx=\"1\" /> <rect width=\"7\" height=\"5\" x=\"3\" y=\"16\" rx=\"1\" />", "calendar-days": "<path d=\"M8 2v3\" /> <path d=\"M16 2v3\" /> <rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\" /> <path d=\"M3 9h18\" /> <path d=\"M8 13h.01\" /> <path d=\"M12 13h.01\" /> <path d=\"M16 13h.01\" /> <path d=\"M8 17h.01\" /> <path d=\"M12 17h.01\" /> <path d=\"M16 17h.01\" />", "search": "<path d=\"m21 21-4.34-4.34\" /> <circle cx=\"11\" cy=\"11\" r=\"8\" />", "undo-2": "<path d=\"M9 14 4 9l5-5\" /> <path d=\"M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5 5.5 5.5 0 0 1-5.5 5.5H11\" />", "plus": "<path d=\"M5 12h14\" /> <path d=\"M12 5v14\" />", "sliders-horizontal": "<path d=\"M10 5H3\" /> <path d=\"M12 19H3\" /> <path d=\"M14 3v4\" /> <path d=\"M16 17v4\" /> <path d=\"M21 12h-9\" /> <path d=\"M21 19h-5\" /> <path d=\"M21 5h-7\" /> <path d=\"M8 10v4\" /> <path d=\"M8 12H3\" />", "x": "<path d=\"M18 6 6 18\" /> <path d=\"m6 6 12 12\" />", "chevron-right": "<path d=\"m9 18 6-6-6-6\" />", "chevron-left": "<path d=\"m15 18-6-6 6-6\" />", "history": "<path d=\"M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8\" /> <path d=\"M3 3v5h5\" /> <path d=\"M12 7v5l4 2\" />", "settings": "<path d=\"M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915\" /> <circle cx=\"12\" cy=\"12\" r=\"3\" />", "bell": "<path d=\"M10.268 21a2 2 0 0 0 3.464 0\" /> <path d=\"M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326\" />", "filter": "<path d=\"M10 20a1 1 0 0 0 .553.895l2 1A1 1 0 0 0 14 21v-7a2 2 0 0 1 .517-1.341L21.74 4.67A1 1 0 0 0 21 3H3a1 1 0 0 0-.742 1.67l7.225 7.989A2 2 0 0 1 10 14z\" />", "phone": "<path d=\"M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384\" />", "user-round-plus": "<path d=\"M2 21a8 8 0 0 1 13.292-6\" /> <circle cx=\"10\" cy=\"8\" r=\"5\" /> <path d=\"M19 16v6\" /> <path d=\"M22 19h-6\" />", "user-round-check": "<path d=\"M2 21a8 8 0 0 1 13.292-6\" /> <circle cx=\"10\" cy=\"8\" r=\"5\" /> <path d=\"m16 19 2 2 4-4\" />", "check": "<path d=\"M20 6 9 17l-5-5\" />", "external-link": "<path d=\"M15 3h6v6\" /> <path d=\"M10 14 21 3\" /> <path d=\"M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6\" />", "inbox": "<polyline points=\"22 12 16 12 14 15 10 15 8 12 2 12\" /> <path d=\"M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11\" />", "sheet": "<rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\" ry=\"2\" /> <line x1=\"3\" x2=\"21\" y1=\"9\" y2=\"9\" /> <line x1=\"3\" x2=\"21\" y1=\"15\" y2=\"15\" /> <line x1=\"9\" x2=\"9\" y1=\"9\" y2=\"21\" /> <line x1=\"15\" x2=\"15\" y1=\"9\" y2=\"21\" />", "ellipsis-vertical": "<circle cx=\"12\" cy=\"12\" r=\"1\" /> <circle cx=\"12\" cy=\"5\" r=\"1\" /> <circle cx=\"12\" cy=\"19\" r=\"1\" />", "ellipsis": "<circle cx=\"12\" cy=\"12\" r=\"1\" /> <circle cx=\"19\" cy=\"12\" r=\"1\" /> <circle cx=\"5\" cy=\"12\" r=\"1\" />", "message-circle": "<path d=\"M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719\" />", "clock": "<circle cx=\"12\" cy=\"12\" r=\"10\" /> <path d=\"M12 6v6l4 2\" />", "map-pin": "<path d=\"M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0\" /> <circle cx=\"12\" cy=\"10\" r=\"3\" />", "building-2": "<path d=\"M10 12h4\" /> <path d=\"M10 8h4\" /> <path d=\"M14 21v-3a2 2 0 0 0-4 0v3\" /> <path d=\"M6 10H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-2\" /> <path d=\"M6 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16\" />", "triangle-alert": "<path d=\"m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3\" /> <path d=\"M12 9v4\" /> <path d=\"M12 17h.01\" />", "circle-check": "<circle cx=\"12\" cy=\"12\" r=\"10\" /> <path d=\"m16 9-5.5 5.5L8 12\" />", "arrow-up-right": "<path d=\"M7 7h10v10\" /> <path d=\"M7 17 17 7\" />", "arrow-down-right": "<path d=\"m7 7 10 10\" /> <path d=\"M17 7v10H7\" />", "pen-line": "<path d=\"M13 21h8\" /> <path d=\"M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z\" />", "chevron-down": "<path d=\"m6 9 6 6 6-6\" />", "user-round": "<circle cx=\"12\" cy=\"8\" r=\"5\" /> <path d=\"M20 21a8 8 0 0 0-16 0\" />", "trending-up": "<path d=\"M16 7h6v6\" /> <path d=\"m22 7-8.5 8.5-5-5L2 17\" />", "download": "<path d=\"M12 15V3\" /> <path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\" /> <path d=\"m7 10 5 5 5-5\" />", "circle-help": "<circle cx=\"12\" cy=\"12\" r=\"10\" /> <path d=\"M9 9.5a3 2.5 0 0 1 6 0c0 2-2 2-3 3.5\" /> <path d=\"M12 17h.01\" />", "house": "<path d=\"M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8\" /> <path d=\"M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z\" />", "list-checks": "<path d=\"M13 5h8\" /> <path d=\"M13 12h8\" /> <path d=\"M13 19h8\" /> <path d=\"m3 17 2 2 4-4\" /> <path d=\"m3 7 2 2 4-4\" />", "refresh-cw": "<path d=\"M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8\" /> <path d=\"M21 3v5h-5\" /> <path d=\"M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16\" /> <path d=\"M8 16H3v5\" />", "calendar": "<path d=\"M8 2v3\" /> <path d=\"M16 2v3\" /> <rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\" /> <path d=\"M3 9h18\" />"};
+const MAP={"w": 600, "h": 601, "m": [{"n": "Americana", "d": "M191,182L193,194L201,188L212,193L228,201L229,210L231,211L235,218L235,226L230,226L223,235L222,234L215,227L211,228L208,239L201,246L195,249L193,247L191,251L188,253L179,254L169,243L147,251L131,266L125,267L118,244L118,238L121,237L122,231L117,220L122,211L111,211L106,210L99,202L101,199L107,192L117,188L128,205L138,213L145,211L145,200L153,193L161,194L167,198L174,197L175,195L171,193L176,188L175,183L175,175L180,176L182,181L191,182Z", "c": 5, "x": 169, "y": 215}, {"n": "Artur Nogueira", "d": "M333,64L332,71L336,77L336,84L341,93L334,100L332,105L324,112L317,111L308,117L314,133L313,138L306,140L308,148L302,154L292,156L288,151L285,141L281,137L272,135L252,130L237,131L230,132L223,129L215,107L212,104L216,100L220,90L222,79L208,71L205,67L209,67L212,70L220,72L239,66L238,63L248,66L253,64L271,71L282,72L297,65L312,40L310,32L314,31L320,35L321,41L319,49L323,55L333,64Z", "c": 1, "x": 280, "y": 92}, {"n": "Campinas", "d": "M329,230L329,232L333,230L336,233L348,227L358,231L361,229L365,231L373,232L377,238L393,237L395,233L395,230L400,225L414,236L436,250L441,262L436,267L445,277L443,284L448,293L453,295L456,292L462,292L462,299L466,297L469,307L468,315L472,325L475,326L474,336L477,338L485,339L488,334L493,336L499,345L497,354L488,360L473,356L469,359L465,353L460,354L459,357L447,361L444,366L455,375L456,379L443,381L441,379L440,374L437,376L435,374L429,373L424,378L419,376L415,378L412,375L411,370L404,361L401,363L398,363L397,363L394,359L389,359L383,357L377,363L375,376L371,381L364,383L356,393L352,394L354,397L351,404L346,412L339,416L333,419L324,427L321,437L318,440L319,443L321,451L327,451L327,456L331,456L336,469L321,466L317,470L312,472L308,472L303,470L298,473L294,476L289,473L282,475L282,473L279,472L278,471L270,474L268,472L265,469L264,459L260,462L260,459L252,454L250,455L240,453L237,455L226,452L207,436L213,431L228,430L228,428L226,426L229,418L225,408L224,407L218,403L215,401L211,396L211,394L219,393L222,393L228,386L229,378L228,375L205,371L199,362L207,362L212,357L220,364L236,362L244,364L255,353L260,345L258,338L260,330L262,327L263,325L256,319L261,312L260,307L263,303L260,294L256,282L263,286L280,284L280,287L285,289L286,286L293,291L293,280L298,276L299,269L304,260L303,256L297,252L294,244L299,241L301,239L307,241L309,236L316,236L317,228L320,226L329,230Z", "c": 10, "x": 338, "y": 354}, {"n": "Cosmópolis", "d": "M223,129L230,132L237,131L252,130L272,135L281,137L285,141L288,151L292,156L302,154L306,157L296,168L291,167L290,169L290,173L294,176L298,192L298,195L292,194L288,189L283,191L281,192L285,199L284,201L282,198L277,199L272,190L270,196L266,192L265,200L258,202L255,199L252,199L245,211L245,214L238,218L239,222L243,223L241,229L235,226L235,218L231,211L229,210L228,201L212,193L201,188L193,194L191,182L182,181L180,176L175,175L185,166L184,160L189,156L193,146L207,136L211,128L200,114L209,113L212,104L215,107L223,129Z", "c": 1, "x": 247, "y": 175}, {"n": "Engenheiro Coelho", "d": "M262,37L265,38L275,29L279,32L286,32L291,25L295,26L305,33L310,32L312,40L297,64L282,72L271,71L253,64L248,66L238,63L239,66L220,72L212,70L209,67L205,67L205,64L204,57L198,51L200,37L194,34L198,29L204,27L212,19L215,5L220,0L238,0L240,2L259,31L262,37Z", "c": 0, "x": 246, "y": 42}, {"n": "Holambra", "d": "M336,105L344,119L348,133L348,141L355,154L358,159L355,160L354,165L358,169L359,171L354,172L353,173L351,172L340,172L338,169L340,164L336,162L331,163L327,166L323,170L320,181L317,184L315,187L319,188L310,194L303,192L302,195L298,195L298,193L294,176L290,173L290,169L291,167L296,168L306,157L302,154L308,148L306,140L313,138L314,133L308,117L317,111L324,112L332,105L336,104Z", "c": 0, "x": 325, "y": 159}, {"n": "Hortolândia", "d": "M221,309L221,315L229,310L229,313L242,323L258,323L260,330L258,338L260,345L255,353L244,364L236,362L220,364L212,357L207,362L199,362L193,355L192,354L190,353L188,351L191,348L188,338L202,334L206,322L204,319L200,319L206,308L206,300L210,298L217,307L221,309Z", "c": 11, "x": 218, "y": 334}, {"n": "Indaiatuba", "d": "M226,452L237,455L240,453L250,455L252,454L260,459L260,462L264,459L265,469L268,472L270,474L278,471L279,472L282,473L282,475L289,473L294,476L298,473L303,470L308,472L305,476L311,485L310,494L311,498L302,499L300,502L293,501L288,508L283,506L278,508L269,507L267,509L270,512L270,519L277,541L289,561L290,566L290,570L286,581L296,591L291,601L289,600L281,592L279,584L260,583L238,576L234,571L226,569L208,567L203,570L195,564L191,557L192,548L191,546L189,541L181,540L178,545L169,549L163,541L159,532L157,531L160,516L162,500L176,485L175,478L171,475L167,463L171,456L178,445L182,445L181,441L186,440L192,428L207,436L226,452Z", "c": 4, "x": 243, "y": 507}, {"n": "Itatiba", "d": "M536,373L538,381L544,383L557,377L568,376L571,378L577,374L592,377L598,375L600,376L589,386L581,398L571,398L565,406L568,409L568,413L562,414L561,418L555,415L553,417L556,419L551,421L551,426L535,433L536,434L540,434L546,440L555,438L557,447L563,451L561,457L559,460L553,469L548,471L547,482L543,485L544,496L538,500L535,499L532,505L528,503L524,505L520,504L516,504L515,508L513,506L506,506L501,511L496,508L496,505L491,503L485,503L485,506L478,504L476,502L471,493L464,488L459,486L455,480L451,481L448,476L447,478L444,475L442,479L441,478L439,476L437,477L433,473L430,466L429,464L432,460L437,457L435,450L432,449L433,443L421,419L421,415L422,408L428,404L431,401L437,396L438,391L445,388L450,389L457,383L457,379L459,382L460,385L468,386L470,382L480,379L482,384L494,377L510,381L515,375L517,373L518,372L530,371L531,371L536,373Z", "c": 0, "x": 505, "y": 437}, {"n": "Jaguariúna", "d": "M366,152L367,153L371,151L379,154L384,168L393,166L400,168L405,169L409,170L412,171L414,174L416,177L409,184L413,183L418,190L413,194L406,193L402,197L408,208L402,215L405,221L400,225L395,230L395,233L393,237L377,238L373,232L365,231L361,229L358,231L348,227L336,233L333,230L329,232L329,230L320,226L317,228L316,236L309,236L307,241L301,239L299,241L301,228L299,221L311,213L312,209L314,205L322,205L328,201L325,191L319,188L315,187L317,184L320,182L323,170L327,166L331,163L336,162L340,164L338,169L340,172L351,172L353,173L354,172L359,171L358,169L354,165L355,160L358,159L355,155L348,141L360,134L362,140L365,142L366,152Z", "c": 2, "x": 357, "y": 192}, {"n": "Monte Mor", "d": "M144,351L151,355L161,351L168,359L176,360L178,358L179,356L190,353L192,353L193,355L199,362L205,371L228,375L229,378L228,386L222,393L219,393L211,394L211,396L215,401L218,403L224,407L225,408L229,418L226,426L228,428L228,430L213,431L207,436L192,428L186,440L181,441L182,445L178,445L171,456L167,463L160,452L156,450L149,453L141,447L124,436L106,419L102,418L99,417L96,415L90,410L86,402L94,395L100,397L97,381L100,368L95,366L97,363L94,358L95,349L99,347L105,338L132,324L138,345L144,351Z", "c": 1, "x": 164, "y": 395}, {"n": "Morungaba", "d": "M507,304L508,307L514,304L513,307L517,308L519,311L517,314L521,318L526,316L527,314L531,319L537,315L537,323L547,322L549,322L548,326L555,326L557,322L555,320L559,318L560,328L563,332L561,337L564,337L566,338L563,342L566,344L565,350L568,349L570,342L577,346L576,338L586,339L585,343L592,343L593,353L590,365L593,371L592,377L577,374L571,378L568,376L557,377L544,383L538,381L536,373L531,371L530,371L518,372L517,373L515,375L510,381L494,377L482,384L480,379L470,382L468,386L460,385L459,382L457,379L455,375L444,366L447,361L459,357L460,354L465,353L469,359L473,356L488,360L497,354L499,345L493,336L488,334L485,339L477,338L474,336L475,326L472,325L468,315L469,307L479,307L484,312L494,311L497,313L502,306L504,308L507,304Z", "c": 0, "x": 521, "y": 344}, {"n": "Nova Odessa", "d": "M221,247L219,249L220,262L218,269L223,275L215,277L212,273L210,271L208,272L206,275L199,276L193,274L186,277L176,271L171,272L171,275L172,280L164,290L158,295L140,303L140,293L137,291L133,293L120,292L125,267L131,266L147,251L169,243L179,254L188,253L191,251L193,247L195,249L201,246L208,239L210,228L215,227L222,234L223,235L221,247Z", "c": 5, "x": 186, "y": 265}, {"n": "Paulínia", "d": "M292,194L298,195L302,195L303,192L310,194L319,188L325,191L328,201L322,205L314,205L312,209L311,213L299,221L301,228L299,241L294,244L297,252L303,256L304,260L299,269L298,276L293,280L293,291L286,286L285,289L280,287L280,284L263,286L256,282L249,285L243,277L236,276L231,269L223,275L218,269L220,262L219,249L221,247L223,235L230,226L235,226L241,229L243,223L239,222L238,218L245,214L245,211L252,199L255,199L258,202L265,200L266,192L270,196L272,190L277,199L282,198L284,201L285,199L281,192L283,191L288,189L292,194Z", "c": 44, "x": 274, "y": 230}, {"n": "Pedreira", "d": "M418,190L427,197L431,203L433,193L439,192L441,195L445,195L448,192L453,195L455,200L451,215L453,217L458,216L466,227L469,231L468,237L476,241L475,249L485,261L485,278L489,281L484,296L482,298L484,312L479,307L469,307L466,297L462,299L462,292L456,292L453,295L448,293L443,284L445,277L436,267L441,262L436,250L414,236L400,225L405,221L402,215L408,208L402,197L406,193L413,194L418,190Z", "c": 0, "x": 447, "y": 242}, {"n": "Santa Bárbara d'Oeste", "d": "M106,210L111,211L122,211L117,220L122,231L121,237L118,238L118,244L125,267L120,292L120,298L116,299L112,312L120,314L132,324L105,338L99,347L95,349L94,358L90,356L83,360L66,351L66,347L62,346L62,338L56,332L57,313L54,313L43,324L34,323L32,316L21,320L16,318L13,319L7,320L0,313L2,301L8,294L7,290L12,284L18,268L24,265L25,254L23,249L26,243L23,239L14,230L28,221L29,223L32,229L38,232L41,227L45,230L48,228L49,223L53,225L59,221L61,216L71,211L77,211L82,214L89,211L99,202L106,210Z", "c": 0, "x": 64, "y": 274}, {"n": "Santo Antônio de Posse", "d": "M396,91L404,106L410,107L410,102L413,99L423,100L425,104L425,109L427,109L442,98L448,87L460,87L457,108L453,112L454,114L459,113L461,115L458,118L461,119L461,123L465,129L452,141L447,141L442,146L441,148L444,155L441,159L441,170L437,170L426,180L419,183L418,190L413,183L409,184L416,177L414,174L412,171L409,170L405,169L400,168L393,166L384,168L379,154L371,151L367,153L366,152L365,142L362,140L360,134L348,141L348,133L344,119L336,105L339,108L344,106L348,108L354,99L364,100L370,96L378,85L396,91Z", "c": 0, "x": 408, "y": 132}, {"n": "Sumaré", "d": "M176,271L186,277L193,274L199,276L206,275L208,272L210,271L212,273L215,277L223,275L231,269L236,276L243,277L249,285L256,282L260,294L263,303L260,307L261,312L256,319L263,325L262,327L260,330L258,323L242,323L229,313L229,310L221,315L221,309L217,307L210,298L206,300L206,308L200,319L204,319L206,322L202,334L188,338L191,348L188,351L190,353L179,356L178,358L176,360L168,359L161,351L151,355L144,351L138,345L132,324L120,314L112,312L116,299L120,298L120,292L133,293L137,291L140,293L140,303L158,295L164,290L172,280L171,275L171,272L176,271Z", "c": 27, "x": 196, "y": 307}, {"n": "Valinhos", "d": "M394,359L397,363L398,363L401,363L404,361L411,370L412,375L415,378L419,376L424,378L429,373L435,374L437,376L440,374L441,379L443,381L456,379L455,375L457,379L457,383L450,389L445,388L438,391L437,396L431,401L428,404L422,408L421,415L421,419L433,443L423,445L404,442L400,435L382,435L369,434L367,437L368,445L363,445L361,451L357,455L352,453L351,455L347,456L348,464L345,463L341,468L344,470L344,473L341,471L337,469L336,469L331,456L327,456L327,451L321,451L319,443L318,440L321,437L324,427L333,419L339,416L346,412L351,404L354,397L352,394L356,393L364,383L371,381L375,376L377,363L382,358L389,359L394,359Z", "c": 4, "x": 385, "y": 411}, {"n": "Vinhedo", "d": "M404,442L423,445L433,443L432,449L435,450L437,457L432,460L429,464L425,465L425,467L424,471L419,472L416,475L414,477L409,480L402,478L399,481L392,478L389,483L378,492L377,496L374,494L371,504L374,510L374,515L373,517L367,507L360,503L359,495L353,493L350,487L351,484L344,479L344,475L344,473L344,470L341,468L345,463L348,464L347,456L351,455L352,453L357,455L361,451L363,445L368,445L367,437L369,434L382,435L400,435L404,442Z", "c": 0, "x": 383, "y": 470}]};
+const I=(n,s=16)=>`<svg class="i" width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[n]||''}</svg>`;
+const ST={na:['Não abordado','circle-dashed','#44505C'],sa:['Saudação enviada','send','#0B5C8A'],ag:['Aguardando responsável','hourglass','#7A4F00'],pr:['Em prospecção','messages-square','#4338CA'],ne:['Em negociação','handshake','#A3195B'],co:['Cliente conquistado','badge-check','#17703A'],fu:['Futuro cliente','calendar-clock','#0F6B63'],ni:['Não interessado','circle-x','#8F2D22'],nc:['Não contatar','ban','#fff']};
+const SX=k=>`<span class="sx ${k==='nc'?'nc':''}" style="--c:${ST[k][2]}">${I(ST[k][1],13)}${ST[k][0]}</span>`;
+const STX=k=>`<span class="st" style="--c:${ST[k][2]}">${I(ST[k][1],13)}${ST[k][0]}</span>`;
+const OLD=k=>`<span class="bd ${k}">${I(ST[k][1],12)}${ST[k][0]}</span>`;
+const LOGO=`<svg width="24" height="24" viewBox="0 0 22 22" aria-hidden="true"><rect x="2" y="2" width="8" height="8" rx="2" fill="#16181D"/><rect x="12" y="2" width="8" height="8" rx="2" fill="#16181D"/><rect x="2" y="12" width="8" height="8" rx="2" fill="#16181D"/><rect x="12" y="12" width="8" height="8" rx="2" fill="#F26B1D"/></svg>`;
+const ini=s=>s.split(' ').filter(w=>w.length>2).slice(0,2).map(w=>w[0]).join('').toUpperCase();
+const side=on=>`<div class="side"><div class="logo">${LOGO}Prospect <small>AI</small></div><div class="gl">Principal</div>${[['Painel','layout-dashboard'],['Em andamento','list-checks','6'],['Empresas','building-2']].map(([n,i,b])=>`<div class="it ${n===on?'on':''}">${I(i,18)}${n}${b?`<em>${b}</em>`:''}</div>`).join('')}<div class="gl">Sistema</div><div class="it">${I('settings',18)}Configurações</div><div class="it">${I('circle-help',18)}Ajuda</div><div style="margin-top:auto" class="row"><span class="av" style="background:#16181D;color:#fff;margin-left:6px">FV</span><div><b style="font-weight:600">Fábio</b><div class="m" style="font-size:11px">DevSpace Web</div></div></div></div>`;
+const head=(t,sub,right)=>`<div class="sb"><div><h6>${t}</h6><div class="m">${sub}</div></div><div class="row">${right}</div></div>`;
+const srch=`<div class="srch">${I('search',15)}Buscar empresa, telefone, bairro…</div>`;
+const R=[
+ {e:'Vet Horizonte 24h',s:'Clínica veterinária',c:'Sumaré',k:'ag',d:'Atrasado 2 d',l:1,ct:'Recepção',t:'(19) 9····-·412',a:'Enviar lembrete',ai:'clock',o:'Sem site',p:80,w:'Sem resposta há 6 dias'},
+ {e:'Odonto Nova Paulínia',s:'Clínica odontológica',c:'Paulínia',k:'sa',d:'Hoje',ct:'Atendimento',t:'(19) 9····-·118',a:'Solicitar responsável',ai:'send',o:'Site com problema',p:45,w:'Respondeu ontem'},
+ {e:'Solar Real Park',s:'Energia solar',c:'Sumaré',k:'pr',d:'Hoje',ct:'Marcos (sócio)',t:'(19) 9····-·907',a:'Registrar interação',ai:'pen-line',o:'Site com problema',p:40,w:'Retorno combinado'},
+ {e:'Caçambas Cascata',s:'Locação de caçambas',c:'Paulínia',k:'ne',d:'18/12',ct:'Renata',t:'(19) 9····-·233',a:'Concluir',ai:'check',o:'Sem site',p:80,w:''},
+ {e:'Contábil Itapoan',s:'Contabilidade',c:'Paulínia',k:'na',d:'—',ct:'—',t:'(19) 9····-·540',a:'Enviar saudação',ai:'send',o:'—',p:10,w:''},
+ {e:'Serralheria Bela Vista',s:'Serralheria',c:'Sumaré',k:'fu',d:'05/01',ct:'Paulo',t:'(19) 9····-·661',a:'Retomar contato',ai:'refresh-cw',o:'Sem site',p:65,w:''},
+ {e:'Clima Calegaris',s:'Climatização',c:'Paulínia',k:'na',d:'—',ct:'—',t:'(19) 3···-·210',a:'',ai:'',o:'Site com problema',p:40,w:''},
+ {e:'Gráfica Azenha',s:'Comunicação visual',c:'Nova Odessa',k:'co',d:'—',ct:'Juliana',t:'(19) 9····-·075',a:'',ai:'',o:'Sem site',p:65,w:''},
+];
+const kpi=(l,n,sub,pct,ic,o)=>`<div class="card kpi"><div class="sb"><span class="m" style="font-weight:500;white-space:nowrap">${l}</span><span class="ico">${I(ic,17)}</span></div><div class="n">${n}</div><div class="m" style="font-size:11.5px;margin-bottom:8px;white-space:nowrap">${sub}</div><div class="bar ${o?'o':''}"><i style="width:${pct}%"></i></div></div>`;
+const bars=()=>{const a=[4,6,0,8,10,12,0,0,9,11,14,10,12,8],b=[1,2,0,2,3,4,0,0,3,2,5,4,3,2];const W=600,H=190,L=34,R=14,mx=16,n=a.length,st=(W-L-R)/(n-1),X=i=>L+i*st,Y=v=>H-v/mx*H,hv=10;let g='';[0,4,8,12,16].forEach(v=>{g+=`<line x1="${L}" x2="${W}" y1="${Y(v)}" y2="${Y(v)}" stroke="#ECEBE8"/><text class="ax" x="${L-10}" y="${Y(v)+3.5}" text-anchor="end">${v}</text>`});a.forEach((v,i)=>{if(i%2===0||i===n-1)g+=`<text class="ax" x="${X(i)}" y="${H+20}" text-anchor="middle">${i+1}/12</text>`});g+=`<line x1="${X(hv)}" x2="${X(hv)}" y1="0" y2="${H}" stroke="#D1D5DB" stroke-width="1"/>`;const pl=(d,c)=>`<polyline points="${d.map((v,i)=>X(i)+','+Y(v)).join(' ')}" fill="none" stroke="${c}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>`;g+=pl(b,'#3D4452')+pl(a,'#F26B1D');g+=`<circle cx="${X(hv)}" cy="${Y(a[hv])}" r="5" fill="#F26B1D" stroke="#fff" stroke-width="2"/><circle cx="${X(hv)}" cy="${Y(b[hv])}" r="5" fill="#3D4452" stroke="#fff" stroke-width="2"/>`;const dot=c=>`<i style="width:14px;height:3px;border-radius:99px;background:${c};display:inline-block"></i>`;return `<svg width="100%" viewBox="0 -8 ${W} ${H+34}">${g}</svg><div style="position:absolute;left:calc(${X(hv)/W*100}% - 200px);top:86px;background:#fff;border:1px solid #E5E7EB;border-radius:8px;box-shadow:0 4px 12px rgb(16 18 22/.10);font-size:12px;min-width:170px"><div style="padding:8px 12px;border-bottom:1px solid #E5E7EB;font-weight:600">11 de dez.</div><div style="padding:8px 12px;display:grid;gap:6px"><div class="sb" style="gap:14px"><span class="row" style="gap:8px">${dot('#F26B1D')}Saudações</span><b style="font-variant-numeric:tabular-nums">14</b></div><div class="sb" style="gap:14px"><span class="row" style="gap:8px">${dot('#3D4452')}Apresentações</span><b style="font-variant-numeric:tabular-nums">5</b></div></div></div>`};
+const funnel=()=>{const f=[['Saudação enviada',53,'send'],['Responderam',32,'messages-square'],['Apresentação enviada',17,'messages-square'],['Em negociação',5,'handshake'],['Cliente conquistado',2,'badge-check']];return `<div style="display:grid;gap:8px;margin-top:12px">${f.map(([t,n,ic],i)=>`<div class="bl"><div class="blr" style="--w:${Math.max(8,n/53*100)}%;--bc:${i===4?'#FDE7D9':'#EDECE9'}">${I(ic,13)}<span>${t}</span></div><div style="text-align:right;white-space:nowrap"><b>${n}</b>${i?`<span class="m" style="font-size:11px;margin-left:6px">${Math.round(n/f[i-1][1]*100)}%</span>`:''}</div></div>`).join('')}</div><div class="m" style="font-size:11.5px;margin-top:12px;border-top:1px solid var(--ln);padding-top:10px">Fora do funil: <b style="color:var(--ink)">62</b> não abordadas · <b style="color:var(--ink)">4</b> futuros clientes · <b style="color:var(--ink)">13</b> não interessadas</div>`};
+const CITY=[['Paulínia',44,21,23],['Sumaré',27,14,21],['Hortolândia',11,6,8],['Campinas',10,5,7],['Nova Odessa',5,3,3],['Americana',5,2,3],['Outras 6',13,2,2]];
+const mapsvg=()=>{const RAMP=[[0,'#F1F0ED'],[1,'#FDE7D9'],[3,'#FAC3A0'],[6,'#F59A63'],[16,'#F26B1D'],[31,'#B9440B']];const col=n=>{let c=RAMP[0][1];for(const [t,v] of RAMP)if(n>=t)c=v;return c};return `<svg class="mapw" viewBox="40 20 560 560" width="100%" height="220">${MAP.m.map(m=>`<path d="${m.d}" fill="${col(m.c)}"/>`).join('')}${MAP.m.filter(m=>m.c>=10).map(m=>`<text x="${m.x}" y="${m.y+(m.n==='Hortolândia'?24:0)}" text-anchor="middle" style="font-size:26px;stroke-width:6px">${m.c}</text>`).join('')}</svg>`};
+const mk={};
+mk.dash=()=>`<div class="mk" style="grid-template-columns:240px 1fr;height:1010px">${side('Painel')}<div class="main" style="display:grid;grid-template-rows:auto auto auto 310px minmax(0,1fr)">${head('Painel','Situação atual e atividade no período','')}
+<div class="row" style="gap:8px"><span class="fb">${I('calendar',14)}Período: <b>Últimos 30 dias</b>${I('chevron-down',13)}</span><span class="fb">${I('map-pin',14)}Cidade: <b>Todas</b>${I('chevron-down',13)}</span><span class="fb">${I('building-2',14)}Segmento: <b>Todos</b>${I('chevron-down',13)}</span><span class="m" style="margin-left:6px">Limpar</span></div>
+<div style="display:grid;grid-template-columns:repeat(5,1fr);gap:14px">${kpi('Contatadas','53','46% das 115 empresas',46,'send',1)}${kpi('Em andamento','34','64% das contatadas',64,'hourglass')}${kpi('Em negociação','3','6% das contatadas',6,'handshake')}${kpi('Clientes','2','4% das contatadas',4,'badge-check')}<div class="card kpi"><div class="sb"><span class="m" style="font-weight:500;white-space:nowrap">Conversão</span><span class="ico">${I('trending-up',17)}</span></div><div class="n">3,8%</div><div class="m" style="font-size:11.5px;white-space:nowrap">2 clientes de 53 contatadas</div></div></div>
+<div style="display:grid;grid-template-columns:1.55fr 1fr;gap:16px;min-height:0"><div class="card" style="position:relative;overflow:hidden"><div class="sb"><div><div class="ct">Atividade por dia</div><div class="m" style="font-size:12px">Registros do Histórico no período</div></div><div class="row" style="gap:14px;font-size:12px"><span class="row m" style="gap:6px"><i style="width:14px;height:3px;border-radius:99px;background:#F26B1D;display:inline-block"></i>Saudações</span><span class="row m" style="gap:6px"><i style="width:14px;height:3px;border-radius:99px;background:#3D4452;display:inline-block"></i>Apresentações</span></div></div><div style="margin-top:12px">${bars()}</div></div>
+<div class="card" style="overflow:hidden"><div class="sb"><div class="ct">Funil da prospecção</div><span class="m" style="font-size:11.5px">passagem entre etapas</span></div>${funnel()}</div></div>
+<div style="display:grid;grid-template-columns:1.55fr 1fr;gap:16px;min-height:0"><div class="card" style="overflow:hidden"><div class="sb"><div class="ct">Empresas por cidade</div><div class="row" style="gap:4px;background:#F3F2EF;border-radius:10px;padding:3px">${['Empresas','Contatadas','Com oportunidade'].map((t,i)=>`<span style="padding:4px 10px;border-radius:8px;font-weight:600;font-size:11.5px;${i?'color:var(--mut)':'background:#fff;box-shadow:0 1px 2px rgb(0 0 0/.08)'}">${t}</span>`).join('')}</div></div><div style="display:grid;grid-template-columns:.85fr 1.15fr;gap:14px;align-items:center;margin-top:8px">${mapsvg()}<table><thead><tr><th>Cidade</th><th style="text-align:right">Empresas</th><th style="text-align:right">Contat.</th><th style="text-align:right">Oport.</th></tr></thead><tbody>${CITY.map(([c,a,b,d],i)=>`<tr><td style="padding:6px 8px;white-space:nowrap">${c}</td><td style="padding:6px 8px;text-align:right;font-weight:600">${a}</td><td style="padding:6px 8px;text-align:right">${b}</td><td style="padding:6px 8px;text-align:right">${d}</td></tr>`).join('')}</tbody></table></div></div>
+<div class="card" style="overflow:hidden"><div class="sb"><div class="ct">Oportunidades identificadas</div><span class="m" style="font-size:11.5px">análise da planilha</span></div><div style="display:grid;gap:14px;margin-top:16px">${[['Sem site próprio',30,'Critério "Sem site"',1],['Site com problema',37,'Critério "Site c/ problemas"',1],['Sem necessidade evidente',48,'Nenhum dos dois critérios',0]].map(([t,n,s,o])=>`<div><div class="sb"><span style="font-weight:600">${t}</span><span><b style="font-size:16px">${n}</b><span class="m" style="font-size:11.5px"> · ${Math.round(n/115*100)}%</span></span></div><div class="bar ${o?'o':''}" style="margin:6px 0 3px"><i style="width:${n/115*100}%"></i></div><div class="m" style="font-size:11px">${s}</div></div>`).join('')}<div class="m" style="font-size:11.5px;border-top:1px solid var(--ln);padding-top:10px">Clique para abrir Empresas filtrada</div></div></div></div>
+</div></div>`;
+const hrow=(r,btn=true,tog)=>`<div class="hr"><span class="av">${ini(r.e)}</span><div style="min-width:0"><span class="nm">${r.e}</span><span class="m" style="font-size:11.5px">${r.c} · ${r.s}</span></div><div>${STX(r.k)}</div><div class="why">${r.l?`<span class="late">${r.d}</span> · `:''}${r.w}</div><div class="row" style="gap:6px;justify-content:flex-end">${tog?`<span class="row m" style="gap:6px;font-size:12px">Respondeu <span class="tog ${tog>1?'on':''}"></span></span>`:''}${btn?`<span class="btn b2">${I(r.ai,14)}${r.a}</span>`:''}<span class="ib" style="width:30px;height:30px;border:0">${I('ellipsis-vertical',16)}</span></div></div>`;
+mk.hoje=()=>`<div class="mk" style="grid-template-columns:240px 1fr;height:860px">${side('Hoje')}<div class="main">${head('Hoje','Terça, 15 de dezembro',`${srch}`)}
+<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:14px">${[['Atrasados','2','calendar-clock','late'],['Retornos de hoje','4','calendar',''],['Lembretes devidos','3','clock',''],['Registradas hoje','14','list-checks','']].map(([t,n,ic,c])=>`<div class="card row" style="padding:14px 16px"><span class="ico">${I(ic,17)}</span><div><div class="m" style="font-size:12px">${t}</div><div class="${c}" style="font-size:22px;font-weight:700;line-height:1.1">${n}</div></div></div>`).join('')}</div>
+<div style="display:grid;grid-template-columns:2.1fr 1fr;gap:16px;min-height:0">
+<div class="card" style="padding:0;overflow:hidden">
+<div class="grp2"><span class="row" style="gap:8px;color:#B42318">${I('triangle-alert',15)}Atrasados <small>2</small></span></div>${hrow(R[0])}${hrow({...R[2],l:1,d:'Atrasado 1 d',w:'Retorno combinado'})}
+<div class="grp2"><span class="row" style="gap:8px">${I('calendar',15)}Retornos de hoje <small>4</small></span></div>${hrow(R[3])}${hrow({...R[5],w:'Futuro cliente: data chegou'})}
+<div class="grp2"><span class="row" style="gap:8px">${I('messages-square',15)}Responderam? <small>Marque quem respondeu à saudação</small></span><span class="btn b1">${I('send',14)}Solicitar responsável (2)</span></div>${hrow({...R[1],w:'Saudação há 1 dia'},false,2)}${hrow({e:'Fisio Centro',s:'Fisioterapia',c:'Sumaré',k:'sa',w:'Saudação há 1 dia'},false,2)}${hrow({e:'Imob. Flamboyant',s:'Imobiliária',c:'Paulínia',k:'sa',w:'Saudação há 2 dias'},false,1)}
+</div>
+<div style="display:grid;gap:16px;align-content:start"><div class="card"><div class="ct">Saudações de hoje</div><div style="font-size:30px;font-weight:700;letter-spacing:-.02em;margin:8px 0 2px">12<span class="m" style="font-size:16px;font-weight:500"> / 40</span></div><div class="m" style="font-size:12px;margin-bottom:10px">28 ainda disponíveis hoje</div><div class="bar o"><i style="width:30%"></i></div><span class="btn b1" style="width:100%;justify-content:center;margin-top:14px;padding:10px">${I('send',14)}Iniciar lote de 20 saudações</span></div>
+<div class="card"><div class="sb"><div class="ct">Saudações sugeridas</div><span class="m" style="font-size:11.5px">por pontuação</span></div>${[['Pet Shop Ypê','Paulínia',80],['Advocacia Bressani','Paulínia',80],['Estética Vista Alegre','Paulínia',80],['Pilates Picerno','Sumaré',65],['Buffet Alvorada','Sumaré',65]].map(([e,c,p])=>`<div class="li"><span class="av">${ini(e)}</span><div style="flex:1;min-width:0"><span class="nm">${e}</span><span class="m" style="font-size:11.5px">${c} · Sem site</span></div><span class="chip2 w">${p} pts</span></div>`).join('')}</div></div>
+</div></div></div>`;
+const table=()=>`<div class="card" style="padding:0;overflow:hidden"><table><thead><tr><th style="width:36px"><span class="cbx"></span></th><th>Empresa</th><th>Cidade</th><th>Status</th><th>Oportunidade</th><th>Pts</th><th>Próximo</th><th></th></tr></thead><tbody>${R.map((r,i)=>`<tr><td><span class="cbx ${i===4||i===6?'on':''}"></span></td><td><div class="row"><span class="av">${ini(r.e)}</span><div><b>${r.e}</b><span class="m">${r.s}</span></div></div></td><td><div class="row" style="gap:5px">${I('map-pin',13)}${r.c}</div></td><td>${SX(r.k)}</td><td>${r.o==='—'?'<span class="m">—</span>':`<span class="chip2 ${r.o==='Sem site'?'w':''}">${r.o==='Site com problema'?'Site c/ problema':r.o}</span>`}</td><td><span class="mono">${r.p}</span></td><td><span class="${r.l?'late':''}">${r.d}</span></td><td><div class="row" style="justify-content:flex-end;gap:4px">${r.a?`<span class="btn b2" style="padding:6px 9px" title="${r.a}">${I(r.ai,14)}</span>`:r.k==='na'?'<span class="m" style="font-size:11px">Sem WhatsApp</span>':''}<span class="ib" style="width:28px;height:28px;border:0">${I('ellipsis-vertical',16)}</span></div></td></tr>`).join('')}</tbody></table></div>`;
+const tab=(t,n,on)=>`<span class="${on?'on':''}">${t}<em>${n}</em></span>`;
+mk.list=()=>`<div class="mk" style="grid-template-columns:240px 1fr;height:820px">${side('Empresas')}<div class="main">${head('Empresas <span class="chip neu" style="font-size:12px;vertical-align:4px">115</span>','Base de leads da planilha, ordenada por pontuação',`${srch}<span class="btn b1">${I('plus',14)}Nova empresa</span>`)}
+<div class="tabs">${tab('Todas',115,1)}${tab('Não abordadas',62)}${tab('Em andamento',34)}${tab('Em negociação',3)}${tab('Futuros clientes',4)}${tab('Encerradas',15)}</div>
+<div class="sb"><div class="row" style="gap:8px"><span class="fb">Status <b>Todos</b>${I('chevron-down',13)}</span><span class="fb">Cidade <b>Paulínia, Sumaré</b>${I('x',12)}</span><span class="fb">Oportunidade <b>Todas</b>${I('chevron-down',13)}</span><span class="fb">${I('sliders-horizontal',14)}Mais filtros</span></div><div class="row"><span class="m" style="white-space:nowrap">2 selecionadas</span><span class="btn bdark">${I('send',14)}Iniciar lote</span></div></div>
+${table()}</div></div>`;
+const H=[
+ ['14:32','Odonto Nova Paulínia','Saudação enviada','send','na','sa','Atendimento','"Boa tarde, tudo bem?"',0],
+ ['14:31','Pet Shop Ypê','Ação desfeita','undo-2','sa','na','—','Número errado',0],
+ ['14:30','Pet Shop Ypê','Saudação enviada','send','na','sa','—','"Boa tarde, tudo bem?"',1],
+ ['11:05','Solar Real Park','Interação registrada','pen-line','','', 'Marcos (sócio)','Pediu orçamento de landing page · retorno 15/12',0],
+ ['10:12','Vet Horizonte 24h','Novo contato informado','user-round-plus','ag','sa','Dra. Paula','Recepção indicou a sócia',0],
+ ['09:40','Caçambas Cascata','Negociação iniciada','handshake','pr','ne','Renata','Quer proposta até sexta',0]];
+mk.hist=()=>`<div class="mk" style="grid-template-columns:240px 1fr;height:640px">${side('Histórico')}<div class="main">${head('Histórico','Todas as ações registradas, mais recentes primeiro',srch)}
+<div class="row" style="gap:8px"><span class="fb">${I('calendar',14)}Período <b>Últimos 7 dias</b>${I('chevron-down',13)}</span><span class="fb">Tipo <b>Todos</b>${I('chevron-down',13)}</span><span class="fb">Cidade <b>Todas</b>${I('chevron-down',13)}</span><span class="m" style="margin-left:auto">126 registros no período</span></div>
+<div class="card" style="padding:0;overflow:hidden"><div class="grp2">Hoje, 15 de dezembro <small>14 registros</small></div><table><thead><tr><th>Hora</th><th>Empresa</th><th>Ação</th><th>Status</th><th>Observação ou mensagem</th></tr></thead><tbody>${H.map(([h,e,a,ic,f,t,c,o,u],i)=>`<tr style="${u?'opacity:.55':''}"><td class="mono">${h}</td><td><b style="${u?'text-decoration:line-through':''}">${e}</b></td><td><span class="row" style="gap:6px">${I(ic,14)}${a}${u?' <span class="chip2">desfeita</span>':''}${i===0?' <span style="color:var(--o700);font-weight:600;margin-left:4px">Desfazer</span>':''}</span></td><td>${f?`<span class="row" style="gap:6px">${STX(f)}${I('chevron-right',13)}${STX(t)}</span>`:'<span class="m">sem mudança</span>'}</td><td class="m" style="max-width:200px;overflow:hidden;text-overflow:ellipsis">${o}</td></tr>`).join('')}</tbody></table></div></div></div>`;
+const prow=(r,pz,tog)=>`<div class="hr"><span class="av">${ini(r.e)}</span><div style="min-width:0"><span class="nm">${r.e}</span><span class="m" style="font-size:11.5px">${r.c} · ${r.s}</span></div><div>${STX(r.k)}</div><div class="why">${pz}</div><div class="row" style="gap:6px;justify-content:flex-end">${tog?`<span class="row m" style="gap:6px;font-size:12px">Respondeu <span class="tog ${tog>1?'on':''}"></span></span>`:`<span class="btn b2">${I(r.ai,14)}${r.a}</span>`}<span class="ib" style="width:30px;height:30px;border:0">${I('ellipsis-vertical',16)}</span></div></div>`;
+const late=(d,t)=>`<span class="late">${d}</span> · ${t}`;
+mk.andamento=()=>`<div class="mk" style="grid-template-columns:240px 1fr;height:900px">${side('Em andamento')}<div class="main">${head('Em andamento','34 prospecções ativas, ordenadas pelo prazo de retorno',srch)}
+<div class="sb"><div class="row" style="gap:8px"><span class="fb">Etapa <b>Todas</b>${I('chevron-down',13)}</span><span class="fb">${I('calendar',14)}Prazo <b>Todos</b>${I('chevron-down',13)}</span><span class="fb">${I('map-pin',14)}Cidade <b>Todas</b>${I('chevron-down',13)}</span><span class="fb">Segmento <b>Todos</b>${I('chevron-down',13)}</span><span class="m" style="margin-left:6px">Limpar</span></div><span class="fb">Ordenar: <b>Prazo</b>${I('chevron-down',13)}</span></div>
+<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:14px">${[['Em andamento','34','list-checks','',1],['Atrasadas','2','triangle-alert','late'],['Vencem hoje','4','calendar',''],['Aguardando resposta','23','hourglass','']].map(([t,n,ic,c,on])=>`<div class="card row" style="padding:14px 16px;${on?'border-color:#F26B1D;box-shadow:0 0 0 1px #F26B1D':''}"><span class="ico">${I(ic,17)}</span><div><div class="m" style="font-size:12px">${t}</div><div class="${c}" style="font-size:22px;font-weight:700;line-height:1.1">${n}</div></div></div>`).join('')}</div>
+<div style="display:grid;grid-template-columns:2.1fr 1fr;gap:16px;min-height:0">
+<div class="card" style="padding:0;overflow:hidden">
+<div class="sb" style="padding:10px 16px;background:#FFF5EE;border-bottom:1px solid #FDE7D9"><span class="row" style="gap:8px;font-weight:600">${I('check',15)}2 marcadas como "respondeu"</span><span class="btn b1">${I('send',14)}Solicitar responsável (2)</span></div>
+<div class="grp2"><span class="row" style="gap:8px;color:#B42318">${I('triangle-alert',15)}Atrasadas <small>2</small></span></div>${prow(R[0],late('13/12','lembrete'))}${prow(R[2],late('14/12','retorno combinado'))}
+<div class="grp2"><span class="row" style="gap:8px">${I('calendar',15)}Vencem hoje <small>4</small></span></div>${prow(R[1],'Hoje · aguardando resposta',2)}${prow({e:'Fisio Centro',s:'Fisioterapia',c:'Sumaré',k:'sa'},'Hoje · aguardando resposta',2)}${prow(R[3],'Hoje · enviar proposta')}
+<div class="grp2"><span class="row" style="gap:8px">${I('calendar-days',15)}Próximos dias <small>28</small></span></div>${prow({e:'Imob. Flamboyant',s:'Imobiliária',c:'Paulínia',k:'sa'},'17/12 · aguardando resposta',1)}${prow({e:'Marcenaria Figueira',s:'Móveis planejados',c:'Paulínia',k:'pr',a:'Registrar interação',ai:'pen-line'},'18/12 · apresentação enviada')}
+</div>
+<div style="display:grid;gap:16px;align-content:start"><div class="card"><div class="ct">Saudações de hoje</div><div style="font-size:30px;font-weight:700;letter-spacing:-.02em;margin:8px 0 2px">6<span class="m" style="font-size:16px;font-weight:500"> / 10</span></div><div class="m" style="font-size:12px;margin-bottom:10px">Faltam 4 para a meta do dia</div><div class="bar o"><i style="width:60%"></i></div><span class="btn b1" style="width:100%;justify-content:center;margin-top:14px;padding:10px">${I('send',14)}Iniciar lote de 4 saudações</span></div>
+<div class="card"><div class="sb"><div class="ct">Saudações sugeridas</div><span class="m" style="font-size:11.5px">por pontuação</span></div>${[['Pet Shop Ypê','Paulínia',80],['Advocacia Bressani','Paulínia',80],['Estética Vista Alegre','Paulínia',80],['Pilates Picerno','Sumaré',65],['Buffet Alvorada','Sumaré',65]].map(([e,c,p])=>`<div class="li"><span class="av">${ini(e)}</span><div style="flex:1;min-width:0"><span class="nm">${e}</span><span class="m" style="font-size:11.5px">${c} · Sem site</span></div><span class="chip2 w">${p} pts</span></div>`).join('')}</div></div>
+</div></div></div>`;
+const drawerHTML=`<div class="scrim"></div><div class="drawer"><div class="sb"><div class="row"><span class="av" style="width:44px;height:44px;font-size:14px">VH</span><div><div style="font-size:18px;font-weight:700;letter-spacing:-.01em">Vet Horizonte 24h</div><div class="m">Clínica veterinária · Sumaré, Jardim Picerno</div></div></div><div class="row"><span class="ib">${I('external-link',16)}</span><span class="ib">${I('x',16)}</span></div></div>
+<div class="row" style="flex-wrap:wrap;gap:8px">${SX('ag')}<span class="chip2">${I('phone',11)} (19) 9····-·412</span><span class="chip2">${I('user-round',11)} Recepção</span><span class="chip2 w">Sem site</span></div>
+<div class="sb" style="background:#FDECEA;border-radius:12px;padding:10px 14px"><span class="row" style="gap:8px;color:#B42318;font-weight:600">${I('calendar-clock',15)}Prazo de retorno: 13/12 · atrasado 2 dias</span><span style="font-weight:600;color:var(--o700)">Reagendar</span></div>
+<div class="tabs"><span class="on">Próxima ação</span><span>Dados</span><span>Análise</span><span>Histórico <em>3</em></span></div>
+<div class="card" style="background:#FFF5EE;border-color:#FDE7D9"><b style="display:block;margin-bottom:10px">Identificar o responsável</b><div class="row" style="gap:8px;flex-wrap:wrap"><span class="btn bdark">${I('user-round-check',14)}É o responsável</span><span class="btn b2">${I('user-round-plus',14)}Indicou outra pessoa</span></div></div>
+<div><div class="sb" style="margin-bottom:8px"><b>Lembrete sem resposta</b><span class="m" style="font-size:11.5px">${I('pen-line',12)} Prévia, ainda não registrada</span></div><div class="prev">Olá, tudo bem? Estou tentando falar com o responsável pela Vet Horizonte 24h. Este é o melhor contato? Obrigado!</div><span class="btn b1" style="margin-top:12px;width:100%;justify-content:center;padding:11px">${I('send',14)}Registrar lembrete e abrir WhatsApp</span><div class="m" style="font-size:11.5px;margin-top:8px;text-align:center">Novo prazo após registrar: 16/12 (+1 dia)</div></div>
+<div><b>Últimas ações</b><div style="margin-top:12px"><div class="tl"><i class="a"></i><div class="sb"><b style="font-weight:600">Responsável solicitado</b><span class="m mono">08/12 14:10</span></div><div class="m">Mensagem 2 · envio registrado</div></div><div class="tl"><i></i><div class="sb"><b style="font-weight:600">Saudação enviada</b><span class="m mono">05/12 09:32</span></div><div class="m">"Bom dia, tudo bem?"</div></div></div></div>
+<span class="m" style="margin-top:auto;font-size:11.5px">${I('ellipsis',13)} Mais ações: registrar interação, Não interessado, Não contatar</span></div>`;
+mk.drawer=()=>mk.andamento().replace(/<\/div>$/,drawerHTML+'</div>');
+
+const stages=[...document.querySelectorAll('.stage')];
+stages.forEach(st=>{st.innerHTML=mk[st.dataset.mk]();});
+const fit=()=>stages.forEach(st=>{const m=st.firstElementChild;const w=m.offsetWidth,h=m.offsetHeight,k=Math.min(1,st.clientWidth/w);m.style.transform=`scale(${k})`;st.style.height=(h*k)+'px';});
+const ro=new ResizeObserver(fit);stages.forEach(s=>ro.observe(s));fit();
+document.getElementById('before').innerHTML=Object.keys(ST).map(OLD).join('');
+document.getElementById('after').innerHTML=Object.keys(ST).map(SX).join('');
+document.getElementById('scale').innerHTML=[['#FFF5EE','Laranja 50','Fundo de linha selecionada e destaque suave'],['#FDE7D9','Laranja 100','Item ativo do menu, avatar, chip de prioridade'],['#F59A63','Laranja 300','Série secundária e mapa'],['#F26B1D','Laranja 500 · marca','Símbolo, foco, barra principal. Nunca com texto branco'],['#C94F0E','Laranja 600','Botão principal com texto branco (4,6:1)'],['#B9440B','Laranja 700','Hover do botão, links e textos em destaque']].map(([h,n,t])=>`<div><i style="background:${h}"></i><b>${n}</b><small><code>${h}</code><br>${t}</small></div>`).join('');
+const IND=[
+['Contatadas','Empresas com Data de prospecção preenchida','Base, coluna AO','Painel, cidade'],
+['Em negociação','Status Em negociação','Base, coluna C','Painel, Empresas'],
+['Clientes conquistados','Status Cliente conquistado','Base, coluna C','Painel'],
+['Taxa de conversão','Clientes conquistados ÷ Contatadas','Base, C e AO','Painel'],
+['Funil da prospecção','Empresas que chegaram a cada etapa ao menos uma vez, descontadas as ações desfeitas','Histórico, tipo de ação','Painel'],
+['Sem site próprio','Critério "Sem site" pontuado (30 hoje)','Base, coluna Y','Painel, filtro em Empresas'],
+['Site com problema','Critério "Site c/ problemas" pontuado (37 hoje)','Base, coluna Z','Painel, filtro em Empresas'],
+['Com oportunidade','Sem site próprio ou site com problema (67 hoje)','Base, Y e Z','Painel, cidade'],
+['Prioridade','Pontuação e Classificação já calculadas','Base, F e G','Empresas, Em andamento'],
+['Em andamento','Status Saudação enviada, Aguardando responsável, Em prospecção ou Em negociação, mais Futuro cliente com data nos próximos 7 dias','Base, C e AQ','Painel, Em andamento'],
+['Aguardando resposta','Status Saudação enviada ou Aguardando responsável','Base, C','Em andamento'],
+['Atrasadas e vencem hoje','Prazo de retorno antes de hoje ou igual a hoje','Base, AQ','Em andamento'],
+['Saudações de hoje','Saudações registradas hoje, sem as desfeitas, contra a meta de 10 (o limite de 40 continua)','Histórico','Em andamento'],
+['Sem WhatsApp','Número WhatsApp vazio (29 hoje)','Base, AM','Filtro em Empresas'],
+['Atividade por dia','Saudações e apresentações registradas por dia','Histórico','Painel']];
+document.getElementById('ind').innerHTML=IND.map(r=>`<tr>${r.map((c,i)=>`<td>${i?c:'<b>'+c+'</b>'}</td>`).join('')}</tr>`).join('');
+const F=[['Plus Jakarta Sans'],['Inter'],['Manrope'],['DM Sans']];
+let cur='Plus Jakarta Sans';try{cur=localStorage.getItem('pE-font')||cur}catch(e){}
+const set=f=>{cur=f;document.documentElement.style.setProperty('--f',`"${f}"`);document.querySelectorAll('#fonts button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===f));try{localStorage.setItem('pE-font',f)}catch(e){};requestAnimationFrame(fit)};
+document.getElementById('fonts').innerHTML=F.map(([f])=>`<button type="button" data-f="${f}" style="--ff:'${f}'">${f}</button>`).join('');
+document.getElementById('fonts').addEventListener('click',e=>{const b=e.target.closest('button');if(b)set(b.dataset.f)});
+set(cur);
+}
+</script>
+</body>
+</html>

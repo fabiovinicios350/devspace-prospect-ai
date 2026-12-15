@@ -1,0 +1,116 @@
+/*
+ * Prospect AI — tokens da identidade visual (conceito A "Grade", aprovado em 14/12/2026, R21)
+ * Fonte única de cores, fontes, raios e sombras. Tailwind CSS v4 lê pelo @theme.
+ * Componentes usam só nomes semânticos (bg-surface, text-muted, bg-st-saudacao…), nunca HEX direto.
+ * Tema escuro: classe .dark no <html>.
+ */
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  /* marca (não mudam com o tema) */
+  --brand-grafite: #16181D;
+  --brand-aco: #3D4452;
+  --brand-tangerina: #F26B1D;      /* símbolo, foco, item ativo. Nunca texto sobre branco (3,0:1) */
+  --brand-tangerina-texto: #B9440B; /* texto e links em destaque sobre branco (5,4:1) */
+  --brand-areia: #F0EFEC;
+
+  /* semânticos — tema claro */
+  --bg: #F7F7F5;
+  --surface: #FFFFFF;
+  --surface-2: #F0EFEC;
+  --ink: #16181D;          /* 16,6:1 sobre --bg */
+  --muted: #5B6068;        /* 6,3:1 sobre --surface */
+  --line: #E3E2DE;
+  --primary: #16181D;
+  --on-primary: #FFFFFF;
+  --accent: #F26B1D;
+  --accent-ink: #B9440B;
+  --focus: #F26B1D;
+  --danger: #B42318;
+  --side: #16181D;  --side-ink: #ECEDEF;  --side-muted: #9BA1AA;  --side-active: #23272E;
+  --chart-1: #3D4452;  --chart-2: #F26B1D;  --chart-3: #C9CCD1;
+
+  /* status — fundo / texto (contraste AA conferido) */
+  --st-nao-abordado-bg: #F1F3F5;      --st-nao-abordado-fg: #44505C;
+  --st-saudacao-bg: #E6F3FB;          --st-saudacao-fg: #0B5C8A;
+  --st-aguardando-bg: #FDF3DC;        --st-aguardando-fg: #7A4F00;
+  --st-prospeccao-bg: #ECEBFD;        --st-prospeccao-fg: #4338CA;
+  --st-negociacao-bg: #FCE8F4;        --st-negociacao-fg: #A3195B;
+  --st-conquistado-bg: #E3F6EA;       --st-conquistado-fg: #17703A;
+  --st-futuro-bg: #E0F5F3;            --st-futuro-fg: #0F6B63;
+  --st-nao-interessado-bg: #F4ECEA;   --st-nao-interessado-fg: #8F2D22;
+  --st-nao-contatar-bg: #B42318;      --st-nao-contatar-fg: #FFFFFF;
+}
+
+.dark {
+  --bg: #0F1114;
+  --surface: #171A1F;
+  --surface-2: #1F2329;
+  --ink: #ECEDEF;
+  --muted: #9BA1AA;
+  --line: #2A2F36;
+  --primary: #F26B1D;
+  --on-primary: #16181D;   /* 5,8:1 */
+  --accent: #F26B1D;
+  --accent-ink: #FF9D63;
+  --focus: #FF8A47;
+  --danger: #D92D20;
+  --side: #0B0D10;  --side-ink: #ECEDEF;  --side-muted: #8D939C;  --side-active: #1F2329;
+  --chart-1: #8D96A6;  --chart-2: #FF8A47;  --chart-3: #3A404A;
+
+  --st-nao-abordado-bg: #232A31;      --st-nao-abordado-fg: #B4BEC8;
+  --st-saudacao-bg: #0E2D40;          --st-saudacao-fg: #7CC7F2;
+  --st-aguardando-bg: #3A2A08;        --st-aguardando-fg: #F2C46B;
+  --st-prospeccao-bg: #23214A;        --st-prospeccao-fg: #A9A3FF;
+  --st-negociacao-bg: #3D1530;        --st-negociacao-fg: #F49AC8;
+  --st-conquistado-bg: #12321F;       --st-conquistado-fg: #7DD69C;
+  --st-futuro-bg: #0E302D;            --st-futuro-fg: #6FD3C7;
+  --st-nao-interessado-bg: #3A1A16;   --st-nao-interessado-fg: #F0A196;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-primary: var(--primary);
+  --color-on-primary: var(--on-primary);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-focus: var(--focus);
+  --color-danger: var(--danger);
+  --color-side: var(--side);
+  --color-side-ink: var(--side-ink);
+  --color-side-muted: var(--side-muted);
+  --color-side-active: var(--side-active);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+
+  --color-st-nao-abordado: var(--st-nao-abordado-bg);       --color-st-nao-abordado-fg: var(--st-nao-abordado-fg);
+  --color-st-saudacao: var(--st-saudacao-bg);               --color-st-saudacao-fg: var(--st-saudacao-fg);
+  --color-st-aguardando: var(--st-aguardando-bg);           --color-st-aguardando-fg: var(--st-aguardando-fg);
+  --color-st-prospeccao: var(--st-prospeccao-bg);           --color-st-prospeccao-fg: var(--st-prospeccao-fg);
+  --color-st-negociacao: var(--st-negociacao-bg);           --color-st-negociacao-fg: var(--st-negociacao-fg);
+  --color-st-conquistado: var(--st-conquistado-bg);         --color-st-conquistado-fg: var(--st-conquistado-fg);
+  --color-st-futuro: var(--st-futuro-bg);                   --color-st-futuro-fg: var(--st-futuro-fg);
+  --color-st-nao-interessado: var(--st-nao-interessado-bg); --color-st-nao-interessado-fg: var(--st-nao-interessado-fg);
+  --color-st-nao-contatar: var(--st-nao-contatar-bg);       --color-st-nao-contatar-fg: var(--st-nao-contatar-fg);
+
+  --font-sans: "IBM Plex Sans", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+
+  --radius-sm: 4px;   /* botões, campos, badges */
+  --radius-md: 8px;   /* cards, modais */
+  --shadow-card: 0 1px 2px rgb(16 18 22 / 0.06);
+  --shadow-overlay: 0 12px 32px rgb(16 18 22 / 0.18);
+}
+
+/* Foco visível padrão */
+:where(a, button, input, select, textarea, [tabindex]):focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}

@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prospect AI identidade visual</title>
+<meta name="claude:search" content="Apresentação de três conceitos de identidade visual para o Prospect AI, um painel interno de prospecção comercial. Mostra símbolos e logos em SVG, paletas com códigos HEX para temas claro e escuro, tipografia, simulação da interface e avaliação de contraste. Funciona como um caderno de branding ou brand book de conceitos, com comparação e recomendação.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Figtree:wght@400..800&family=Fraunces:opsz,wght@9..144,400..700&family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=Instrument+Sans:wght@400..700&family=Inter:wght@400..700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e0f11);--ink:light-dark(#121316,#eceef1);--mut:light-dark(#585d66,#a3a8b1);--line:light-dark(#e4e4e2,#2a2d33);--soft:light-dark(#f5f5f3,#17191d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,h4{line-height:1.08;margin:0 0 .5em;font-weight:650}
+h1{font-size:clamp(32px,5vw,52px);letter-spacing:-.02em}
+h2{font-size:clamp(28px,3.6vw,40px);letter-spacing:-.015em}
+h3{font-size:21px}
+p{margin:0 0 1em;max-width:70ch}
+a{color:inherit}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+.note{font-size:14px;color:var(--mut)}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:600;padding:4px 10px;border-radius:99px;background:#fff1e8;color:#8a3208}
+nav.scroll{display:flex;gap:6px;white-space:nowrap;padding:10px max(5vw,16px);border-bottom:1px solid var(--line);background:var(--bg)}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:5}}
+nav.scroll a{flex:none;text-decoration:none;font-size:14px;padding:8px 12px;border-radius:8px;color:var(--mut)}
+nav.scroll a:hover,nav.scroll a:focus-visible{background:var(--soft);color:var(--ink)}
+pre,.scroll{overflow-x:auto}
+code,pre{font:13.5px/1.5 "IBM Plex Mono",ui-monospace,monospace}
+pre{background:#121316;color:#e8e9ec;padding:16px;border-radius:10px;margin:0}
+.copy{font:600 14px "Instrument Sans",sans-serif;min-height:44px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;margin-bottom:8px}
+.copy:focus-visible,.seg button:focus-visible{outline:3px solid #f26b1d;outline-offset:2px}
+
+/* hero */
+.hero{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));min-height:min(46vh,440px)}
+.hero>div{display:flex;flex-direction:column;justify-content:space-between;padding:clamp(16px,3vw,36px);color:#fff}
+.hero svg{width:clamp(72px,12vw,150px);height:auto}
+.hero b{font-size:clamp(18px,2.2vw,28px);display:block;line-height:1.1}
+.hero span{font-size:14px;opacity:.85}
+@media(max-width:900px){.hero{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:600px){.hero{grid-template-columns:1fr;min-height:0}.hero>div{flex-direction:row;align-items:center;gap:16px}.hero svg{width:64px}}
+
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px 32px}
+.attrs{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 20px}
+.attrs span{border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-weight:600;font-size:15px}
+.refs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px}
+.refs div{border-top:2px solid var(--ink);padding-top:10px}
+.refs b{display:block}
+.refs small{display:block;font-size:14px;color:var(--mut);margin-top:4px}
+.keep{color:#17703a}.avoid{color:#a3192d}
+
+/* concept bands */
+.concept{border-top:1px solid var(--line)}
+.chead{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;align-items:stretch}
+@media(max-width:820px){.chead{grid-template-columns:1fr}}
+.cfield{border-radius:14px;display:grid;place-items:center;padding:clamp(24px,5vw,56px);min-height:280px}
+.tag{font-size:14px;font-weight:600;color:var(--mut);margin-bottom:6px}
+dl{margin:0;display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr);gap:8px 16px}
+dt{font-weight:650}dd{margin:0}
+@media(max-width:520px){dl{grid-template-columns:1fr}dd{margin-bottom:8px}}
+.sub{font-size:18px;margin:36px 0 14px}
+
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px}
+.tile{border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+.tile .art{flex:1;display:grid;place-items:center;padding:28px 16px;min-height:150px}
+.tile .cap{font-size:14px;padding:8px 12px;border-top:1px solid var(--line);color:var(--mut)}
+.sizes{display:flex;align-items:end;gap:18px}
+
+.sw{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px}
+.sw div{border:1px solid var(--line);border-radius:10px;overflow:hidden;font-size:14px}
+.sw i{display:block;height:64px}
+.sw p{margin:0;padding:8px 10px;line-height:1.35}
+.sw code{font-size:13px;color:var(--mut)}
+table.t{border-collapse:collapse;width:100%;font-size:14.5px}
+table.t th,table.t td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:middle}
+table.t th{font-weight:650}
+.chip{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:6px;border:1px solid rgba(127,127,127,.35)}
+
+.type{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:12px}
+.type div{border:1px solid var(--line);border-radius:12px;padding:18px}
+.type .big{font-size:40px;line-height:1.05;margin:6px 0 10px}
+.type .mid{font-size:16px;line-height:1.5;color:var(--mut)}
+
+.pc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px}
+.pc ul{margin:0;padding-left:20px}.pc li{margin-bottom:6px}
+.fit{display:inline-block;font-weight:700;padding:4px 12px;border-radius:99px;background:var(--soft)}
+
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-bottom:12px}
+.seg button{font:600 15px "Instrument Sans",sans-serif;min-height:44px;padding:0 18px;border:0;background:var(--bg);color:var(--ink);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+
+/* ===== mock app (uses concept vars) ===== */
+.mock{border-radius:14px;border:1px solid var(--line)}
+.app{min-width:900px;display:grid;grid-template-columns:210px minmax(0,1fr);background:var(--bg);color:var(--ink);font-family:var(--fui);font-size:14px;line-height:1.45;border-radius:14px;overflow:hidden;position:relative}
+.app .side{background:var(--side);color:var(--sideInk);padding:16px 12px;display:flex;flex-direction:column;gap:4px;border-right:1px solid var(--sideLine)}
+.app .side .lg{display:flex;align-items:center;gap:9px;padding:4px 8px 18px}
+.app .side .lg svg{width:26px;height:26px;flex:none}
+.app .nv{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:var(--r);color:var(--sideMut);font-weight:500}
+.app .nv svg{width:18px;height:18px}
+.app .nv.on{background:var(--sideOn);color:var(--sideInk)}
+.app .nv.on svg{color:var(--sideAcc)}
+.app .end{margin-top:auto;font-size:12px;color:var(--sideMut);padding:8px}
+.app .main{padding:18px 20px;display:flex;flex-direction:column;gap:14px;background:var(--bg)}
+.app .top{display:flex;align-items:center;gap:10px}
+.app .top h4{font-family:var(--fhead);font-size:20px;margin:0 auto 0 0;font-weight:var(--whead);letter-spacing:var(--lshead);font-stretch:var(--fst,100%)}
+.app .fld{display:flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--surface);border-radius:var(--r);padding:0 10px;height:38px;color:var(--muted);width:230px}
+.app .fld svg{width:16px;height:16px}
+.app .fld input{border:0;background:transparent;font:inherit;color:var(--ink);width:100%;outline:none}
+.app .fld:focus-within{border-color:var(--focus);box-shadow:0 0 0 3px var(--ring)}
+.app button.b1,.app button.b2,.app button.b3{font:600 14px var(--fui);height:38px;padding:0 14px;border-radius:var(--r);display:inline-flex;align-items:center;gap:7px;cursor:pointer;white-space:nowrap}
+.app .b1{background:var(--primary);color:var(--onPrimary);border:1px solid var(--primary)}
+.app .b1:hover{filter:brightness(1.12)}
+.app .b2{background:var(--surface);color:var(--ink);border:1px solid var(--line)}
+.app .b2:hover{background:var(--surface2)}
+.app .b3{background:transparent;color:var(--accentInk);border:1px solid transparent;height:32px!important;padding:0 8px!important}
+.app button svg{width:16px;height:16px}
+.app button:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.app .kp{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.app .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--rc);padding:14px;box-shadow:var(--sh)}
+.app .kp .card small{color:var(--muted);display:flex;align-items:center;gap:6px;font-size:12.5px}
+.app .kp .card small svg{width:14px;height:14px}
+.app .kp .card b{display:block;font-family:var(--fnum);font-size:26px;font-weight:600;margin-top:4px;font-variant-numeric:tabular-nums}
+.app .kp .card.hl{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.app .kp .card em{font-style:normal;font-size:12px;color:var(--muted)}
+.app .g2{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:12px}
+.app .card h5{margin:0 0 10px;font-size:13.5px;font-weight:600}
+.app .fr{display:grid;grid-template-columns:150px minmax(0,1fr) 36px;align-items:center;gap:8px;margin:6px 0;font-size:12.5px}
+.app .fr .bar{height:14px;border-radius:calc(var(--r) / 2);background:var(--ch1)}
+.app .fr .num{font-family:var(--fnum);text-align:right;font-variant-numeric:tabular-nums}
+.app .wk{display:flex;align-items:end;gap:10px;height:110px;padding-top:6px;border-bottom:1px solid var(--line)}
+.app .wk div{flex:1;background:var(--ch3);border-radius:calc(var(--r) / 2) calc(var(--r) / 2) 0 0;position:relative}
+.app .wk div.now{background:var(--ch2)}
+.app .wk div span{position:absolute;top:-18px;left:0;right:0;text-align:center;font-size:11.5px;font-family:var(--fnum);color:var(--muted)}
+.app .wkl{display:flex;gap:10px;font-size:11.5px;color:var(--muted);margin-top:4px}.app .wkl span{flex:1;text-align:center}
+.app table{width:100%;border-collapse:collapse;font-size:13px}
+.app th{font-weight:600;color:var(--muted);font-size:12px;text-align:left;padding:8px 10px;background:var(--surface2);border-bottom:1px solid var(--line)}
+.app td{padding:9px 10px;border-bottom:1px solid var(--line)}
+.app tr:last-child td{border-bottom:0}
+.app tbody tr:hover td{background:var(--surface2)}
+.app td.id{font-family:var(--fnum);color:var(--muted);font-size:12px}
+.app .tbl{padding:0;overflow:hidden}
+.bd{display:inline-flex;align-items:center;gap:5px;font-weight:600;font-size:12px;padding:3px 9px 3px 7px;border-radius:var(--rb);white-space:nowrap;background:var(--b);color:var(--f)}
+.bd svg{width:13px;height:13px;flex:none}
+.bd.nc{border-radius:3px;outline:1.5px solid var(--f);outline-offset:-1.5px}
+.app .sts{display:flex;flex-wrap:wrap;gap:6px}
+.app .over{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.app .modal{background:var(--surface);border:1px solid var(--line);border-radius:var(--rc);box-shadow:var(--shm);padding:16px}
+.app .modal h6{font-size:15px;margin:0 0 4px;font-weight:650;display:flex;justify-content:space-between}
+.app .modal p{font-size:12.5px;color:var(--muted);margin:0 0 12px}
+.app .modal label{display:block;font-size:12.5px;font-weight:600;margin-bottom:4px}
+.app .modal .sel{border:1px solid var(--line);border-radius:var(--r);height:36px;display:flex;align-items:center;justify-content:space-between;padding:0 10px;background:var(--bg);margin-bottom:12px}
+.app .modal .act{display:flex;justify-content:end;gap:8px}
+.app .dg{background:var(--danger)!important;border-color:var(--danger)!important;color:#fff!important}
+.app .toast{display:flex;align-items:center;gap:10px;background:var(--toast);color:var(--toastInk);border-radius:var(--rc);padding:12px 14px;box-shadow:var(--shm);font-size:13px;align-self:start}
+.app .toast svg{width:18px;height:18px;flex:none;color:var(--accent)}
+.app .toast button{margin-left:auto;background:transparent;border:1px solid currentColor;color:inherit;border-radius:var(--r);font:600 12.5px var(--fui);height:30px;padding:0 10px;display:inline-flex;align-items:center;gap:5px}
+.wmA{font:600 1em "IBM Plex Sans",sans-serif;letter-spacing:-.01em;display:inline-flex;align-items:center;gap:.28em;white-space:nowrap}
+.wmA b{font:600 .62em "IBM Plex Mono",monospace;border:.11em solid var(--wa,#F26B1D);border-radius:.18em;padding:.06em .24em;line-height:1.15}
+.wmB{font-family:Fraunces,Georgia,serif;font-weight:600;font-variation-settings:"opsz" 72;letter-spacing:-.015em;white-space:nowrap}
+.wmC{font-family:Archivo,sans-serif;font-weight:800;font-stretch:125%;text-transform:uppercase;letter-spacing:-.01em;white-space:nowrap}
+.wmD{font-family:Inter,sans-serif;font-weight:650;letter-spacing:-.02em;white-space:nowrap;display:inline-flex;gap:.22em}.wmD i{font-style:normal;font-weight:400}
+.duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:12px}
+.duo>div{border-radius:14px;padding:28px 24px;display:flex;flex-direction:column;gap:14px;justify-content:center;min-height:190px;border:1px solid var(--line)}
+.duo small{font-size:13.5px;opacity:.8}
+.dsl{display:inline-flex;align-items:center;gap:.5em;font:500 1em Inter,sans-serif;white-space:nowrap}
+.sep{width:1px;align-self:stretch;opacity:.35}
+.endo{display:block;font:500 .36em "Instrument Sans",sans-serif;letter-spacing:0;text-transform:none;opacity:.75;margin-top:.35em}
+.lk{display:inline-flex;align-items:center;gap:.45em}
+.lk.v{flex-direction:column;gap:.35em;text-align:center}
+/* scores */
+.sc{display:grid;gap:18px}
+.sc h4{font-size:16px;margin:0 0 6px}
+.row{display:grid;grid-template-columns:minmax(0,7.5em) minmax(0,1fr) 2.2em;align-items:center;gap:10px;margin:4px 0;font-size:14.5px}
+.row i{display:block;height:14px;border-radius:4px}
+.row b{text-align:right;font-variant-numeric:tabular-nums}
+.rec{background:#16181D;color:#ECEDEF}
+.rec .note{color:#a9aeb6}
+.rec a{color:#ffb489}
+.qs li{margin-bottom:8px}
+@media (prefers-reduced-motion:no-preference){.app .b1,.app .b2{transition:filter .15s,background .15s}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="band" style="padding-bottom:24px">
+<div class="in">
+<p class="pill">Conceitos não aprovados · etapa 4 · pendência P5 · DSW-618</p>
+<h1>Quatro caminhos para a marca do Prospect AI</h1>
+<p style="font-size:18px;color:var(--mut)">Pesquisa, posicionamento e quatro direções completas, cada uma com símbolo, logo, cores, tipografia e o painel desenhado com ela. Novo nesta versão: o conceito D, a Grade desenhada na família visual da DevSpace Web, e as duas opções finalistas (A e D) lado a lado com a logo da DevSpace. Nada aqui é definitivo.</p>
+</div>
+</header>
+
+<div class="hero" id="hero" aria-label="Os três símbolos lado a lado"></div>
+
+<nav class="scroll" aria-label="Seções">
+<a href="#devspace">Junto da DevSpace</a><a href="#posicionamento">Posicionamento</a><a href="#referencias">Referências</a><a href="#grade">A · Grade</a><a href="#trilha">B · Trilha</a><a href="#avanco">C · Avanço</a><a href="#grade-devspace">D · Grade DevSpace</a><a href="#status">Status</a><a href="#acessibilidade">Acessibilidade</a><a href="#comparacao">Comparação</a><a href="#recomendacao">Recomendação</a><a href="#design-system">Design System</a>
+</nav>
+
+<section class="band" id="devspace" style="background:#03152C;color:#EEF0FA">
+<div class="in">
+<h2>A e D lado a lado com a DevSpace Web</h2>
+<p style="color:#B9C2D8">Você aprovou marca própria com a assinatura “por DevSpace Web” e “AI” com peso menor. Aqui as duas finalistas aparecem como vão conviver com a marca da agência: a Grade convive por <b style="color:#fff">contraste</b> (outra paleta, outro desenho), e a Grade DevSpace convive por <b style="color:#fff">parentesco</b> (mesmas cores, mesma fonte, mesmo traço). A logo da DevSpace Web foi trazida do seu arquivo no Figma, sem alteração.</p>
+<div class="duo" id="duo"></div>
+</div>
+</section>
+
+<section class="band" id="posicionamento">
+<div class="in">
+<h2>A marca de um instrumento de trabalho, não de uma promessa</h2>
+<div class="cols">
+<div>
+<h3>O que o produto é</h3>
+<p>Um painel que organiza a prospecção que já existe na planilha: mostra quem abordar, prepara a mensagem, abre o WhatsApp e guarda cada passo num histórico que nunca é apagado. Quem conversa e negocia é o Fábio. A ferramenta organiza, prepara e acompanha.</p>
+<p>Isso define o tom: a marca precisa parecer confiável e calma como uma ferramenta usada todo dia, não barulhenta como um produto de marketing. Também não é um CRM pesado, então nada de visual corporativo carregado.</p>
+</div>
+<div>
+<h3>Para quem</h3>
+<p>Hoje, um único usuário, em sessões de 2 a 3 horas, no computador e no celular. Amanhã, talvez pequenas agências e prestadores de serviço que prospectam pelo WhatsApp. A identidade deve servir aos dois sem depender de um nem de outro.</p>
+<h3>DevSpace Web e Prospect AI</h3>
+<p><b>Recomendo marca endossada:</b> o Prospect AI tem símbolo e paleta próprios, com a assinatura “por DevSpace Web” no login, no rodapé e nos materiais. Assim o produto ganha personalidade e pode virar SaaS sem arrastar a agência, e a agência ganha crédito pelo produto. Decidido por você em 14/12. A convivência com a logo da DevSpace Web está na seção “A e D lado a lado”.</p>
+</div>
+<div>
+<h3>Um ponto sobre o nome</h3>
+<p>O nome continua <b>Prospect AI</b>; não proponho mudar. Mas o MVP não tem IA generativa (decisão R0). Por isso, nos três conceitos, “AI” aparece com peso menor que “Prospect” e nenhum símbolo recorre a imagens de inteligência artificial. A inteligência que a marca comunica é a de método e organização, que o produto entrega de fato.</p>
+<h3>Como fugir dos clichês de tecnologia</h3>
+<p>Partir do que é real no produto, e não do imaginário de “tech”: a célula da planilha, a trilha de etapas, o próximo passo. Nada de cérebros, robôs, circuitos, faíscas ou gradientes roxos.</p>
+</div>
+</div>
+<h3 style="margin-top:12px">Atributos da marca</h3>
+<div class="attrs"><span>Organizada</span><span>Precisa</span><span>Confiável</span><span>Eficiente</span><span>Discreta</span><span>Profissional</span><span>Comercialmente ativa</span></div>
+<p class="note">Sensações-alvo: controle (“nada se perde”), clareza (“sei o que fazer agora”) e ritmo (“a prospecção anda”). O que a marca não deve ser: futurista, fofa, corporativa ou agressiva.</p>
+</div>
+</section>
+
+<section class="band" id="referencias" style="background:var(--soft)">
+<div class="in">
+<h2>O que as referências ensinam</h2>
+<p>Referências de mercado usadas para entender linguagem e armadilhas, não para copiar. As observações são minha leitura das identidades públicas de cada marca.</p>
+<div class="refs" id="refs"></div>
+</div>
+</section>
+
+<div id="concepts"></div>
+
+<section class="band" id="status" style="background:var(--soft)">
+<div class="in">
+<h2>Os 8 status nunca dependem só da cor</h2>
+<p>Os status são funcionais, não de marca: o mesmo conjunto vale para qualquer conceito. Cada um tem <b>ícone Lucide + nome escrito + cor</b>, e “Não contatar” tem forma própria (cantos retos e contorno), porque bloqueia tudo e precisa ser reconhecido mesmo em tons de cinza.</p>
+<div class="scroll"><table class="t stack" id="sttab"><thead><tr><th>Status</th><th>Ícone</th><th>Claro (fundo / texto)</th><th>Contraste</th><th>Escuro (fundo / texto)</th><th>Contraste</th></tr></thead><tbody></tbody></table></div>
+<p class="note" style="margin-top:12px">Cores pensadas para serem distinguíveis em daltonismo comum: verde (conquistado) e vermelho (não interessado) nunca aparecem sem ícone e nome, e os tons vizinhos no fluxo mudam também de claridade, não só de matiz.</p>
+</div>
+</section>
+
+<section class="band" id="acessibilidade">
+<div class="in">
+<h2>Todos os textos passam no nível AA</h2>
+<p>Contraste calculado pela fórmula da WCAG 2.2 para os pares usados na interface. Mínimo AA: 4,5:1 para texto normal, 3:1 para texto grande e elementos gráficos.</p>
+<div class="scroll"><table class="t stack" id="acc"><thead><tr><th>Conceito</th><th>Par</th><th>Claro</th><th>Escuro</th></tr></thead><tbody></tbody></table></div>
+<div class="cols" style="margin-top:20px">
+<p><b>Restrições que entram nas diretrizes.</b> A tangerina do conceito A sobre branco tem 3,0:1: serve para a célula do símbolo, bordas e ícones, nunca para texto; texto em tangerina usa #B9440B. O mesmo vale para a mostarda do B (texto em #8A5F00) e o amarelo do C (só como fundo, com texto preto).</p>
+<p><b>Interação.</b> Foco sempre visível com anel de 3px na cor de destaque; alvos de toque de 44px no celular; estados hover, ativo e desabilitado diferenciados por mais de um atributo (fundo, borda ou opacidade); gráficos com rótulos no lugar e sem legenda que dependa de cor.</p>
+</div>
+</div>
+</section>
+
+<section class="band" id="comparacao" style="background:var(--soft)">
+<div class="in">
+<h2>A Grade e a Grade DevSpace lideram; a diferença é a relação com a agência</h2>
+<p>Notas de 1 a 5, minha avaliação para o uso real do painel. Não é média ponderada: serve para mostrar onde cada conceito é forte ou frágil.</p>
+<div class="sc" id="scores"></div>
+</div>
+</section>
+
+<section class="band rec" id="recomendacao">
+<div class="in">
+<h2>Recomendação: conceito D, Grade DevSpace</h2>
+<div class="cols">
+<div>
+<p><b>Leva o que você gostou na A.</b> O símbolo continua sendo o “P” de células com a célula ativa, a próxima ação que o painel sempre mostra. O argumento de produto é o mesmo.</p>
+<p><b>Nasce da mesma família da DevSpace Web.</b> Marinho, periwinkle e Inter vêm da sua marca; o contorno arredondado e o ponto de circuito ecoam o símbolo do monitor. Com a assinatura “por DevSpace Web”, as duas marcas parecem pai e filho.</p>
+</div>
+<div>
+<p><b>Mantém as vantagens práticas da A.</b> Marca neutra (marinho dominante) que deixa a cor para os 8 status, versão sólida legível a 16px e uma única fonte livre, a mais simples de implementar.</p>
+<p><b>Segue as instruções do projeto.</b> Um possível SaaS não deve moldar o MVP; hoje o produto é uma ferramenta da DevSpace, e a marca D diz isso.</p>
+</div>
+<div>
+<p><b>Quando escolher a A.</b> Se você quer que o Prospect AI tenha vida própria, separado da agência, a A, com grafite e tangerina, se destaca mais e continua combinando com a DevSpace por contraste.</p>
+<p class="note">B e C seguem como referência, mas saíram da disputa: nenhum dos dois conversa com a marca DevSpace Web.</p>
+</div>
+</div>
+<h3 style="margin-top:20px">Decidido por você em 14/12</h3>
+<ol class="qs">
+<li>Marca própria do produto com a assinatura “por DevSpace Web”.</li>
+<li>“AI” com peso menor na logo; o nome continua Prospect AI.</li>
+<li>Falta escolher entre A e D (ou um ajuste) para aprovar e consolidar.</li>
+</ol>
+</div>
+</section>
+
+<section class="band" id="design-system">
+<div class="in">
+<h2>Como a escolhida vira Design System</h2>
+<p>Depois da aprovação, a identidade vira tokens em um único arquivo CSS, que o Tailwind CSS v4 lê pelo <code>@theme</code>. Os componentes usam só nomes semânticos (<code>bg-surface</code>, <code>text-muted</code>), nunca HEX direto, e o tema escuro troca apenas os valores das variáveis. Os gráficos do Tremor apontam para os mesmos tokens, então nenhuma cor é definida em dois lugares. Exemplo com o conceito A (no D muda só o conjunto de valores):</p>
+<button class="copy" id="cp" type="button">Copiar</button>
+<pre id="tok"></pre>
+<div class="cols" style="margin-top:24px">
+<div><h3>Escalas</h3><p>Espaçamento em base 4 (4, 8, 12, 16, 20, 24, 32, 40, 48). Tipografia da interface: 12, 13, 14, 16, 20, 24, 32. Raios por conceito: A 4/8px (preciso), B 10/14px (macio), C 2/4px (afiado). Sombras: só duas, uma para cards e uma para modais e avisos.</p></div>
+<div><h3>Componentes previstos</h3><p>Botões (primário, secundário, fantasma, perigo), campos, select, cards de indicador, badges de status, tabela com linha selecionável, modal, aviso com Desfazer, menu lateral, filtros e gráficos (funil, barras por semana, barras por grupo).</p></div>
+<div><h3>Organização</h3><p>Ícones só da Lucide (nesta página, os ícones usados estão embutidos em SVG). Tremor só no dashboard (gráficos e indicadores). O resto são componentes próprios com Tailwind, guiados pela identidade e não pelo estilo padrão de uma biblioteca.</p></div>
+</div>
+<p class="note" style="margin-top:12px">Os wordmarks desta página usam fontes da web para a apresentação. Na consolidação (etapa 6), os textos da logo viram contornos vetoriais e os arquivos saem em SVG limpo: principal, compacta, símbolo, monocromática, clara e escura, favicon e ícone de app.</p>
+</div>
+</section>
+
+<footer class="band note" style="border-top:1px solid var(--line)"><div class="in">Os números do painel simulado (empresas, etapas, semanas) e os nomes de empresas são dados de exemplo, só para mostrar o visual. Contrastes calculados com a fórmula de luminância relativa da WCAG.</div></footer>
+
+<script>
+{
+const ICO={"send":[["path",{"d":"M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"}],["path",{"d":"m21.854 2.147-10.94 10.939"}]],"hourglass":[["path",{"d":"M5 22h14"}],["path",{"d":"M5 2h14"}],["path",{"d":"M17 22v-4.172a2 2 0 0 0-.586-1.414L12 12l-4.414 4.414A2 2 0 0 0 7 17.828V22"}],["path",{"d":"M7 2v4.172a2 2 0 0 0 .586 1.414L12 12l4.414-4.414A2 2 0 0 0 17 6.172V2"}]],"messages-square":[["path",{"d":"M14 9a2 2 0 0 1-2 2H6l-4 4V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2z"}],["path",{"d":"M18 9h2a2 2 0 0 1 2 2v11l-4-4h-6a2 2 0 0 1-2-2v-1"}]],"handshake":[["path",{"d":"m11 17 2 2a1 1 0 1 0 3-3"}],["path",{"d":"m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4"}],["path",{"d":"m21 3 1 11h-2"}],["path",{"d":"M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3"}],["path",{"d":"M3 4h8"}]],"badge-check":[["path",{"d":"M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"}],["path",{"d":"m9 12 2 2 4-4"}]],"calendar-clock":[["path",{"d":"M21 7.5V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h3.5"}],["path",{"d":"M16 2v4"}],["path",{"d":"M8 2v4"}],["path",{"d":"M3 10h5"}],["path",{"d":"M17.5 17.5 16 16.3V14"}],["circle",{"cx":"16","cy":"16","r":"6"}]],"circle-x":[["circle",{"cx":"12","cy":"12","r":"10"}],["path",{"d":"m15 9-6 6"}],["path",{"d":"m9 9 6 6"}]],"circle-dashed":[["path",{"d":"M10.1 2.182a10 10 0 0 1 3.8 0"}],["path",{"d":"M13.9 21.818a10 10 0 0 1-3.8 0"}],["path",{"d":"M17.609 3.721a10 10 0 0 1 2.69 2.7"}],["path",{"d":"M2.182 13.9a10 10 0 0 1 0-3.8"}],["path",{"d":"M20.279 17.609a10 10 0 0 1-2.7 2.69"}],["path",{"d":"M21.818 10.1a10 10 0 0 1 0 3.8"}],["path",{"d":"M3.721 6.391a10 10 0 0 1 2.7-2.69"}],["path",{"d":"M6.391 20.279a10 10 0 0 1-2.69-2.7"}]],"ban":[["circle",{"cx":"12","cy":"12","r":"10"}],["path",{"d":"m4.9 4.9 14.2 14.2"}]],"layout-dashboard":[["rect",{"width":"7","height":"9","x":"3","y":"3","rx":"1"}],["rect",{"width":"7","height":"5","x":"14","y":"3","rx":"1"}],["rect",{"width":"7","height":"9","x":"14","y":"12","rx":"1"}],["rect",{"width":"7","height":"5","x":"3","y":"16","rx":"1"}]],"list":[["path",{"d":"M3 12h.01"}],["path",{"d":"M3 18h.01"}],["path",{"d":"M3 6h.01"}],["path",{"d":"M8 12h13"}],["path",{"d":"M8 18h13"}],["path",{"d":"M8 6h13"}]],"calendar-days":[["path",{"d":"M8 2v4"}],["path",{"d":"M16 2v4"}],["rect",{"width":"18","height":"18","x":"3","y":"4","rx":"2"}],["path",{"d":"M3 10h18"}],["path",{"d":"M8 14h.01"}],["path",{"d":"M12 14h.01"}],["path",{"d":"M16 14h.01"}],["path",{"d":"M8 18h.01"}],["path",{"d":"M12 18h.01"}],["path",{"d":"M16 18h.01"}]],"search":[["circle",{"cx":"11","cy":"11","r":"8"}],["path",{"d":"m21 21-4.3-4.3"}]],"message-circle":[["path",{"d":"M7.9 20A9 9 0 1 0 4 16.1L2 22Z"}]],"undo-2":[["path",{"d":"M9 14 4 9l5-5"}],["path",{"d":"M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5a5.5 5.5 0 0 1-5.5 5.5H11"}]],"plus":[["path",{"d":"M5 12h14"}],["path",{"d":"M12 5v14"}]],"play":[["polygon",{"points":"6 3 20 12 6 21 6 3"}]],"sliders-horizontal":[["line",{"x1":"21","x2":"14","y1":"4","y2":"4"}],["line",{"x1":"10","x2":"3","y1":"4","y2":"4"}],["line",{"x1":"21","x2":"12","y1":"12","y2":"12"}],["line",{"x1":"8","x2":"3","y1":"12","y2":"12"}],["line",{"x1":"21","x2":"16","y1":"20","y2":"20"}],["line",{"x1":"12","x2":"3","y1":"20","y2":"20"}],["line",{"x1":"14","x2":"14","y1":"2","y2":"6"}],["line",{"x1":"8","x2":"8","y1":"10","y2":"14"}],["line",{"x1":"16","x2":"16","y1":"18","y2":"22"}]],"x":[["path",{"d":"M18 6 6 18"}],["path",{"d":"m6 6 12 12"}]],"table-2":[["path",{"d":"M9 3H5a2 2 0 0 0-2 2v4m6-6h10a2 2 0 0 1 2 2v4M9 3v18m0 0h10a2 2 0 0 0 2-2V9M9 21H5a2 2 0 0 1-2-2V9m0 0h18"}]],"chevron-right":[["path",{"d":"m9 18 6-6-6-6"}]]};
+const drawIcons=()=>document.querySelectorAll("i[data-lucide]").forEach(el=>{const d=ICO[el.dataset.lucide];if(!d)return;const st=el.getAttribute("style")||"";el.outerHTML=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="${st}">${d.map(([t,a])=>`<${t} ${Object.entries(a).map(([k,v])=>`${k}="${v}"`).join(" ")}/>`).join("")}</svg>`});
+const symA=(b,a,mono)=>`<svg viewBox="0 0 48 48" role="img" aria-label="Símbolo Grade"><g fill="${b}"><rect x="10.5" y="3" width="12" height="12" rx="2.5"/><rect x="25.5" y="3" width="12" height="12" rx="2.5"/><rect x="10.5" y="18" width="12" height="12" rx="2.5"/><rect x="10.5" y="33" width="12" height="12" rx="2.5"/></g>${mono?`<rect x="26.75" y="19.25" width="9.5" height="9.5" rx="1.6" fill="none" stroke="${b}" stroke-width="2.5"/>`:`<rect x="25.5" y="18" width="12" height="12" rx="2.5" fill="${a}"/>`}</svg>`;
+const symB=(l,d)=>`<svg viewBox="0 0 48 48" role="img" aria-label="Símbolo Trilha"><path d="M11 42V9h13a10 10 0 0 1 5 18.66" fill="none" stroke="${l}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="21" cy="29" r="3.6" fill="${d}"/></svg>`;
+const symC=(s,a)=>`<svg viewBox="0 0 48 48" role="img" aria-label="Símbolo Avanço"><rect x="7" y="5" width="11" height="38" fill="${s}"/><path d="M21 5h10l11 11-11 11H21z" fill="${a}"/></svg>`;
+const symD=(b,a,mono)=>`<svg viewBox="0 0 48 48" role="img" aria-label="Símbolo Grade DevSpace"><g fill="none" stroke="${b}" stroke-width="2.6"><rect x="11.8" y="4.3" width="9.4" height="9.4" rx="2.6"/><rect x="26.8" y="4.3" width="9.4" height="9.4" rx="2.6"/><rect x="11.8" y="19.3" width="9.4" height="9.4" rx="2.6"/><rect x="11.8" y="34.3" width="9.4" height="9.4" rx="2.6"/><path d="M10.5 39H7.2" stroke-linecap="round"/></g><circle cx="4.4" cy="39" r="2.4" fill="${b}"/>${mono?`<rect x="26.8" y="19.3" width="9.4" height="9.4" rx="2.6" fill="none" stroke="${b}" stroke-width="2.6"/><rect x="29.5" y="22" width="4" height="4" rx="1" fill="${b}"/>`:`<rect x="25.5" y="18" width="12" height="12" rx="3" fill="${a}"/>`}</svg>`;
+const symDs=(b,a)=>`<svg viewBox="0 0 48 48" role="img" aria-label="Símbolo Grade DevSpace, versão sólida"><g fill="${b}"><rect x="10.5" y="3" width="12" height="12" rx="3"/><rect x="25.5" y="3" width="12" height="12" rx="3"/><rect x="10.5" y="18" width="12" height="12" rx="3"/><rect x="10.5" y="33" width="12" height="12" rx="3"/></g><rect x="25.5" y="18" width="12" height="12" rx="3" fill="${a}"/></svg>`;
+const dsI=(col)=>`<svg viewBox="0 0 266 243" role="img" aria-label="Símbolo DevSpace Web"><g fill="${col}"><circle cx="14" cy="221.5" r="11.5"/><circle cx="232" cy="231" r="11.5"/><circle cx="91" cy="12" r="11.5"/><path fill-rule="evenodd" d="M184.553 2.79761L184.552 2.9187L224.62 3.14233C228.104 3.16195 230.913 6.00211 230.894 9.48608C230.874 12.9702 228.034 15.7797 224.55 15.7605L184.481 15.5359L184.352 38.9998H242C255.255 38.9998 266 49.745 266 62.9998V176C266 189.807 254.807 201 241 201H177.92L178.014 228H196C199.314 228 202 230.686 202 234C202 237.313 199.314 240 196 240H106C102.686 240 100 237.313 100 234C100 230.686 102.686 228 106 228H127.107L127.014 201H62C48.7452 201 38 190.255 38 177V175H20V187.5C20 191.09 17.0898 194 13.5 194H12.5C8.91016 194 6.00002 191.09 6 187.5V168.5C6 168.387 6.00316 168.276 6.00879 168.165C6.1776 164.842 8.84189 162.177 12.165 162.009C12.276 162.003 12.3877 162 12.5 162H38V134H21.7441C19.5657 137.027 16.0142 139 12 139C5.3726 139 2.08101e-05 133.627 0 127C0.000127818 120.372 5.37266 115 12 115C16.4409 115 20.3155 117.414 22.3906 121H38V60.9998C38.0001 48.8496 47.8498 38.9998 60 38.9998H133.207L133.075 15.3093L129.089 14.9324C126.32 14.6702 124.18 12.3878 124.097 9.60815C123.999 6.34097 126.749 3.70668 130.009 3.94409L140.83 4.73218C143.762 4.94568 146.036 7.37776 146.053 10.3171C146.054 10.51 146.044 10.7008 146.026 10.8884C146.046 11.0897 146.058 11.2935 146.06 11.4998L146.212 38.9998H169.998L170.164 9.21851V9.14819C170.173 7.60774 170.733 6.19946 171.656 5.10913C172.856 3.66108 174.673 2.74336 176.7 2.75464L184.553 2.79761ZM140.03 228H166.07L165.977 201H139.937L140.03 228ZM59 51.9998C54.5818 51.9998 51.0001 55.5816 51 59.9998V179C51 183.97 55.0294 188 60 188H244.5C248.09 188 251 185.09 251 181.5V58.4998C251 54.91 248.09 51.9998 244.5 51.9998H59Z"/><path d="M165.321 79.5941C168.573 80.6282 170.371 84.1031 169.337 87.3555L147.278 156.734C146.244 159.986 142.769 161.784 139.517 160.75C136.265 159.716 134.466 156.241 135.5 152.989L157.559 83.6107C158.593 80.3583 162.068 78.56 165.321 79.5941Z"/><path d="M117.784 90.7656C120.369 88.1337 124.598 88.0958 127.23 90.6807C129.862 93.2655 129.9 97.4941 127.315 100.126L107.623 120.177L127.64 140.194C130.249 142.803 130.249 147.032 127.64 149.641C125.032 152.249 120.802 152.249 118.194 149.641L93.5201 124.967C91.3859 122.832 90.9997 119.614 92.358 117.085C92.6584 116.501 93.0502 115.951 93.5348 115.457L117.784 90.7656Z"/><path d="M186.928 91.0186C184.318 88.361 180.048 88.3228 177.39 90.9326C174.732 93.5426 174.694 97.8131 177.304 100.471L197.188 120.717L176.975 140.93C174.341 143.564 174.341 147.834 176.975 150.468C179.609 153.102 183.88 153.102 186.514 150.468L211.428 125.554C213.583 123.399 213.973 120.148 212.602 117.595C212.299 117.005 211.903 116.449 211.413 115.951L186.928 91.0186Z"/></g></svg>`;
+const wm={d:(c,acc)=>`<span class="wmD" style="color:${c}">Prospect<i style="color:${acc}">AI</i></span>`,a:(c,acc)=>`<span class="wmA" style="color:${c};--wa:${acc}">Prospect<b>AI</b></span>`,b:(c)=>`<span class="wmB" style="color:${c}">Prospect AI</span>`,c:(c)=>`<span class="wmC" style="color:${c}">Prospect AI</span>`};
+
+const S=[
+['Não abordado','circle-dashed','#F1F3F5','#44505C','#232A31','#B4BEC8',7.4,7.7],
+['Saudação enviada','send','#E6F3FB','#0B5C8A','#0E2D40','#7CC7F2',6.4,7.7],
+['Aguardando responsável','hourglass','#FDF3DC','#7A4F00','#3A2A08','#F2C46B',6.5,8.5],
+['Em prospecção','messages-square','#ECEBFD','#4338CA','#23214A','#A9A3FF',6.7,6.8],
+['Em negociação','handshake','#FCE8F4','#A3195B','#3D1530','#F49AC8',6.3,7.6],
+['Cliente conquistado','badge-check','#E3F6EA','#17703A','#12321F','#7DD69C',5.5,8.0],
+['Futuro cliente','calendar-clock','#E0F5F3','#0F6B63','#0E302D','#6FD3C7',5.6,8.0],
+['Não interessado','circle-x','#F4ECEA','#8F2D22','#3A1A16','#F0A196',7.0,7.6],
+['Não contatar','ban','#B42318','#FFFFFF','#B42318','#FFFFFF',6.6,6.6]];
+const badge=(s,dark)=>`<span class="bd${s[0]==='Não contatar'?' nc':''}" style="--b:${dark?s[4]:s[2]};--f:${dark?s[5]:s[3]}"><i data-lucide="${s[1]}"></i>${s[0]}</span>`;
+
+const C=[
+{id:'a',hash:'grade',dk:'#16181D',pos:['#16181D','#F26B1D'],neg:['#ECEDEF','#F26B1D'],letter:'A',name:'Grade',tag:'Tecnologia e precisão',sym:symA,
+ hero:['#16181D','#ECEDEF','#F26B1D'],
+ idea:'A planilha é a origem do produto: cada empresa é uma linha e cada ação preenche uma célula. O símbolo é um “P” montado com células, e uma delas está selecionada, em tangerina: a próxima ação. Fala de organização sem desenhar gráfico, robô ou rede.',
+ pers:'Precisa, calma, metódica e direta. Um instrumento de trabalho, como uma boa régua.',
+ feel:'Controle, clareza, a confiança de que nada se perde.',
+ refs:'Airtable (a tabela como símbolo), Linear (disciplina de contraste), Notion (neutro, com cor só onde há significado).',
+ logo:'Cinco quadrados de cantos levemente arredondados formam o P; quatro em grafite e um em tangerina, na posição da “barriga” do P, como a célula ativa de uma planilha. No wordmark, “Prospect” em IBM Plex Sans semibold e “AI” em Plex Mono dentro de uma célula: presente, mas discreto. Na versão monocromática, a célula ativa vira só contorno e mantém o significado.',
+ typeB:['IBM Plex Sans 600 + Plex Mono','"IBM Plex Sans",sans-serif','Marca e títulos. Desenho técnico e humano ao mesmo tempo, licença livre (OFL), acentos completos.'],
+ typeU:['IBM Plex Sans 400 a 600 · Plex Mono para IDs e números','"IBM Plex Sans",sans-serif','Interface. Ótima em 13–14px, números tabulares, a versão Mono reforça a ideia de célula em IDs, datas e indicadores.'],
+ pal:[['Primária','Grafite','#16181D','Marca, botão primário, menu lateral'],['Secundária','Aço','#3D4452','Ícones, gráficos secundários'],['Destaque','Tangerina','#F26B1D','Célula do símbolo, item ativo, foco. Não usar em texto sobre branco'],['Apoio','Tangerina texto','#B9440B','Links e texto de destaque (5,4:1)'],['Apoio','Areia','#F0EFEC','Cabeçalho de tabela, hover']],
+ L:{bg:'#F7F7F5',surface:'#FFFFFF',surface2:'#F0EFEC',ink:'#16181D',muted:'#5B6068',line:'#E3E2DE',primary:'#16181D',onPrimary:'#FFFFFF',accent:'#F26B1D',accentInk:'#B9440B',focus:'#F26B1D',ring:'rgba(242,107,29,.25)',side:'#16181D',sideInk:'#ECEDEF',sideMut:'#9BA1AA',sideOn:'#23272E',sideAcc:'#F26B1D',sideLine:'#16181D',ch1:'#3D4452',ch2:'#F26B1D',ch3:'#C9CCD1',toast:'#16181D',toastInk:'#ECEDEF',danger:'#B42318'},
+ D:{bg:'#0F1114',surface:'#171A1F',surface2:'#1F2329',ink:'#ECEDEF',muted:'#9BA1AA',line:'#2A2F36',primary:'#F26B1D',onPrimary:'#16181D',accent:'#F26B1D',accentInk:'#FF9D63',focus:'#FF8A47',ring:'rgba(255,138,71,.3)',side:'#0B0D10',sideInk:'#ECEDEF',sideMut:'#8D939C',sideOn:'#1F2329',sideAcc:'#FF8A47',sideLine:'#1F2329',ch1:'#8D96A6',ch2:'#FF8A47',ch3:'#3A404A',toast:'#ECEDEF',toastInk:'#16181D',danger:'#D92D20'},
+ font:{fui:'"IBM Plex Sans",sans-serif',fhead:'"IBM Plex Sans",sans-serif',fnum:'"IBM Plex Mono",monospace',whead:'600',lshead:'-.01em',r:'4px',rc:'8px',rb:'4px',sh:'0 1px 2px rgba(16,18,22,.06)',shm:'0 12px 32px rgba(16,18,22,.18)'},
+ pros:['Nasce do produto real (planilha, célula, próxima ação).','Legível a 16px: favicon e ícone de app sem versão especial.','Sóbria para uso diário longo; deixa a cor para os status.','A mais simples de implementar: uma família tipográfica livre.'],
+ cons:['Pode parecer austera ou fria se mal dosada.','Quadrados e grades são uma linguagem comum em ferramentas; a força está na célula destacada, não na forma em si.','Se o produto se afastar da planilha, parte da história se perde (o sentido de organização continua).'],
+ fit:'Alta. Comunica organização, precisão e eficiência, os três atributos mais ligados ao uso real.'},
+{id:'b',hash:'trilha',dk:'#2E1A40',pos:['#4A2366','#E9B44C'],neg:['#F3EEF7','#E9B44C'],letter:'B',name:'Trilha',tag:'Inteligência e conexão',sym:symB,
+ hero:['#4A2366','#F3EEF7','#E9B44C'],
+ idea:'A prospecção é um caminho: etapas, um histórico que nunca é apagado e sempre um próximo contato. O símbolo é uma linha contínua que desenha um “P” e para antes de fechar; o ponto em mostarda é onde a conversa está agora. Fala de relacionamento sem balão de chat nem nós de rede.',
+ pers:'Atenciosa, consultiva, segura e humana. Uma boa vendedora, não uma máquina.',
+ feel:'Proximidade, cuidado e inteligência comercial.',
+ refs:'Folk e Attio (CRMs que fugiram do visual corporativo), marcas editoriais com serifa suave.',
+ logo:'Traço grosso de pontas arredondadas, sem cantos duros; a linha sobe (início da prospecção), dá a volta (as etapas) e termina perto do ponto, que é o próximo passo. Wordmark em Fraunces, serifa macia de eixo óptico, que dá voz própria à marca. Em 16px usa-se só o ponto e uma linha mais grossa (versão de favicon dedicada).',
+ typeB:['Fraunces 600','Fraunces,Georgia,serif','Marca e títulos grandes. Serifa “mole”, contemporânea, rara em produtos B2B: dá calor e memória.'],
+ typeU:['Figtree 400 a 700','Figtree,sans-serif','Interface. Geométrica e amigável, muito legível em tamanhos pequenos, números tabulares.'],
+ pal:[['Primária','Berinjela','#4A2366','Marca, botão primário'],['Secundária','Lilás','#A98BC4','Gráficos, ilustração, detalhes'],['Destaque','Mostarda','#E9B44C','O ponto do símbolo, item ativo, “Hoje”. Não usar em texto sobre branco'],['Apoio','Mostarda texto','#8A5F00','Texto de destaque (5,6:1)'],['Apoio','Névoa','#F3EEF7','Menu lateral claro, hover']],
+ L:{bg:'#FBF8FC',surface:'#FFFFFF',surface2:'#F3EEF7',ink:'#23182E',muted:'#65577A',line:'#E6DEEE',primary:'#4A2366',onPrimary:'#FFFFFF',accent:'#E9B44C',accentInk:'#8A5F00',focus:'#4A2366',ring:'rgba(74,35,102,.22)',side:'#F3EEF7',sideInk:'#23182E',sideMut:'#65577A',sideOn:'#FFFFFF',sideAcc:'#4A2366',sideLine:'#E6DEEE',ch1:'#4A2366',ch2:'#E9B44C',ch3:'#D9CBE6',toast:'#2E1A40',toastInk:'#F7F2FB',danger:'#B42318'},
+ D:{bg:'#150F1B',surface:'#1E1626',surface2:'#281E33',ink:'#F1ECF6',muted:'#B3A5C4',line:'#362A44',primary:'#C3A0E6',onPrimary:'#150F1B',accent:'#F0C266',accentInk:'#F0C266',focus:'#C3A0E6',ring:'rgba(195,160,230,.3)',side:'#1A1321',sideInk:'#F1ECF6',sideMut:'#A595B8',sideOn:'#2B2036',sideAcc:'#F0C266',sideLine:'#2B2036',ch1:'#C3A0E6',ch2:'#F0C266',ch3:'#43345A',toast:'#F1ECF6',toastInk:'#1E1626',danger:'#D92D20'},
+ font:{fui:'Figtree,sans-serif',fhead:'Fraunces,Georgia,serif',fnum:'Figtree,sans-serif',whead:'600',lshead:'-.01em',r:'10px',rc:'14px',rb:'99px',sh:'0 1px 3px rgba(35,24,46,.06)',shm:'0 16px 40px rgba(35,24,46,.2)'},
+ pros:['A mais humana e memorável; foge do “SaaS genérico”.','Conversa com o lado consultivo da abordagem comercial.','Berinjela e mostarda são raras em B2B: diferenciação real.'],
+ cons:['A linha perde força a 16px; exige favicon desenhado à parte.','Serifa na marca pede cuidado em tamanhos pequenos e em telas de baixa resolução.','Roxo mal dosado pode ser lido como “cor de IA”, o clichê que queremos evitar.','Comunica menos tecnologia e precisão.'],
+ fit:'Média a alta. Forte em conexão e inteligência comercial, mais fraca em eficiência e no uso pequeno.'},
+{id:'c',hash:'avanco',dk:'#0D0D0D',pos:['#2440F5','#2440F5'],neg:['#FFFFFF','#FFD23F'],letter:'C',name:'Avanço',tag:'Modernidade e produtividade',sym:symC,
+ hero:['#2440F5','#FFFFFF','#FFD23F'],
+ idea:'Produtividade é tirar a próxima ação da frente. O símbolo é um “P” em duas peças: a haste é a base (a planilha, as empresas) e a barriga é uma seta, o passo seguinte. Linguagem de sinalização: forte, compacta, legível de longe.',
+ pers:'Decidida, enérgica, confiante e objetiva.',
+ feel:'Ritmo, movimento, foco em resultado.',
+ refs:'Raycast (ferramenta de produtividade com marca de presença), sinalização urbana e esportiva, tipografia expandida editorial.',
+ logo:'Dois blocos sólidos separados por um respiro: a pausa entre registrar e avançar. Wordmark em caixa alta com Archivo Expanded 800, largo e firme. Azul Klein, intenso, quase ultramar: não o azul corporativo morno. O amarelo entra só como sinal (Hoje, atrasados).',
+ typeB:['Archivo Expanded 800','Archivo,sans-serif','Marca e títulos. Largura 125% do eixo variável: presença de cartaz sem fonte paga.'],
+ typeU:['Archivo 400 a 600 (largura normal)','Archivo,sans-serif','Interface. Mesma família em largura padrão: uma só fonte variável para tudo, boa em tamanhos pequenos.'],
+ pal:[['Primária','Azul Klein','#2440F5','Marca, botão primário, gráficos'],['Secundária','Preto','#0D0D0D','Menu lateral, títulos'],['Destaque','Amarelo sinal','#FFD23F','“Hoje”, atrasados, novidade. Só como fundo, com texto preto'],['Apoio','Azul claro','#8C9BFF','Gráficos e primário no tema escuro'],['Apoio','Gelo','#EEF1FF','Hover, seleção, cabeçalho de tabela']],
+ L:{bg:'#FFFFFF',surface:'#FFFFFF',surface2:'#F2F3F7',ink:'#0D0D0D',muted:'#545866',line:'#E2E4EA',primary:'#2440F5',onPrimary:'#FFFFFF',accent:'#FFD23F',accentInk:'#2440F5',focus:'#2440F5',ring:'rgba(36,64,245,.22)',side:'#0D0D0D',sideInk:'#FFFFFF',sideMut:'#A0A3B1',sideOn:'#2440F5',sideAcc:'#FFD23F',sideLine:'#0D0D0D',ch1:'#2440F5',ch2:'#FFD23F',ch3:'#C7CEFF',toast:'#0D0D0D',toastInk:'#FFFFFF',danger:'#B42318'},
+ D:{bg:'#0A0A0C',surface:'#131318',surface2:'#1C1C23',ink:'#F2F2F5',muted:'#A0A3B1',line:'#2A2B33',primary:'#4258FF',onPrimary:'#FFFFFF',accent:'#FFD23F',accentInk:'#8C9BFF',focus:'#8C9BFF',ring:'rgba(140,155,255,.3)',side:'#000000',sideInk:'#FFFFFF',sideMut:'#8E91A0',sideOn:'#4258FF',sideAcc:'#FFD23F',sideLine:'#1C1C23',ch1:'#8C9BFF',ch2:'#FFD23F',ch3:'#2E3150',toast:'#F2F2F5',toastInk:'#0A0A0C',danger:'#D92D20'},
+ font:{fui:'Archivo,sans-serif',fhead:'Archivo,sans-serif',fnum:'Archivo,sans-serif',whead:'800;font-stretch:125%',lshead:'-.01em',r:'2px',rc:'4px',rb:'2px',sh:'none',shm:'0 14px 36px rgba(0,0,0,.22)'},
+ pros:['A de maior presença: ótima em ícone de app, apresentações e redes.','Escala bem para um SaaS que precise disputar atenção.','Uma só família variável para marca e interface.'],
+ cons:['Azul, mesmo intenso, é território comum em tecnologia.','Energia alta demais para horas de uso diário; o azul satura a tela.','Seta é um motivo frequente; exige execução precisa para não parecer genérica.','Amarelo não serve para texto em fundo claro.'],
+ fit:'Média. Excelente em modernidade e produtividade, menos alinhada à calma e à organização que o uso diário pede.'},
+{id:'d',hash:'grade-devspace',letter:'D',name:'Grade DevSpace',tag:'A Grade na família DevSpace Web',sym:symD,symI:symDs,dk:'#03152C',pos:['#03152C','#5560D0'],neg:['#EEF0FA','#989FFF'],
+ hero:['#03152C','#EEF0FA','#989FFF'],
+ idea:'A mesma ideia da Grade, o “P” de células com a célula ativa como próxima ação, desenhada com a linguagem da DevSpace Web: contorno contínuo de cantos arredondados, como o monitor do símbolo da agência, um ponto de circuito na base e as cores e a fonte da marca-mãe. O produto fica com cara de filho da DevSpace sem copiar o símbolo dela.',
+ pers:'Precisa e organizada como a Grade, com o tom técnico e acessível da DevSpace Web.',
+ feel:'Continuidade com a agência, confiança, organização.',
+ refs:'A própria marca DevSpace Web, do seu arquivo no Figma: marinho #03152C, periwinkle #6F78DB, lavanda #989FFF, fonte Inter, símbolo em contorno com pontos de circuito.',
+ logo:'Versão em contorno para tamanhos grandes (login, cabeçalho, materiais): quatro células vazadas, a célula ativa sólida e um traço que termina num ponto, o mesmo detalhe de circuito do símbolo DevSpace. Versão sólida para tamanhos pequenos (favicon, ícone de app, menu recolhido), porque contorno fino some a 16px. Wordmark em Inter, a fonte da DevSpace: “Prospect” em semibold e “AI” em regular na cor da marca, com peso menor, como você aprovou. Na monocromática, a célula ativa ganha um miolo sólido para continuar diferente das outras.',
+ typeB:['Inter 650 + 400','Inter,sans-serif','Marca e títulos. A mesma fonte da logo DevSpace Web: a família fica coerente sem esforço.'],
+ typeU:['Inter 400 a 600, números tabulares','Inter,sans-serif','Interface. Desenhada para tela, excelente em 13–14px, com números tabulares para indicadores e datas.'],
+ pal:[['Primária','Marinho DevSpace','#03152C','Menu lateral, títulos, fundo da marca'],['Secundária','Periwinkle DevSpace','#6F78DB','Célula ativa no símbolo, gráficos. Não usar em texto sobre branco (3,9:1)'],['Destaque','Lavanda','#989FFF','Item ativo e foco sobre marinho, primário no tema escuro'],['Apoio','Periwinkle profundo','#5560D0','Botão primário com texto branco (5,3:1)'],['Apoio','Periwinkle texto','#4F58C9','Links e texto de destaque (5,9:1)']],
+ L:{bg:'#F7F8FC',surface:'#FFFFFF',surface2:'#F0F1FA',ink:'#03152C',muted:'#4A5670',line:'#E1E4F0',primary:'#5560D0',onPrimary:'#FFFFFF',accent:'#6F78DB',accentInk:'#4F58C9',focus:'#5560D0',ring:'rgba(85,96,208,.25)',side:'#03152C',sideInk:'#EEF0FA',sideMut:'#9AA6C2',sideOn:'#0F2A4D',sideAcc:'#989FFF',sideLine:'#03152C',ch1:'#5560D0',ch2:'#03152C',ch3:'#C9CDF2',toast:'#03152C',toastInk:'#EEF0FA',danger:'#B42318'},
+ D:{bg:'#020E1E',surface:'#0A1F3A',surface2:'#102A4A',ink:'#EEF0FA',muted:'#9AA6C2',line:'#1C3354',primary:'#989FFF',onPrimary:'#03152C',accent:'#989FFF',accentInk:'#B4BAFF',focus:'#B4BAFF',ring:'rgba(152,159,255,.3)',side:'#010A16',sideInk:'#EEF0FA',sideMut:'#8592AE',sideOn:'#102A4A',sideAcc:'#989FFF',sideLine:'#102A4A',ch1:'#989FFF',ch2:'#EEF0FA',ch3:'#24406A',toast:'#EEF0FA',toastInk:'#03152C',danger:'#D92D20'},
+ font:{fui:'Inter,sans-serif',fhead:'Inter,sans-serif',fnum:'Inter,sans-serif',whead:'650',lshead:'-.02em',r:'6px',rc:'10px',rb:'6px',sh:'0 1px 2px rgba(3,21,44,.06)',shm:'0 14px 36px rgba(3,21,44,.22)'},
+ pros:['Conversa direto com a DevSpace Web: mesmas cores, mesma fonte, mesmo traço.','Mantém a ideia da Grade (célula ativa como próxima ação), que você gostou.','Sistema responsivo: contorno no tamanho grande, sólido no pequeno.','Inter é uma das fontes mais usadas e testadas em interfaces; livre e sem custo.'],
+ cons:['Menos personalidade própria: fica claramente um produto da agência, o que pesa se um dia virar SaaS independente.','O periwinkle fica perto do azul-violeta comum em tecnologia; a regra é marinho como cor dominante e periwinkle só como sinal, sem gradientes.','Duas versões do símbolo (contorno e sólido) exigem regra de uso clara.','O periwinkle original não serve para texto sobre branco; texto e botões usam os tons profundos.'],
+ fit:'Alta. A mesma adequação ao produto da Grade, com a vantagem de nascer junto da marca DevSpace Web.'}
+];
+C[2].font.whead='800';C[2].font.fst='125%';
+
+/* hero */
+document.getElementById('hero').innerHTML=C.map(c=>`<div style="background:${c.hero[0]};color:${c.hero[1]}">${c.sym(c.hero[1],c.hero[2])}<p style="margin:16px 0 0"><span>Conceito ${c.letter}</span><b>${c.name}</b><span>${c.tag}</span></p></div>`).join('');
+
+/* refs */
+const R=[
+['Linear','https://linear.app','Ferramenta de produtividade quase monocromática, contraste disciplinado, tipografia firme.','Leva: rigor e densidade de informação com calma visual.',1],
+['Attio','https://attio.com/brand','CRM com identidade preto e branco, símbolo simples, sem a cara “corporativa” dos CRMs antigos.','Leva: um CRM não precisa de cor saturada para parecer moderno.',1],
+['Airtable','https://www.airtable.com','A tabela e os blocos viraram linguagem de marca.','Leva: a planilha pode ser símbolo sem ser literal.',1],
+['Notion','https://www.notion.com','Neutralidade quase total; a cor aparece só onde tem significado.','Leva: interface neutra para que status e dados se destaquem.',1],
+['Raycast','https://www.raycast.com','Ferramenta de produtividade com marca forte e símbolo geométrico, sem ícone literal.','Leva: personalidade sem clichê.',1],
+['HubSpot','https://www.hubspot.com','Laranja quente associado a vendas e marketing.','Leva: cores quentes comunicam ação comercial.',1],
+['Pipedrive','https://www.pipedrive.com','Verde associado a funil de vendas.','Evita: verde colidiria com WhatsApp e Google Sheets, que estão no centro do fluxo.',0],
+['Stripe e a onda “IA”','https://stripe.com','Gradientes azul-violeta que viraram o visual padrão de startup e de produtos de IA.','Evita: é exatamente a aparência “genérica de IA” que você quer evitar.',0]];
+document.getElementById('refs').innerHTML=R.map(r=>`<div><b><a href="${r[1]}">${r[0]}</a></b>${r[2]}<small class="${r[4]?'keep':'avoid'}">${r[3]}</small></div>`).join('');
+
+/* mock app */
+const vars=(c,m)=>{const o=Object.assign({},m?c.D:c.L,c.font);return Object.entries(o).map(([k,v])=>`--${k}:${v}`).join(';')};
+const rows=[['#0042','Padaria Trigo Bom','Centro',0,'—','Enviar saudação','send'],['#0017','Clínica Sorriso Vivo','Jardim América',2,'Hoje','Registrar resposta','message-circle'],['#0031','Auto Center Ponte','Vila Nova',4,'16/12','Registrar interação','plus'],['#0009','Studio Lume Arquitetura','Centro',6,'02/03','Retomar contato','play']];
+const fun=[['Não abordado',92],['Saudação enviada',11],['Aguardando responsável',6],['Em prospecção',4],['Em negociação',2]];
+const wk=[8,12,15,9,18,14];
+function app(c,m){
+ const P=m?c.D:c.L;
+ const sym=(c.symI||c.sym)(P.sideInk,P.sideAcc);
+ const name=wm[c.id](P.sideInk,P.sideAcc);
+ return `<div class="app" style="${vars(c,m)}">
+ <aside class="side"><div class="lg">${sym}<span style="font-size:${c.id==='c'?13:17}px">${name}</span></div>
+ <a class="nv on"><i data-lucide="layout-dashboard"></i>Dashboard</a><a class="nv"><i data-lucide="list"></i>Prospecções</a><a class="nv"><i data-lucide="calendar-days"></i>Acompanhamento</a>
+ <div class="end">por DevSpace Web</div></aside>
+ <div class="main">
+ <div class="top"><h4>Dashboard</h4><label class="fld"><i data-lucide="search"></i><input id="q-${c.id}-${m}" placeholder="Buscar empresa" aria-label="Buscar empresa"></label><button class="b2" type="button"><i data-lucide="sliders-horizontal"></i>Filtros</button><button class="b1" type="button"><i data-lucide="play"></i>Iniciar fila</button></div>
+ <div class="kp">
+  <div class="card"><small><i data-lucide="table-2"></i>Empresas na base</small><b>115</b><em>planilha Base de leads</em></div>
+  <div class="card hl"><small><i data-lucide="calendar-clock"></i>Contatos para hoje</small><b>7</b><em>2 atrasados</em></div>
+  <div class="card"><small><i data-lucide="hourglass"></i>Aguardando resposta</small><b>17</b><em>6 há mais de 5 dias</em></div>
+  <div class="card"><small><i data-lucide="handshake"></i>Em negociação</small><b>2</b><em>conversão 1,7%</em></div>
+ </div>
+ <div class="g2">
+  <div class="card"><h5>Funil da prospecção</h5>${fun.map(f=>`<div class="fr"><span>${f[0]}</span><div class="bar" style="width:${Math.max(3,f[1]/92*100)}%"></div><span class="num">${f[1]}</span></div>`).join('')}</div>
+  <div class="card"><h5>Abordagens por semana</h5><div class="wk">${wk.map((v,i)=>`<div class="${i===wk.length-1?'now':''}" style="height:${v/18*100}%"><span>${v}</span></div>`).join('')}</div><div class="wkl">${['S45','S46','S47','S48','S49','S50'].map(s=>`<span>${s}</span>`).join('')}</div></div>
+ </div>
+ <div class="card tbl"><table><thead><tr><th>ID</th><th>Empresa</th><th>Bairro</th><th>Status</th><th>Próximo contato</th><th></th></tr></thead><tbody>${rows.map(r=>`<tr><td class="id">${r[0]}</td><td><b style="font-weight:600">${r[1]}</b></td><td>${r[2]}</td><td>${badge(S[r[3]],m)}</td><td>${r[4]}</td><td><button class="b3" type="button"><i data-lucide="${r[6]}"></i>${r[5]}</button></td></tr>`).join('')}</tbody></table></div>
+ <div class="over">
+  <div class="modal" role="group" aria-label="Exemplo de modal"><h6>Marcar como não interessado <i data-lucide="x" style="width:16px;height:16px"></i></h6><p>Clínica Sorriso Vivo · a ação fica registrada no Histórico.</p><label>Justificativa</label><div class="sel"><span>Já tem fornecedor</span><i data-lucide="chevron-right" style="width:16px;height:16px;transform:rotate(90deg)"></i></div><div class="act"><button class="b2" type="button">Cancelar</button><button class="b1 dg" type="button">Confirmar</button></div></div>
+  <div style="display:flex;flex-direction:column;gap:10px"><div class="toast"><i data-lucide="badge-check"></i><span>Saudação registrada para Padaria Trigo Bom. WhatsApp aberto.</span><button type="button"><i data-lucide="undo-2" style="width:14px;height:14px;color:inherit"></i>Desfazer</button></div>
+  <div class="card"><h5>Status</h5><div class="sts">${S.map(s=>badge(s,m)).join('')}</div></div></div>
+ </div>
+ </div></div>`;
+}
+
+/* concept sections */
+const tile=(art,bg,cap)=>`<div class="tile"><div class="art" style="background:${bg}">${art}</div><div class="cap">${cap}</div></div>`;
+function lock(c,fg,acc,v,size){
+ const s=c.sym(fg,acc);
+ const w=wm[c.id](fg,acc);
+ const k=v?size*1.6:size*1.25;
+ return `<span class="lk${v?' v':''}" style="font-size:${c.id==='c'&&!v?size*.8:size}px"><span style="width:${k}px;height:${k}px;display:inline-block">${s.replace('<svg','<svg width="100%" height="100%"')}</span><span>${w}${v?`<span class="endo" style="color:${fg}">por DevSpace Web</span>`:''}</span></span>`;
+}
+function icon(c,bg,fg,acc,px,rad){const s=(c.symI||c.sym)(fg,acc);return `<span style="width:${px}px;height:${px}px;border-radius:${rad}px;background:${bg};display:grid;place-items:center;flex:none"><span style="width:${px*.68}px;height:${px*.68}px;display:block">${s.replace('<svg','<svg width="100%" height="100%"')}</span></span>`}
+function mono(c,col){return c.sym(col,col,true)}
+
+const pals=c=>{const L=c.L,D=c.D;const roles=[['Fundo','bg'],['Superfície','surface'],['Superfície 2','surface2'],['Texto principal','ink'],['Texto secundário','muted'],['Bordas e divisores','line'],['Botão primário','primary'],['Texto no primário','onPrimary'],['Destaque','accent'],['Foco','focus']];
+ return `<div class="scroll"><table class="t stack"><thead><tr><th>Token</th><th>Claro</th><th>Escuro</th></tr></thead><tbody>${roles.map(r=>`<tr><td>${r[0]} <code>--${r[1]}</code></td><td><span class="chip" style="background:${L[r[1]]}"></span><code>${L[r[1]]}</code></td><td><span class="chip" style="background:${D[r[1]]}"></span><code>${D[r[1]]}</code></td></tr>`).join('')}</tbody></table></div>`};
+
+document.getElementById('concepts').innerHTML=C.map(c=>{
+ const [h0,h1,h2]=c.hero; const L=c.L;
+ const dark=c.dk,pos=c.pos,neg=c.neg;
+ const fav=c.id==='d'?'Favicon 32 e 16px usam a versão sólida, porque o contorno some em tamanho pequeno':c.id==='b'?'Favicon 32 e 16px: a 16px o traço fino some; a versão final terá desenho próprio':'Favicon 32 e 16px, em tamanho real';
+ return `<section class="band concept" id="${c.hash}"><div class="in">
+ <div class="chead"><div>
+  <p class="tag">Conceito ${c.letter} · ${c.tag}</p><h2>${c.name}</h2>
+  <p style="font-size:17px">${c.idea}</p>
+  <dl><dt>Personalidade</dt><dd>${c.pers}</dd><dt>Sensações</dt><dd>${c.feel}</dd><dt>Referências</dt><dd>${c.refs}</dd><dt>Adequação</dt><dd><span class="fit">${c.fit.split('.')[0]}</span> ${c.fit.split('.').slice(1).join('.')}</dd></dl>
+ </div>
+ <div class="cfield" style="background:${h0}">${lock(c,neg[0],neg[1],false,c.id==='c'?40:44)}</div></div>
+
+ <h3 class="sub">Logo e significado</h3><p>${c.logo}</p>
+ <div class="tiles">
+  ${tile(lock(c,pos[0],pos[1],false,26),'#FFFFFF','Horizontal · positiva')}
+  ${tile(lock(c,neg[0],neg[1],false,26),dark,'Horizontal · negativa')}
+  ${tile(lock(c,pos[0],pos[1],true,26),'#FFFFFF','Vertical · com endosso')}
+  ${tile(`<span style="width:96px;height:96px;display:block">${c.sym(pos[0],pos[1]).replace('<svg','<svg width="100%" height="100%"')}</span>`,'#FFFFFF','Só símbolo')}
+  ${tile(`<span style="display:flex;gap:22px"><span style="width:72px;height:72px;display:block">${mono(c,'#111111').replace('<svg','<svg width="100%" height="100%"')}</span><span style="width:72px;height:72px;display:block;background:#111;border-radius:8px;padding:8px">${mono(c,'#FFFFFF').replace('<svg','<svg width="100%" height="100%"')}</span></span>`,'#F4F4F2','Monocromática · positiva e negativa')}
+  ${tile(`<span class="sizes">${icon(c,h0,neg[0],neg[1],72,16)}${icon(c,h0,neg[0],neg[1],32,7)}${icon(c,h0,neg[0],neg[1],16,3.5)}</span>`,'#FFFFFF','Ícone de app 72px · '+fav)}
+ </div>
+
+ <h3 class="sub">Paleta</h3>
+ <div class="sw">${c.pal.map(p=>`<div><i style="background:${p[2]}"></i><p><b>${p[0]}</b> · ${p[1]}<br><code>${p[2]}</code><br><span class="note">${p[3]}</span></p></div>`).join('')}</div>
+ <div style="margin-top:14px">${pals(c)}</div>
+
+ <h3 class="sub">Tipografia</h3>
+ <div class="type"><div><span class="tag">Marca · ${c.typeB[0]}</span><div class="big" style="font-family:${c.typeB[1]};font-weight:${c.id==='c'?800:600};${c.id==='c'?'font-stretch:125%;':''}${c.id==='b'?'font-variation-settings:\'opsz\' 72;':''}letter-spacing:-.015em">Próximo passo: 7 contatos hoje</div><p class="mid">${c.typeB[2]}</p></div>
+ <div><span class="tag">Interface · ${c.typeU[0]}</span><div style="font-family:${c.typeU[1]};font-size:15px;line-height:1.5;margin:8px 0 10px"><b style="font-size:20px;display:block;font-weight:600">Aguardando responsável</b>Saudação registrada às 09:42. Próximo contato em 16/12. ID <span style="font-family:${c.font.fnum};font-variant-numeric:tabular-nums">#0042 · 115 · 1,7%</span></div><p class="mid">${c.typeU[2]}</p></div></div>
+
+ <h3 class="sub">Aplicada no painel</h3>
+ <div class="seg" role="group" aria-label="Tema do painel do conceito ${c.name}"><button type="button" data-c="${c.id}" data-m="0" aria-pressed="true">Claro</button><button type="button" data-c="${c.id}" data-m="1" aria-pressed="false">Escuro</button></div>
+ <div class="scroll mock" id="mock-${c.id}">${app(c,0)}</div>
+ <p class="note" style="margin-top:8px">Painel simulado com dados de exemplo. Menu lateral, dashboard, cards de indicador, botões primário e secundário, busca, filtros, tabela, modal, aviso com Desfazer, gráficos e os 8 status com ícones Lucide.</p>
+
+ <h3 class="sub">Pontos positivos e negativos</h3>
+ <div class="pc"><div><b class="keep">A favor</b><ul>${c.pros.map(x=>`<li>${x}</li>`).join('')}</ul></div><div><b class="avoid">Contra</b><ul>${c.cons.map(x=>`<li>${x}</li>`).join('')}</ul></div></div>
+ </div></section>`}).join('');
+
+/* duo with DevSpace */
+const DSw=(col,sub)=>`<span class="dsl" style="color:${col}"><span style="width:1.5em;height:1.37em;display:inline-block">${dsI(sub).replace('<svg','<svg width="100%" height="100%"')}</span>DevSpace Web</span>`;
+const endo=(fg,dsc,size)=>`<span class="dsl" style="font-size:${size}px;color:${fg};opacity:.85">por <span style="width:1.4em;height:1.28em;display:inline-block">${dsI(dsc).replace('<svg','<svg width="100%" height="100%"')}</span>DevSpace Web</span>`;
+const ca=C[0],cd=C[3];
+const cob=(c,fg,acc,bg,dsc,line)=>`<div style="background:${bg};color:${fg}"><div style="display:flex;align-items:center;gap:18px;flex-wrap:wrap">${lock(c,fg,acc,false,20)}<span class="sep" style="background:${line}"></span>${DSw(fg,dsc)}</div><small>Cobranding horizontal: produto e agência lado a lado, separados por um fio.</small></div>`;
+const sig=(c,fg,acc,bg,dsc)=>`<div style="background:${bg};color:${fg};align-items:flex-start">${lock(c,fg,acc,false,30)}${endo(fg,dsc,15)}<small>Assinatura para login e materiais: “por” + símbolo DevSpace em tamanho menor.</small></div>`;
+document.getElementById('duo').innerHTML=
+ `<div style="background:#03152C;color:#EEF0FA;border-color:#1C3354">${DSw('#FDFDFD','#6F78DB').replace('font-size','x')}<small>Marca DevSpace Web atual, do seu Figma.</small></div>`+
+ sig(ca,'#16181D','#F26B1D','#FFFFFF','#6F78DB')+sig(cd,'#03152C','#5560D0','#FFFFFF','#6F78DB')+
+ sig(ca,'#ECEDEF','#F26B1D','#16181D','#6F78DB')+sig(cd,'#EEF0FA','#989FFF','#03152C','#6F78DB')+
+ cob(cd,'#EEF0FA','#989FFF','#03152C','#6F78DB','#9AA6C2');
+document.querySelector('#duo>div').style.fontSize='34px';
+
+/* toggles */
+document.querySelectorAll('.seg button').forEach(b=>b.addEventListener('click',()=>{
+ const c=C.find(x=>x.id===b.dataset.c),m=+b.dataset.m;
+ document.getElementById('mock-'+c.id).innerHTML=app(c,m);
+ b.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));
+ drawIcons();
+}));
+
+/* status table */
+document.querySelector('#sttab tbody').innerHTML=S.map(s=>`<tr><td>${badge(s,0)}</td><td><code>${s[1]}</code></td><td><span class="chip" style="background:${s[2]}"></span><code>${s[2]}</code> / <code>${s[3]}</code></td><td>${String(s[6]).replace('.',',')}:1</td><td>${badge(s,1)} <code>${s[4]}</code> / <code>${s[5]}</code></td><td>${String(s[7]).replace('.',',')}:1</td></tr>`).join('');
+
+/* accessibility */
+const A=[['A · Grade','Texto principal sobre fundo','16,6','16,1'],['A · Grade','Texto secundário sobre superfície','6,3','6,7'],['A · Grade','Botão primário','17,8','5,8'],['A · Grade','Texto em destaque (#B9440B / #FF9D63)','5,4','8,5'],['B · Trilha','Texto principal sobre fundo','16,1','16,2'],['B · Trilha','Texto secundário sobre superfície','6,6','7,6'],['B · Trilha','Botão primário','12,2','8,5'],['B · Trilha','Mostarda sobre berinjela (marca)','6,4','—'],['C · Avanço','Texto principal sobre fundo','19,4','17,7'],['C · Avanço','Texto secundário sobre superfície','7,1','7,4'],['C · Avanço','Botão primário','6,7','5,2'],['C · Avanço','Amarelo sinal com texto preto','13,5','13,5'],['D · Grade DevSpace','Texto principal sobre fundo','17,2','17,0'],['D · Grade DevSpace','Texto secundário sobre superfície','7,4','6,8'],['D · Grade DevSpace','Botão primário (#5560D0 / #989FFF)','5,3','7,6'],['D · Grade DevSpace','Texto em destaque (#4F58C9 / #B4BAFF)','5,9','9,0']];
+document.querySelector('#acc tbody').innerHTML=A.map(a=>`<tr><td>${a[0]}</td><td>${a[1]}</td><td>${a[2]==='ok'?'passa':a[2]+':1'}</td><td>${a[3]==='ok'?'passa':a[3]==='—'?'—':a[3]+':1'}</td></tr>`).join('');
+
+/* scores */
+const K=['Adequação ao produto','Coerência com a DevSpace Web','Conforto no uso diário','Originalidade','Funciona pequena (16px)','Escala para SaaS independente','Facilidade de implementar'];
+const V={a:[5,3,5,3,5,4,5],b:[4,2,4,4,2,4,4],c:[3,2,3,4,5,5,4],d:[5,5,5,3,5,3,5]};
+const col={a:'#F26B1D',b:'#4A2366',c:'#2440F5',d:'#6F78DB'};
+document.getElementById('scores').innerHTML=`<div class="cols">${K.map((k,i)=>`<div><h4>${k}</h4>${C.map(c=>`<div class="row"><span>${c.letter} · ${c.name}</span><i style="width:${V[c.id][i]*20}%;background:${col[c.id]}"></i><b>${V[c.id][i]}</b></div>`).join('')}</div>`).join('')}</div>`;
+
+/* tokens */
+const tok=`/* apps/web/src/styles/tokens.css — fonte única das cores (exemplo: conceito A) */
+@import "tailwindcss";
+
+:root {
+  --bg: #F7F7F5;  --surface: #FFFFFF;  --surface-2: #F0EFEC;
+  --ink: #16181D; --muted: #5B6068;    --line: #E3E2DE;
+  --primary: #16181D; --on-primary: #FFFFFF;
+  --accent: #F26B1D;  --accent-ink: #B9440B; --focus: #F26B1D;
+  --st-saudacao-bg: #E6F3FB; --st-saudacao-fg: #0B5C8A;  /* … 8 status + não contatar */
+}
+.dark {
+  --bg: #0F1114;  --surface: #171A1F;  --surface-2: #1F2329;
+  --ink: #ECEDEF; --muted: #9BA1AA;    --line: #2A2F36;
+  --primary: #F26B1D; --on-primary: #16181D;
+  --accent: #F26B1D;  --accent-ink: #FF9D63; --focus: #FF8A47;
+  --st-saudacao-bg: #0E2D40; --st-saudacao-fg: #7CC7F2;
+}
+
+@theme inline {
+  --color-bg: var(--bg);           --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-ink: var(--ink);         --color-muted: var(--muted);
+  --color-line: var(--line);       --color-primary: var(--primary);
+  --color-on-primary: var(--on-primary);
+  --color-accent: var(--accent);   --color-accent-ink: var(--accent-ink);
+  --font-sans: "IBM Plex Sans", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+  --radius-sm: 4px; --radius-md: 8px;
+}
+
+/* uso: <button class="bg-primary text-on-primary rounded-sm">…</button> */`;
+document.getElementById('tok').textContent=tok;
+document.getElementById('cp').addEventListener('click',async e=>{try{await navigator.clipboard.writeText(tok);e.target.textContent='Copiado'}catch(_){e.target.textContent='Selecione e copie'}});
+
+drawIcons();
+}
+</script>
+</body>
+</html>

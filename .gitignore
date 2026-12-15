@@ -1,0 +1,20 @@
+# Segredos e configuração local: nunca versionar
+.env
+.env.*
+!.env.example
+*.pem
+*-key.json
+service-account*.json
+credentials*.json
+
+# Dependências e build
+node_modules/
+dist/
+build/
+coverage/
+.vite/
+
+# Sistema
+.DS_Store
+Thumbs.db
+*.log
