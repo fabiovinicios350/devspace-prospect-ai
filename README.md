@@ -48,7 +48,7 @@ O painel resolve isso sem trocar a ferramenta que já funcionava. A **planilha G
 
 Nenhuma mensagem é enviada de forma automática. O painel abre o WhatsApp com o texto pronto e quem envia é sempre o usuário, o que mantém o contato humano e evita os riscos de disparo em massa.
 
-## 🖥️ Telas
+## 💻 Telas
 
 ### Painel
 Visão geral da prospecção: empresas contatadas, em andamento, em negociação e convertidas, atividade por dia, funil entre etapas e distribuição por cidade.
@@ -86,7 +86,7 @@ A base completa, com abas por situação, filtros por cidade, segmento e oportun
 | 📊 **Indicadores reais** | Funil, conversão e atividade calculados direto da planilha |
 | 🚫 **Não contatar** | Bloqueio que vale em qualquer etapa e tem prioridade sobre todas as regras |
 
-## 🛠️ Tecnologias
+## 🔧 Tecnologias
 
 | Camada | Tecnologias |
 | --- | --- |
