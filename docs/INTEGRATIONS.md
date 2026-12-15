@@ -35,7 +35,8 @@
 - Por que São Paulo: o Fábio usa o painel da região de Campinas. Medição feita em 15/12/2026 a partir do computador dele: cerca de 20 ms até São Paulo contra 165 ms ou mais até us-central1 (Iowa), a cada clique.
 - Preço: São Paulo é Tier 2, cerca de 40% mais cara que us-central1 (CPU ativa US$ 0,0000336 contra US$ 0,000024 por vCPU-segundo; memória US$ 0,0000035 contra US$ 0,0000025 por GiB-segundo) ([Google Cloud](https://cloud.google.com/run/pricing)).
 - Camada gratuita mensal por conta de faturamento: 2 milhões de requisições, 180 mil vCPU-segundos e 360 mil GiB-segundos, aplicada como desconto em dólar com preço Tier 1. Em São Paulo esse desconto cobre cerca de 128 mil vCPU-segundos e 257 mil GiB-segundos. O uso previsto (um usuário, poucas centenas de requisições por dia) fica bem abaixo disso. Custo esperado: perto de R$ 0 nas duas regiões.
-- Exige conta de faturamento com cartão no Google Cloud. **Alerta de orçamento: R$ 20 por mês, com avisos em 50%, 90% e 100%** (R24). O alerta só avisa por e-mail; ele não bloqueia gastos.
+- Exige conta de faturamento com cartão no Google Cloud, mesmo dentro da camada gratuita.
+- **Meta: custo zero com hospedagem** (R24). Para isso: no máximo **1 instância** (`--max-instances=1`), mínimo 0 (escala a zero), e **alerta de orçamento de R$ 1 por mês**, com avisos em 50%, 90% e 100%, para qualquer cobrança gerar aviso. O alerta é gratuito e só avisa por e-mail; ele não bloqueia gastos.
 - Imagens no Artifact Registry na mesma região, com política de limpeza que mantém só as últimas versões (0,5 GB grátis).
 - Domínio próprio é opcional; o endereço padrão do Cloud Run basta. O mapeamento de domínio nativo do Cloud Run não existe em southamerica-east1; se um domínio próprio for necessário, usar Firebase Hosting ou outra opção da documentação.
 

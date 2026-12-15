@@ -47,6 +47,6 @@
 | Fase | Antes de começar |
 | --- | --- |
 | F0 | Autorização para alterar a estrutura da planilha |
-| F1 | Região do Cloud Run: decidida em 15/12/2026 (R24, southamerica-east1); conta de faturamento criada pelo Fábio, com alerta de R$ 20 |
+| F1 | Região do Cloud Run: decidida em 15/12/2026 (R24, southamerica-east1); conta de faturamento criada pelo Fábio, com alerta de R$ 1 e no máximo 1 instância |
 | F2 | D15 identidade visual: decidida em 14/12/2026 (R21) |
 | F3 | Opção de saída (D1); validação jurídica antes do primeiro envio real |
