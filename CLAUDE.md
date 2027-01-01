@@ -52,7 +52,7 @@ Outros lugares do repositório:
 
 | Caminho | O que tem |
 | --- | --- |
-| `apps/web/` | Front-end (vazio até a F1) |
+| `apps/web/` | Front-end (estrutura em `apps/web/README.md`) |
 | `apps/api/` | Back-end (vazio até a F1) |
 | `identidade-visual/tokens/tokens.css` | Tokens de interface (Tailwind v4), alinhados ao Figma |
 | `identidade-visual/marca/` e `identidade-visual/favicon/` | Logo, símbolo e favicons finais (SVG/PNG) |
@@ -80,7 +80,7 @@ Não troque nem acrescente peça relevante sem aprovação do Fábio.
 | Gráficos | Padrão Tremor **sem o pacote `@tremor/react`** (não suporta Tailwind v4): use os componentes copia-e-cola do site tremor.so, adaptados aos tokens |
 | Modelos de mensagem | Arquivo de configuração versionado no repositório (R7) |
 
-`packages/shared` (tipos, schemas Zod, status, transições, modelos de mensagem compartilhados entre web e api) é **PROPOSTA**: peça aprovação antes de criar. A estrutura interna de `apps/api` foi aprovada em 15/12/2026 (R26, detalhe em `apps/api/README.md`); a de `apps/web` deve ser proposta ao Fábio antes de criada.
+`packages/shared` (tipos, schemas Zod, status, transições, modelos de mensagem compartilhados entre web e api) é **PROPOSTA**: peça aprovação antes de criar. A estrutura interna de `apps/api` foi aprovada em 15/12/2026 (R26, detalhe em `apps/api/README.md`); a de `apps/web`, em 01/01/2027 (R33, detalhe em `apps/web/README.md`), com React Router para as rotas das telas.
 
 Fuso horário: todas as datas e a saudação por horário usam **America/Sao_Paulo**, nunca o fuso do servidor (o Cloud Run roda em UTC).
 
@@ -247,4 +247,4 @@ Sugestão de fatias da F1: (1) proposta da estrutura e esqueleto Fastify + Vite 
 | P3 | Em qual mensagem entra a opção de saída exigida pela base legal | Primeiro envio real |
 | P6 | Prazo de retenção de dados e validação jurídica | Primeiro envio real |
 | — | Layouts de Login, Fila de lote, modal Não interessado, Nova empresa, Configurações, mobile e tema escuro | A implementação dessas telas |
-| — | `packages/shared` e a estrutura interna de `apps/web` | Início do front-end (propor e aprovar) |
+| — | `packages/shared` (adiado: o front tem só os tipos das respostas, em `apps/web/src/api/tipos.ts`) | Reavaliar na F3 |

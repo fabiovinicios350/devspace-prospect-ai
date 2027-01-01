@@ -22,7 +22,7 @@ export interface AuthDeps {
  * Para onde o navegador vai depois do login. Enquanto o front-end não existe,
  * mostra o /api/me; quando a tela existir, passa a ser "/".
  */
-export const DESTINO_APOS_LOGIN = '/api/me';
+export const DESTINO_APOS_LOGIN = '/';
 
 const retornoSchema = z.object({
   code: z.string().min(1).optional(),

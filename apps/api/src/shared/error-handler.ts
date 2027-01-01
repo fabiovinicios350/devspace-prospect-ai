@@ -1,4 +1,4 @@
-import type { FastifyError, FastifyInstance } from 'fastify';
+import type { FastifyError, FastifyInstance, FastifyRequest } from 'fastify';
 import { ZodError } from 'zod';
 import { AppError, type CorpoErro } from './errors.js';
 
@@ -6,7 +6,12 @@ import { AppError, type CorpoErro } from './errors.js';
  * Converte qualquer erro no formato padrão { erro: { codigo, mensagem } }.
  * Detalhes internos (stack, mensagens de bibliotecas) vão só para o log, nunca para a resposta.
  */
-export function registerErrorHandlers(app: FastifyInstance): void {
+export interface OpcoesErros {
+  /** Quando o front está sendo servido: páginas do app recebem o index.html em vez do 404. */
+  paginaDoApp?: (request: FastifyRequest) => boolean;
+}
+
+export function registerErrorHandlers(app: FastifyInstance, { paginaDoApp }: OpcoesErros = {}): void {
   app.setErrorHandler<FastifyError | Error>((error, request, reply) => {
     if (error instanceof AppError) {
       if (error.statusCode >= 500) {
@@ -38,7 +43,10 @@ export function registerErrorHandlers(app: FastifyInstance): void {
     return reply.status(500).send(corpo);
   });
 
-  app.setNotFoundHandler((_request, reply) => {
+  app.setNotFoundHandler((request, reply) => {
+    if (paginaDoApp?.(request)) {
+      return reply.header('cache-control', 'no-cache').sendFile('index.html');
+    }
     const corpo: CorpoErro = {
       erro: { codigo: 'NAO_ENCONTRADO', mensagem: 'Recurso não encontrado.' },
     };

@@ -19,7 +19,8 @@ Antes do primeiro `npm run dev`, prepare o Google Cloud e o `.env` seguindo [doc
 
 Verificação rápida:
 - `GET http://localhost:8080/api/health` responde `{"status":"ok"}` (rota pública).
-- `http://localhost:8080/auth/google` no navegador faz o login e termina em `/api/me` com o seu e-mail.
+- `http://localhost:8080` no navegador leva ao login Google e, depois, à tela Empresas (com o build do front feito por `npm run build`).
+- `GET /api/me` responde o e-mail da sessão.
 
 ## Rotas
 
@@ -30,7 +31,7 @@ Verificação rápida:
 | `GET /auth/google/callback` | Pública | Retorno do Google: valida o ID token e o e-mail permitido, cria a sessão |
 | `POST /auth/logout` | Origem do painel | Apaga a sessão |
 | `GET /api/me` | Sessão | E-mail da sessão atual |
-| `GET /api/empresas` | Sessão | Empresas da Base de leads (`{ total, empresas, linhasIgnoradas }`) |
+| `GET /api/empresas` | Sessão | Empresas da Base de leads (`{ total, empresas, linhasIgnoradas }`); cada empresa traz `prazo` (atrasado, hoje ou futuro, calculado no fuso de São Paulo) |
 | `GET /api/historico` | Sessão | Registros do Histórico de Prospecção (`{ total, registros }`) |
 
 Toda rota em `/api` exige sessão, exceto as listadas em `ROTAS_PUBLICAS` (`src/modules/auth/guards.ts`). Requisições que alteram dados (POST, PUT, PATCH, DELETE) só são aceitas com `Origin` igual a `APP_BASE_URL`.
@@ -46,6 +47,7 @@ src/
     errors.ts          AppError e códigos de erro padronizados
     error-handler.ts   respostas de erro no formato { erro: { codigo, mensagem } }
     logger.ts          logs JSON para o Cloud Logging, sem dados de leads
+    datas.ts           datas no fuso de São Paulo
   modules/
     health/            GET /api/health (pública)
     auth/
@@ -58,7 +60,8 @@ src/
       retry.ts         nova tentativa com espera crescente (429, 5xx, rede)
       colunas.ts       mapa das colunas (Base A a AS, Histórico A a O) e cabeçalho esperado
       planilha.ts      leitura com cache de 5 s, conferência do cabeçalho e mensagens de falha
-    empresas/          GET /api/empresas e /api/historico (leitura; edição na F2)
+    empresas/          GET /api/empresas e /api/historico (leitura; edição na F2); prazo.ts: situação do prazo de retorno
+    web/               serve o build do front (apps/web/dist): assets com cache longo, páginas do app recebem o index.html
   test-support/        configuração fictícia e dublês (fora do build)
 ```
 

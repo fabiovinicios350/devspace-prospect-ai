@@ -10,7 +10,7 @@ permissions:
 
 jobs:
   api:
-    name: API (tipos, testes e build)
+    name: API e web (tipos, testes e build)
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4

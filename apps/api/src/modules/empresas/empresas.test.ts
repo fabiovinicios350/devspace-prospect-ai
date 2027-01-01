@@ -87,3 +87,30 @@ describe('GET /api/historico', () => {
     expect(resposta.json()).toMatchObject({ total: 1, registros: [{ idRegistro: 'R-1', idEmpresa: 1 }] });
   });
 });
+
+describe('prazo de retorno na resposta', () => {
+  it('cada empresa traz a situação do prazo calculada no fuso de São Paulo', async () => {
+    await app.close();
+    const agora = Date.UTC(2027, 0, 10, 13, 0); // 10h de 10/01/2027 em São Paulo
+    app = buildApp({
+      config: configDeTeste(),
+      google: new GoogleFake(),
+      sheets,
+      novaTentativa: { dormir: async () => {} },
+      agora: () => agora,
+    });
+    sheets.base.push(
+      linhaBase({ id: '1', dataProximoContato: '08/01/2027' }),
+      linhaBase({ id: '2', dataProximoContato: '10/01/2027' }),
+      linhaBase({ id: '3' }),
+    );
+    const cookie = await entrar(app);
+    const resposta = await app.inject({ method: 'GET', url: '/api/empresas', headers: { cookie } });
+    const prazos = resposta.json().empresas.map((e: { prazo: unknown }) => e.prazo);
+    expect(prazos).toEqual([
+      { data: '2027-01-08', situacao: 'atrasado', dias: -2 },
+      { data: '2027-01-10', situacao: 'hoje', dias: 0 },
+      null,
+    ]);
+  });
+});

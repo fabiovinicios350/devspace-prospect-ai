@@ -76,7 +76,7 @@ describe('GET /auth/google/callback', () => {
     const resposta = await retornoDoGoogle(`code=codigo&state=${state}`, cookieLogin);
 
     expect(resposta.statusCode).toBe(302);
-    expect(resposta.headers.location).toBe('/api/me');
+    expect(resposta.headers.location).toBe('/');
     expect(google.ultimoCodeVerifier).toBe('verificador-ficticio');
 
     const sessao = cookie(resposta, COOKIE_SESSAO);

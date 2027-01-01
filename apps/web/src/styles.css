@@ -1,0 +1,14 @@
+/* Tokens da identidade visual (Tailwind v4, @theme): fonte única, sem cópia. */
+@import "../../../identidade-visual/tokens/tokens.css";
+@source "./";
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+  body {
+    @apply bg-bg font-sans text-ink antialiased;
+  }
+}
