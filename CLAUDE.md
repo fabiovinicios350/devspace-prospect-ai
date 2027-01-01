@@ -39,6 +39,7 @@ Idioma: português do Brasil em textos da interface, mensagens de erro, commits,
 | `docs/SPREADSHEET_SCHEMA.md` | Leitura ou gravação na planilha: abas, colunas A a AS, aba Histórico, regras de gravação |
 | `docs/ARCHITECTURE.md` | Stack, módulos do backend, fluxo técnico de uma ação, telas, segurança, identidade visual |
 | `docs/INTEGRATIONS.md` | Sheets API (limites, falhas, nova tentativa), login Google, `wa.me`, Cloud Run |
+| `docs/SETUP_GOOGLE_CLOUD.md` | Configuração do Google Cloud, conta de serviço, login e `.env` (para outra conta ou máquina) |
 | `docs/MVP_ROADMAP.md` | Fases F0 a F5 e o critério para avançar em cada uma |
 | `docs/DECISIONS.md` | Decisões vigentes (R0 a R25, D1, D4, D13) e pendências abertas (P3, P6) |
 

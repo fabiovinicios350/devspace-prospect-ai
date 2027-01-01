@@ -65,6 +65,7 @@ IA generativa, envio automático, WhatsApp Cloud API ou leitura automática de m
 | SPREADSHEET_SCHEMA.md | Abas, colunas, histórico, regras de gravação na planilha |
 | ARCHITECTURE.md | Stack, componentes, segurança, telas, estrutura do repositório |
 | INTEGRATIONS.md | Google Sheets API, login Google, link wa.me, hospedagem |
+| SETUP_GOOGLE_CLOUD.md | Passo a passo para configurar o Google Cloud, a conta de serviço, o login e o `.env` em qualquer conta |
 | MVP_ROADMAP.md | Escopo, fases, estimativas, critérios |
 | DECISIONS.md | Registro de decisões, vigentes e superadas, e pendências |
 

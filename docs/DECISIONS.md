@@ -43,6 +43,7 @@
 | 15/12/2026 | R28 | Credencial local da conta de serviço por personificação (`gcloud auth application-default login --impersonate-service-account`): nenhum arquivo de chave é criado. No Cloud Run, a identidade do serviço | ARCHITECTURE (seção 6), INTEGRATIONS (seção 1) |
 | 15/12/2026 | R29 | F1 começa só pelo back-end (esqueleto, login e leitura da planilha). Front-end e deploy no Cloud Run ficam para depois, em data a definir pelo Fábio; o critério da F1 continua o mesmo | MVP_ROADMAP |
 | 15/12/2026 | R30 | Planos sem divisão por horas diárias: retirada a premissa de "2 a 3 horas por dia" | MVP_ROADMAP, CLAUDE.md |
+| 01/01/2027 | R31 | Sessão sem estado no servidor: cookie `sessao` assinado com HMAC (SESSION_SECRET), com e-mail e validade de 7 dias; resiste à escala a zero sem banco. Trocar o SESSION_SECRET derruba todas as sessões. Rotas `/api` negadas por padrão (lista curta de rotas públicas); POST e demais métodos que alteram dados exigem `Origin` do painel. Login com PKCE e `state` em cookie assinado de 10 minutos. Logs sem query string. Projeto Google Cloud criado sem faturamento (só será preciso no deploy) | INTEGRATIONS (seção 2), apps/api/README |
 
 ## 2. Decisões superadas
 
