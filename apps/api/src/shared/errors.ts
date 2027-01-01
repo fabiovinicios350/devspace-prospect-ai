@@ -10,6 +10,10 @@ export const CODIGOS_ERRO = {
   NAO_ENCONTRADO: 404,
   CONFLITO: 409,
   ERRO_INTERNO: 500,
+  /** A Sheets API recusou o acesso (403) ou não achou a planilha (404). */
+  PLANILHA_SEM_ACESSO: 502,
+  /** O cabeçalho da planilha não é o esperado (coluna movida ou renomeada). */
+  PLANILHA_ESTRUTURA_INVALIDA: 502,
   SERVICO_INDISPONIVEL: 503,
 } as const;
 
@@ -20,6 +24,19 @@ export interface CorpoErro {
     codigo: CodigoErro;
     mensagem: string;
   };
+}
+
+/**
+ * Código e mensagem de um erro, para log. Nunca registre o objeto de erro inteiro
+ * de bibliotecas do Google: ele carrega a requisição (tokens, client secret, dados).
+ */
+export function resumirErro(erro: unknown): string {
+  if (!(erro instanceof Error)) return 'erro desconhecido';
+  const codigo = (erro as { code?: unknown }).code;
+  const mensagem = erro.message.slice(0, 300);
+  return typeof codigo === 'string' || typeof codigo === 'number'
+    ? `${codigo}: ${mensagem}`
+    : mensagem;
 }
 
 export class AppError extends Error {

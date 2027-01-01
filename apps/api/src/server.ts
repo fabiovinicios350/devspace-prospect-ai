@@ -1,5 +1,6 @@
 import { buildApp } from './app.js';
 import { ConfigInvalidaError, loadConfig } from './config/env.js';
+import { pastaWebPadrao } from './modules/web/web.js';
 
 async function main(): Promise<void> {
   let config;
@@ -13,7 +14,8 @@ async function main(): Promise<void> {
     throw erro;
   }
 
-  const app = buildApp({ config });
+  const pastaWeb = pastaWebPadrao();
+  const app = buildApp({ config, ...(pastaWeb ? { pastaWeb } : {}) });
 
   // O Cloud Run envia SIGTERM antes de desligar a instância.
   const encerrar = async (sinal: string): Promise<void> => {

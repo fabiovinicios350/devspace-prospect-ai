@@ -88,7 +88,7 @@ docs/           documentação oficial (fonte da verdade)
 Dockerfile
 ```
 
-Repositório criado em 15/12/2026 (R25). Raiz com npm workspaces e Node 24 (R26). `apps/api` tem o esqueleto do back-end; a estrutura interna está em `apps/api/README.md`. `apps/web` segue vazia até o front-end começar. `packages/shared` fica para quando o front precisar dos tipos; o `Dockerfile` entra com o deploy (R29).
+Repositório criado em 15/12/2026 (R25). Raiz com npm workspaces e Node 24 (R26). `apps/api` tem o esqueleto do back-end; a estrutura interna está em `apps/api/README.md`. `apps/web` tem a estrutura aprovada em R33 (detalhe em `apps/web/README.md`); a API serve o build do front no mesmo serviço. `packages/shared` continua adiado: o front tem só os tipos das respostas (R33); o `Dockerfile` entra com o deploy (R29).
 
 ## 8. Padrões
 

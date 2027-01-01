@@ -97,7 +97,7 @@ Em teste, só os usuários de teste conseguem entrar: é uma segunda trava além
 Menu **Clientes** → **Criar cliente**:
 
 1. Tipo: **Aplicativo da Web**. Nome: `Prospect AI local`.
-2. URIs de redirecionamento autorizados: `http://localhost:8080/auth/google/callback`.
+2. URIs de redirecionamento autorizados: `http://localhost:8080/auth/google/callback` e, para desenvolver o front com recarga automática (Vite), também `http://localhost:5173/auth/google/callback`.
 3. Criar. Copie o **Client ID** e o **Client Secret** direto para o `.env` (passo 8). O Secret só aparece nessa hora; se perder, gere outro no mesmo cliente.
 
 Quando houver deploy, o endereço do Cloud Run entra como um segundo URI de redirecionamento.
