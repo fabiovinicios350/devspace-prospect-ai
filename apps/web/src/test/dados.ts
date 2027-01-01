@@ -12,6 +12,9 @@ export function empresaFicticia(parcial: Partial<Empresa> = {}): Empresa {
     cidade: 'Cidade Fictícia',
     bairro: 'Centro',
     classificacao: 'Prioridade alta',
+    telefone: '',
+    presencaDigital: 'Presença digital básica',
+    lote: 'Lote 1',
     solucaoCategoria: 'Landing Page',
     oportunidade: 'Texto fictício',
     pontuacao: 50,
@@ -20,6 +23,9 @@ export function empresaFicticia(parcial: Partial<Empresa> = {}): Empresa {
     dataProximoContato: '',
     atualizadoEm: '',
     prazo: null,
+    grupo: 'nao-abordadas',
+    comecarPorAqui: false,
+    duplicidade: null,
     ...parcial,
   };
 }

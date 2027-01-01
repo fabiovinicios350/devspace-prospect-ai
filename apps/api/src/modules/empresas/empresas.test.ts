@@ -114,3 +114,20 @@ describe('prazo de retorno na resposta', () => {
     ]);
   });
 });
+
+describe('regras calculadas na resposta', () => {
+  it('cada empresa traz grupo, Começar por aqui e duplicidade', async () => {
+    sheets.base.push(
+      linhaBase({ id: '1', empresa: 'Alfa', status: 'Não abordado', pontuacao: '70', numeroWhatsapp: '5511900000001' }),
+      linhaBase({ id: '2', empresa: 'Alfa Ltda', status: 'Em negociação', pontuacao: '70' }),
+    );
+    const cookie = await entrar(app);
+    const { empresas } = (await app.inject({ method: 'GET', url: '/api/empresas', headers: { cookie } })).json();
+    expect(empresas[0]).toMatchObject({
+      grupo: 'nao-abordadas',
+      comecarPorAqui: true,
+      duplicidade: { porNumero: [], porNome: [2] },
+    });
+    expect(empresas[1]).toMatchObject({ grupo: 'em-negociacao', comecarPorAqui: false });
+  });
+});
