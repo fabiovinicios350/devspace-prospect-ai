@@ -71,7 +71,7 @@ Requisitos de interface: responsivo (uso no celular), estados de carregamento, s
 
 ## 6. Segurança
 
-- Credencial da conta de serviço: no Cloud Run, a identidade do serviço dispensa arquivo de chave. Em desenvolvimento local, chave fora do repositório, em variável de ambiente.
+- Credencial da conta de serviço: no Cloud Run, a identidade do serviço dispensa arquivo de chave. Em desenvolvimento local, personificação da conta de serviço pelo gcloud, sem arquivo de chave (R28).
 - Login: verificação do token Google no backend e comparação com o e-mail permitido (variável de ambiente). Qualquer outro e-mail recebe 403.
 - Todas as rotas da API exigem sessão; proteção CSRF por SameSite e verificação de origem.
 - Logs estruturados sem nome, telefone ou mensagem de terceiros; registram ID da empresa e tipo de ação.
@@ -88,7 +88,7 @@ docs/           documentação oficial (fonte da verdade)
 Dockerfile
 ```
 
-Repositório criado em 15/12/2026 (R25). As pastas `apps/web` (front-end) e `apps/api` (back-end) já existem, vazias; `packages/shared` e o `Dockerfile` entram na F1, quando houver código.
+Repositório criado em 15/12/2026 (R25). Raiz com npm workspaces e Node 24 (R26). `apps/api` tem o esqueleto do back-end; a estrutura interna está em `apps/api/README.md`. `apps/web` segue vazia até o front-end começar. `packages/shared` fica para quando o front precisar dos tipos; o `Dockerfile` entra com o deploy (R29).
 
 ## 8. Padrões
 
