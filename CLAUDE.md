@@ -2,7 +2,7 @@
 
 Este arquivo é o ponto de partida do Claude Code neste repositório. Ele resume o projeto inteiro e diz onde está cada detalhe. Leia-o por completo antes de qualquer tarefa. Quando precisar do detalhe, a fonte é sempre o documento indicado em `docs/`.
 
-Idioma: português do Brasil em textos da interface, mensagens de erro, commits, PRs e documentação. Nomes de variáveis, funções e arquivos podem ser em inglês.
+Idioma: português do Brasil em textos da interface, mensagens de erro, commits e documentação. Nomes de variáveis, funções e arquivos podem ser em inglês.
 
 ---
 
@@ -191,7 +191,8 @@ Trabalhe como parceiro técnico: pense criticamente, questione o que gerar custo
 5. Pequenos ajustes técnicos dentro do escopo autorizado podem ser feitos direto, desde que relatados.
 
 **Durante:**
-- Passos pequenos, cada um com seu PR e validação. Não divida o plano por horas diárias (R30).
+- Passos pequenos, cada um numa branch do card e com validação. Não divida o plano por horas diárias (R30).
+- Sem PR (R34): terminado e testado o passo, o Claude faz o merge da branch na `main` (`git merge --no-ff`) e envia; o CI roda na `main`. Nunca commit direto na `main` nem merge sem os testes passando.
 - Fatias verticais: cada funcionalidade com back-end, front-end e testes juntos, para o Fábio ver funcionando.
 - TypeScript estrito, sem `any` sem justificativa. Erros padronizados. Sem duplicar lógica: regra de negócio mora em um lugar só (back-end).
 - Testes Vitest obrigatórios para: transições de status, Não contatar (inclusive pelo número), normalização do número, montagem do link `wa.me` (com `encodeURIComponent`), saudação por horário (fuso de São Paulo), prazo de retorno, data de prospecção, limite do lote e Desfazer.
@@ -201,8 +202,8 @@ Trabalhe como parceiro técnico: pense criticamente, questione o que gerar custo
 **Ao terminar (definição de pronto):**
 - Testes executados de verdade, com a saída. **Nunca diga que algo foi testado ou validado sem ter executado.** Se não conseguiu rodar, diga isso.
 - Relatório curto: o que foi feito, arquivos alterados, decisões tomadas, testes executados e resultado, pendências.
-- `docs/` atualizado no mesmo PR quando algo mudar. Decisão nova entra em `docs/DECISIONS.md`; decisão substituída é marcada SUPERADA com o motivo, nunca apagada.
-- Commits e PR com a chave do card (ex.: `DSW-588: login Google restrito ao e-mail permitido`).
+- `docs/` atualizado na mesma branch quando algo mudar. Decisão nova entra em `docs/DECISIONS.md`; decisão substituída é marcada SUPERADA com o motivo, nunca apagada.
+- Commits e merges com a chave do card (ex.: `DSW-588: login Google restrito ao e-mail permitido`).
 
 **Primeiro uso real:** só depois da validação jurídica (pendências P3 e P6). Elas **não** bloqueiam o desenvolvimento, só o primeiro envio real.
 
