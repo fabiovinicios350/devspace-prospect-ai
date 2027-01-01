@@ -13,6 +13,13 @@ export interface Prazo {
   dias: number;
 }
 
+export type Grupo = 'nao-abordadas' | 'em-andamento' | 'em-negociacao' | 'futuros' | 'encerradas';
+
+export interface Duplicidade {
+  porNumero: number[];
+  porNome: number[];
+}
+
 export interface Empresa {
   linha: number;
   id: number;
@@ -23,6 +30,9 @@ export interface Empresa {
   cidade: string;
   bairro: string;
   classificacao: string;
+  telefone: string;
+  presencaDigital: string;
+  lote: string;
   solucaoCategoria: string;
   oportunidade: string;
   pontuacao: number | null;
@@ -31,6 +41,10 @@ export interface Empresa {
   dataProximoContato: string;
   atualizadoEm: string;
   prazo: Prazo | null;
+  /** Aba da tela Empresas (null = status fora dos 8). */
+  grupo: Grupo | null;
+  comecarPorAqui: boolean;
+  duplicidade: Duplicidade | null;
 }
 
 export interface RespostaEmpresas {
