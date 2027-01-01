@@ -2,7 +2,7 @@ import { randomBytes, timingSafeEqual } from 'node:crypto';
 import type { FastifyInstance } from 'fastify';
 import { z } from 'zod';
 import type { Config } from '../../config/env.js';
-import { AppError } from '../../shared/errors.js';
+import { AppError, resumirErro } from '../../shared/errors.js';
 import { CAMINHO_RETORNO_LOGIN, type GoogleOidc } from './google-oidc.js';
 import {
   apagarLoginPendente,
@@ -29,14 +29,6 @@ const retornoSchema = z.object({
   state: z.string().min(1).optional(),
   error: z.string().optional(),
 });
-
-/** Código e mensagem do erro, sem os objetos de requisição e resposta. */
-export function resumirErro(erro: unknown): string {
-  if (!(erro instanceof Error)) return 'erro desconhecido';
-  const codigo = (erro as { code?: unknown }).code;
-  const mensagem = erro.message.slice(0, 300);
-  return typeof codigo === 'string' ? `${codigo}: ${mensagem}` : mensagem;
-}
 
 function iguais(a: string, b: string): boolean {
   const ba = Buffer.from(a);

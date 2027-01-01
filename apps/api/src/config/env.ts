@@ -25,6 +25,12 @@ const envSchema = z.object({
   ALLOWED_EMAIL: z.string().trim().toLowerCase().pipe(z.email()),
   /** Chave que assina os cookies. Trocar derruba todas as sessões abertas. */
   SESSION_SECRET: z.string().min(32, 'precisa de pelo menos 32 caracteres'),
+
+  // Planilha (docs/SETUP_GOOGLE_CLOUD.md, passo 5). Nunca no código: é dado do cliente.
+  SPREADSHEET_ID: z
+    .string()
+    .trim()
+    .regex(/^[A-Za-z0-9_-]{20,}$/, 'use só o ID (trecho entre /d/ e /edit do link)'),
 });
 
 export type Config = z.infer<typeof envSchema>;

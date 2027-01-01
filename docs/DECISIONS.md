@@ -44,6 +44,7 @@
 | 15/12/2026 | R29 | F1 começa só pelo back-end (esqueleto, login e leitura da planilha). Front-end e deploy no Cloud Run ficam para depois, em data a definir pelo Fábio; o critério da F1 continua o mesmo | MVP_ROADMAP |
 | 15/12/2026 | R30 | Planos sem divisão por horas diárias: retirada a premissa de "2 a 3 horas por dia" | MVP_ROADMAP, CLAUDE.md |
 | 01/01/2027 | R31 | Sessão sem estado no servidor: cookie `sessao` assinado com HMAC (SESSION_SECRET), com e-mail e validade de 7 dias; resiste à escala a zero sem banco. Trocar o SESSION_SECRET derruba todas as sessões. Rotas `/api` negadas por padrão (lista curta de rotas públicas); POST e demais métodos que alteram dados exigem `Origin` do painel. Login com PKCE e `state` em cookie assinado de 10 minutos. Logs sem query string. Projeto Google Cloud criado sem faturamento (só será preciso no deploy) | INTEGRATIONS (seção 2), apps/api/README |
+| 01/01/2027 | R32 | Leitura da planilha: valores como aparecem na planilha (`FORMATTED_VALUE`); antes de mapear, o back-end confere o cabeçalho esperado (Base linha 4, Histórico linha 1) e, se uma coluna mudar de nome ou lugar, para com erro dizendo qual coluna conferir, em vez de ler o campo errado. Colunas Y a AE (critérios das fórmulas) não são lidas. Linhas com conteúdo mas sem ID numérico ficam fora do painel e são informadas pelo número da linha. Cache de 5 s por aba, com leituras simultâneas compartilhando a mesma chamada; falha não fica no cache | SPREADSHEET_SCHEMA, apps/api/README |
 
 ## 2. Decisões superadas
 
