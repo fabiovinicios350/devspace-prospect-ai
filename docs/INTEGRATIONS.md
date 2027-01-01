@@ -19,7 +19,8 @@
 - Google Sign-In (OpenID Connect) pelo fluxo de redirecionamento no servidor (R27): `/auth/google` leva ao Google, que volta em `/auth/google/callback` com o código; o backend troca o código, valida o ID token e só aceita o e-mail configurado (o do Fábio). A tela de login só precisa do botão "Entrar com Google".
 - Tela de consentimento OAuth em modo "Em teste", com o e-mail do Fábio como único usuário de teste, e só os escopos `openid`, `email` e `profile`.
 - 2FA vem da própria conta Google.
-- Sessão em cookie httpOnly, secure, expiração de 7 dias.
+- Sessão em cookie httpOnly, secure, SameSite=Lax, expiração de 7 dias, assinado e sem estado no servidor (R31). O início do login guarda `state` e o verificador PKCE num cookie assinado de 10 minutos.
+- Configuração passo a passo, para esta ou outra conta: `SETUP_GOOGLE_CLOUD.md`.
 
 ## 3. WhatsApp por link wa.me [APROVADO]
 

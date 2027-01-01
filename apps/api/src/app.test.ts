@@ -2,20 +2,26 @@ import { afterEach, describe, expect, it } from 'vitest';
 import type { FastifyInstance } from 'fastify';
 import { z } from 'zod';
 import { buildApp } from './app.js';
-import { loadConfig } from './config/env.js';
 import { AppError } from './shared/errors.js';
+import { configDeTeste } from './test-support/config.js';
+import { GoogleFake } from './test-support/google-fake.js';
 
-const config = loadConfig({ NODE_ENV: 'test' });
+const config = configDeTeste();
+const ORIGEM = { origin: 'http://localhost:8080' };
 let app: FastifyInstance;
+
+function novoApp(): FastifyInstance {
+  app = buildApp({ config, google: new GoogleFake() });
+  return app;
+}
 
 afterEach(async () => {
   await app.close();
 });
 
 describe('GET /api/health', () => {
-  it('responde 200 com status ok', async () => {
-    app = buildApp({ config });
-    const resposta = await app.inject({ method: 'GET', url: '/api/health' });
+  it('responde 200 com status ok, sem login', async () => {
+    const resposta = await novoApp().inject({ method: 'GET', url: '/api/health' });
 
     expect(resposta.statusCode).toBe(200);
     expect(resposta.json()).toEqual({ status: 'ok' });
@@ -23,9 +29,8 @@ describe('GET /api/health', () => {
 });
 
 describe('erros padronizados', () => {
-  it('rota inexistente devolve 404 no formato padrão', async () => {
-    app = buildApp({ config });
-    const resposta = await app.inject({ method: 'GET', url: '/api/nao-existe' });
+  it('rota inexistente fora de /api devolve 404 no formato padrão', async () => {
+    const resposta = await novoApp().inject({ method: 'GET', url: '/nao-existe' });
 
     expect(resposta.statusCode).toBe(404);
     expect(resposta.json()).toEqual({
@@ -34,8 +39,7 @@ describe('erros padronizados', () => {
   });
 
   it('AppError devolve o status e o código do erro', async () => {
-    app = buildApp({ config });
-    app.get('/teste/acesso', async () => {
+    novoApp().get('/teste/acesso', async () => {
       throw new AppError('ACESSO_NEGADO', 'Acesso negado.');
     });
     const resposta = await app.inject({ method: 'GET', url: '/teste/acesso' });
@@ -47,11 +51,13 @@ describe('erros padronizados', () => {
   });
 
   it('ZodError vira 400 ENTRADA_INVALIDA sem expor os detalhes', async () => {
-    app = buildApp({ config });
-    app.post('/teste/zod', async (request) => z.object({ id: z.number() }).parse(request.body));
+    novoApp().post('/teste/zod', async (request) =>
+      z.object({ id: z.number() }).parse(request.body),
+    );
     const resposta = await app.inject({
       method: 'POST',
       url: '/teste/zod',
+      headers: ORIGEM,
       payload: { id: 'texto' },
     });
 
@@ -62,12 +68,11 @@ describe('erros padronizados', () => {
   });
 
   it('JSON malformado vira 400 ENTRADA_INVALIDA', async () => {
-    app = buildApp({ config });
-    app.post('/teste/json', async () => ({ ok: true }));
+    novoApp().post('/teste/json', async () => ({ ok: true }));
     const resposta = await app.inject({
       method: 'POST',
       url: '/teste/json',
-      headers: { 'content-type': 'application/json' },
+      headers: { ...ORIGEM, 'content-type': 'application/json' },
       payload: '{"id":',
     });
 
@@ -76,8 +81,7 @@ describe('erros padronizados', () => {
   });
 
   it('erro inesperado vira 500 sem vazar a mensagem interna', async () => {
-    app = buildApp({ config });
-    app.get('/teste/falha', async () => {
+    novoApp().get('/teste/falha', async () => {
       throw new Error('detalhe interno com dado sensível');
     });
     const resposta = await app.inject({ method: 'GET', url: '/teste/falha' });
