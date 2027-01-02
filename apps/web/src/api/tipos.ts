@@ -144,3 +144,18 @@ export type ResultadoEdicao = { gravado: false } | { gravado: true; idRegistro: 
 export interface DetalhesConflito {
   atual?: Empresa;
 }
+
+/** Campos do cadastro: os do Editar mais Site, Instagram, Google Maps e Lote. */
+export type CampoCadastro = CampoEditavel | 'site' | 'instagram' | 'googleMaps' | 'lote';
+export type CorpoCadastro = Partial<Record<CampoCadastro, string>>;
+export interface ResultadoCadastro {
+  id: number;
+  idRegistro: string;
+}
+
+/** Empresa existente parecida com a que está sendo cadastrada (aviso de duplicidade). */
+export interface EmpresaParecida {
+  id: number;
+  empresa: string;
+  por: 'numero' | 'nome';
+}

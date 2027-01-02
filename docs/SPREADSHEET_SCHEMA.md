@@ -37,13 +37,13 @@ Cabeçalho na linha 4; dados a partir da linha 5. Linhas 1 e 2 são título e in
 | J, K, L | Cidade, Bairro, Endereço | Lê e grava | Filtros |
 | M | Telefone | Lê e grava | Exibição; cerca de 38 de 115 são fixos |
 | N | WhatsApp | Só leitura | Texto livre da análise; não monta link |
-| O a R | Site, Instagram, Facebook, Google Maps | Só leitura | Links no detalhe |
+| O a R | Site, Instagram, Facebook, Google Maps | Lê; Site, Instagram e Google Maps gravados no cadastro (R38) | Links no detalhe |
 | S a X | Presença digital, Oportunidade, Solução, Solução recomendada, Justificativa, Benefício | Só leitura | Bloco "Análise" do detalhe |
 | Y a AE | Critérios e pontos | Não usa | Base das fórmulas de pontuação |
 | AF, AG, AH | Evidências, Nota Google, Nº avaliações | Só leitura | Detalhe |
 | AI | Fonte das informações | Lê e grava | Base legal; obrigatória ao cadastrar |
 | AJ | Data da verificação | Só leitura | Data da análise, não da prospecção |
-| AK | Lote | Lê | Filtro |
+| AK | Lote | Lê; gravado no cadastro (R38) | Filtro |
 | AL | Anotações da prospecção | Lê e grava | Observações atuais |
 
 ### 2.2 Colunas novas (acrescentadas ao final, sem mover as existentes)

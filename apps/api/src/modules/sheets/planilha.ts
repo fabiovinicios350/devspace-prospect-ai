@@ -22,7 +22,7 @@ import {
   type Coluna,
 } from './colunas.js';
 import { comNovasTentativas, statusDoErro, type OpcoesNovaTentativa } from './retry.js';
-import type { GravacaoCelulas, Linhas, SheetsGateway, ValorCelula } from './sheets.gateway.js';
+import type { CopiaLinha, GravacaoCelulas, Linhas, SheetsGateway, ValorCelula } from './sheets.gateway.js';
 
 type CamposTexto<C extends string, Especiais extends string> = Record<Exclude<C, Especiais>, string>;
 
@@ -83,7 +83,22 @@ export interface Planilha {
   exclusivo<T>(tarefa: () => Promise<T>): Promise<T>;
   /** Grava a Base e acrescenta a linha do Histórico numa única chamada: tudo ou nada. */
   registrar(gravacao: { base: GravacaoEmpresa; historico: NovoRegistro }): Promise<{ idRegistro: string }>;
+  /**
+   * Empresa nova: entra no fim da Base com ID = maior ID + 1, fórmulas F e G copiadas da linha
+   * anterior, e a linha do Histórico na mesma chamada. Rodar dentro de `exclusivo`.
+   */
+  cadastrar(cadastro: {
+    campos: CamposCadastro;
+    historico: NovoRegistroCadastro;
+  }): Promise<{ id: number; linha: number; idRegistro: string }>;
 }
+
+/** Campos de uma empresa nova (o ID é gerado pela própria camada). */
+export type CamposCadastro = Partial<Record<Exclude<CampoBase, 'id'>, ValorCelula>>;
+export type NovoRegistroCadastro = Omit<NovoRegistro, 'idEmpresa'>;
+
+/** Fórmulas copiadas da linha anterior ao cadastrar (SPREADSHEET_SCHEMA §4, regra 5). */
+const FORMULAS_COPIADAS_NO_CADASTRO = ['F', 'G'] as const;
 
 export interface OpcoesPlanilha {
   log: FastifyBaseLogger;
@@ -301,13 +316,17 @@ export function criarPlanilha(gateway: SheetsGateway, opcoes: OpcoesPlanilha): P
     return resultado;
   }
 
-  function gravacoesDaBase({ linha, campos }: GravacaoEmpresa): GravacaoCelulas[] {
+  function gravacoesDaBase(
+    { linha, campos }: GravacaoEmpresa,
+    { permitirId = false }: { permitirId?: boolean } = {},
+  ): GravacaoCelulas[] {
     if (linha <= LINHA_CABECALHO_BASE) throw new AppError('ERRO_INTERNO', 'Linha da Base inválida.');
     return Object.entries(campos).map(([campo, valor]) => {
       const coluna = indiceDoCampo(COLUNAS_BASE, campo as CampoBase);
       const letra = COLUNAS_BASE[coluna]?.letra ?? '';
-      // Proteção que não depende de quem chama: fórmulas e ID nunca são regravados.
-      if (COLUNAS_FORMULA_BASE.has(letra) || campo === 'id') {
+      // Proteção que não depende de quem chama: fórmulas nunca são gravadas, e o ID só
+      // no cadastro de uma empresa nova.
+      if (COLUNAS_FORMULA_BASE.has(letra) || (campo === 'id' && !permitirId)) {
         throw new AppError('ERRO_INTERNO', `O painel não grava a coluna ${letra} da Base.`);
       }
       return { aba: ABA_BASE, linha, coluna, valores: [valor as ValorCelula] };
@@ -315,7 +334,36 @@ export function criarPlanilha(gateway: SheetsGateway, opcoes: OpcoesPlanilha): P
   }
 
   async function registrar({ base, historico }: { base: GravacaoEmpresa; historico: NovoRegistro }) {
-    const gravacoesBase = gravacoesDaBase(base);
+    return gravarComHistorico(gravacoesDaBase(base), [], historico);
+  }
+
+  async function cadastrar({ campos, historico }: { campos: CamposCadastro; historico: NovoRegistroCadastro }) {
+    const linhasBase = await lerComCache(intervaloBase(), { fresca: true });
+    const { empresas } = converterBase(linhasBase);
+    const id = empresas.reduce((maior, e) => Math.max(maior, e.id), 0) + 1;
+    // A leitura vem até a última linha com conteúdo (o cabeçalho é a primeira): a nova vai logo
+    // depois, no fim. Nunca no meio, nunca reordenando.
+    const linha = LINHA_CABECALHO_BASE + Math.max(linhasBase.length, 1);
+    const anterior = linha - 1;
+
+    const gravacoes = gravacoesDaBase({ linha, campos: { ...campos, id: { numero: id } } }, { permitirId: true });
+    // Pontuação e Classificação (F e G) são fórmulas: vêm copiadas da linha anterior, e a
+    // formatação da linha inteira também, para datas e textos aparecerem como nas outras.
+    const copias: CopiaLinha[] =
+      anterior > LINHA_CABECALHO_BASE
+        ? [
+            { aba: ABA_BASE, deLinha: anterior, paraLinha: linha, colunas: [0, COLUNAS_BASE.length - 1], colar: 'formato' },
+            ...FORMULAS_COPIADAS_NO_CADASTRO.map((letra): CopiaLinha => {
+              const coluna = COLUNAS_BASE.findIndex((c) => c.letra === letra);
+              return { aba: ABA_BASE, deLinha: anterior, paraLinha: linha, colunas: [coluna, coluna], colar: 'formulas' };
+            }),
+          ]
+        : [];
+    const { idRegistro } = await gravarComHistorico(gravacoes, copias, { ...historico, idEmpresa: { numero: id } });
+    return { id, linha, idRegistro };
+  }
+
+  async function gravarComHistorico(gravacoesBase: GravacaoCelulas[], copias: CopiaLinha[], historico: NovoRegistro) {
     const linhasHistorico = await lerComCache(intervaloHistorico(), { fresca: true });
     const idRegistro = proximoIdRegistro(converterHistorico(linhasHistorico));
     // A leitura vem até a última linha com conteúdo; a nova entra logo depois, no fim.
@@ -336,7 +384,7 @@ export function criarPlanilha(gateway: SheetsGateway, opcoes: OpcoesPlanilha): P
 
     try {
       // Regravar as mesmas células dá o mesmo resultado: repetir depois de uma falha é seguro.
-      await comNovasTentativas(() => gateway.gravar(gravacoes), {
+      await comNovasTentativas(() => gateway.gravar(gravacoes, copias), {
         ...novaTentativa,
         aoTentarDeNovo: (tentativa, erro) =>
           log.warn({ tentativa, motivo: resumirErro(erro) }, 'sheets: nova tentativa de gravação'),
@@ -368,5 +416,6 @@ export function criarPlanilha(gateway: SheetsGateway, opcoes: OpcoesPlanilha): P
     },
     exclusivo,
     registrar,
+    cadastrar,
   };
 }

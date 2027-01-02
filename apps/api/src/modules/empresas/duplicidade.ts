@@ -57,3 +57,31 @@ export function encontrarDuplicidades(empresas: Empresa[]): Map<number, Duplicid
   }
   return resultado;
 }
+
+/** Uma empresa já existente que parece ser a mesma que está sendo cadastrada. */
+export interface EmpresaParecida {
+  id: number;
+  empresa: string;
+  por: 'numero' | 'nome';
+}
+
+/**
+ * Empresas da Base com o mesmo Número WhatsApp (só dígitos) ou nome praticamente igual ao
+ * informado. Serve ao aviso do cadastro: nunca bloqueia nem junta linhas.
+ */
+export function procurarParecidas(
+  empresas: Empresa[],
+  { nome = '', numero = '' }: { nome?: string; numero?: string },
+): EmpresaParecida[] {
+  const digitos = apenasDigitos(numero);
+  const nomeNormalizado = normalizarNome(nome);
+  const resultado: EmpresaParecida[] = [];
+  for (const e of empresas) {
+    if (digitos !== '' && apenasDigitos(e.numeroWhatsapp) === digitos) {
+      resultado.push({ id: e.id, empresa: e.empresa, por: 'numero' });
+    } else if (nomeNormalizado !== '' && normalizarNome(e.empresa) === nomeNormalizado) {
+      resultado.push({ id: e.id, empresa: e.empresa, por: 'nome' });
+    }
+  }
+  return resultado;
+}

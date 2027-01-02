@@ -14,7 +14,7 @@ import {
   type CampoHistorico,
   type Coluna,
 } from '../modules/sheets/colunas.js';
-import type { GravacaoCelulas, Linhas, SheetsGateway, ValorCelula } from '../modules/sheets/sheets.gateway.js';
+import type { CopiaLinha, GravacaoCelulas, Linhas, SheetsGateway, ValorCelula } from '../modules/sheets/sheets.gateway.js';
 import { textoDoSerial } from '../shared/datas.js';
 
 /** Como a planilha mostraria o valor gravado (leitura FORMATTED_VALUE). */
@@ -51,13 +51,29 @@ export class SheetsFake implements SheetsGateway {
 
   /** Cada chamada de gravar, na ordem (para os testes conferirem o que foi enviado). */
   gravacoes: GravacaoCelulas[][] = [];
+  /** Cópias de linha pedidas em cada chamada de gravar. */
+  copias: CopiaLinha[][] = [];
   /** Fila de erros lançados antes de gravações normais. */
   falhasGravacao: unknown[] = [];
 
-  async gravar(gravacoes: GravacaoCelulas[]): Promise<void> {
+  async gravar(gravacoes: GravacaoCelulas[], copias: CopiaLinha[] = []): Promise<void> {
     const falha = this.falhasGravacao.shift();
     if (falha !== undefined) throw falha;
     this.gravacoes.push(gravacoes);
+    this.copias.push(copias);
+    // A fórmula copiada é simulada pelo valor que ela mostra na linha de origem.
+    for (const c of copias) {
+      if (c.aba !== ABA_BASE || c.colar !== 'formulas') continue;
+      const origem = this.base[c.deLinha - LINHA_CABECALHO_BASE] ?? [];
+      const indice = c.paraLinha - LINHA_CABECALHO_BASE;
+      while (this.base.length <= indice) this.base.push([]);
+      const destino = this.base[indice] ?? [];
+      for (let col = c.colunas[0]; col <= c.colunas[1]; col++) {
+        while (destino.length <= col) destino.push('');
+        destino[col] = origem[col] ?? '';
+      }
+      this.base[indice] = destino;
+    }
     for (const g of gravacoes) {
       const [linhas, primeira] =
         g.aba === ABA_BASE

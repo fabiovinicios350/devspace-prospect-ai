@@ -1,5 +1,8 @@
 import type {
+  CorpoCadastro,
   CorpoEdicao,
+  EmpresaParecida,
+  ResultadoCadastro,
   CorpoErro,
   DetalheEmpresa,
   RespostaEmpresas,
@@ -65,6 +68,14 @@ export const api = {
   me: () => pedir<RespostaMe>('/api/me'),
   empresas: () => pedir<RespostaEmpresas>('/api/empresas'),
   empresa: (id: number) => pedir<DetalheEmpresa>(`/api/empresas/${id}`),
+  cadastrarEmpresa: (corpo: CorpoCadastro) =>
+    pedir<ResultadoCadastro>('/api/empresas', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify(corpo),
+    }),
+  parecidas: (consulta: { nome: string; numero: string }) =>
+    pedir<{ parecidas: EmpresaParecida[] }>(`/api/empresas/parecidas?${new URLSearchParams(consulta)}`),
   editarEmpresa: (id: number, corpo: CorpoEdicao) =>
     pedir<ResultadoEdicao>(`/api/empresas/${id}`, {
       method: 'PATCH',

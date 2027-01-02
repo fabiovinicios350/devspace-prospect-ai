@@ -31,7 +31,7 @@ src/
   components/            Layout (menu lateral), SeloStatus, estados de carregando, erro e vazio
   pages/
     empresas/            tela Empresas: lista, abas, busca e filtros (filtros.ts, na URL)
-      detalhe/           painel lateral /empresas/:id com as abas Dados (com o botão Editar: FormularioDados.tsx), Análise e Histórico
+      detalhe/           painel lateral (PainelLateral.tsx): /empresas/:id com as abas Dados (com o botão Editar: FormularioDados.tsx), Análise e Histórico; /empresas/nova (NovaEmpresaPainel.tsx)
     EmBreve.tsx          Painel e Em andamento, até a F4
   test/                  configuração dos testes e dados fictícios
 ```
@@ -44,4 +44,4 @@ Favicons vêm direto de `identidade-visual/favicon/` (publicDir) e a logo de `id
 - Status: selo neutro com a cor só no ícone; Não contatar em vermelho sólido; prazo atrasado em texto vermelho.
 - Toda tela com estados de carregando, erro (com "Tentar de novo"), vazio e sucesso.
 - Nada de regra de negócio no front: ele mostra o que a API calcula.
-- Telas sem layout aprovado (Login, Fila de lote, Nova empresa, Configurações, Ajuda, mobile, tema escuro) não são implementadas sem aprovação.
+- Telas sem layout aprovado (Login, Fila de lote, Configurações, Ajuda, mobile, tema escuro) não são implementadas sem aprovação.

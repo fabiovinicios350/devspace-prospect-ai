@@ -160,11 +160,11 @@ No código:
 - "🖥️ Telas desktop (claro e escuro)": telas construídas e editáveis.
 - "📱 Telas mobile (claro e escuro)": proposta, **aguardando aprovação**.
 - "⏳ Pendente de aprovação": o que ainda não tem layout.
-- Nunca crie outro arquivo Figma para o projeto. Sem acesso ao Figma, use o protótipo `layout-propostas/proposta-e-revisao-2.html` e as capturas em `docs/assets/telas/`.
+- Nunca crie outro arquivo Figma para o projeto. Sem acesso ao Figma, use o protótipo `layout-propostas/proposta-e-revisao-2.html` e as capturas em `docs/assets/telas/`; propostas novas sem Figma vão como HTML em `layout-propostas/` (ex.: `nova-empresa-proposta.html`, aprovada na R38).
 
 **Telas aprovadas (R22):** menu com **Painel** (resultado), **Em andamento** (o que fazer hoje, ordenado pelo prazo de retorno) e **Empresas** (base completa com filtros, seleção para lote). O **detalhe da empresa** abre em painel lateral por cima da tela atual, com próxima ação, mensagem preparada, dados, análise e histórico. Não existe tela de Histórico. Conteúdo de cada tela: `docs/ARCHITECTURE.md` §5.
 
-**Telas sem layout aprovado:** Login, Fila de lote, modal Não interessado, Nova empresa, Configurações e Ajuda, versão mobile e tema escuro. **Pare e peça o layout** antes de implementar qualquer uma delas.
+**Telas sem layout aprovado:** Login, Fila de lote, modal Não interessado, Configurações e Ajuda, versão mobile e tema escuro. **Pare e peça o layout** antes de implementar qualquer uma delas.
 
 **Regras visuais:**
 - Tokens: `identidade-visual/tokens/tokens.css` (Tailwind v4, `@theme`). Componentes usam só nomes semânticos (`bg-surface`, `text-muted`, `bg-primary`, `text-st-saudacao`...), **nunca HEX direto**. Se faltar um token, proponha a inclusão em vez de escrever a cor.
@@ -247,5 +247,5 @@ Sugestão de fatias da F1: (1) proposta da estrutura e esqueleto Fastify + Vite 
 | --- | --- | --- |
 | P3 | Em qual mensagem entra a opção de saída exigida pela base legal | Primeiro envio real |
 | P6 | Prazo de retenção de dados e validação jurídica | Primeiro envio real |
-| — | Layouts de Login, Fila de lote, modal Não interessado, Nova empresa, Configurações, mobile e tema escuro | A implementação dessas telas |
+| — | Layouts de Login, Fila de lote, modal Não interessado, Configurações, mobile e tema escuro | A implementação dessas telas |
 | — | `packages/shared` (adiado: o front tem só os tipos das respostas, em `apps/web/src/api/tipos.ts`) | Reavaliar na F3 |

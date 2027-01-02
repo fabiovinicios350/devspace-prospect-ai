@@ -65,7 +65,9 @@ Menu com três telas: **Painel**, **Em andamento** e **Empresas**. O detalhe da 
 | Empresas | Base completa | Lista com busca e filtros (status, cidade, bairro, grupo e segmento, pontuação, solução, presença digital, lote, tem número de WhatsApp, não contatar, prazo de retorno) com contagens nos próprios filtros; visualizações prontas; seleção múltipla para a fila em lote; nova empresa |
 | Detalhe (painel lateral) | Uma empresa | Cabeçalho (status, dias no processo, pontuação, prazo de retorno); próxima ação com o botão da etapa e a mensagem preparada; contato atual e anteriores; análise da empresa (colunas S a AH); estratégia do segmento; linha do tempo do Histórico com Desfazer |
 
-Ainda sem layout aprovado: Login, Fila de lote, modal Não interessado, Nova empresa, Configurações e Ajuda, telas mobile e tema escuro (página "Pendente de aprovação" do Figma).
+Nova empresa: painel lateral de cadastro (R38, `layout-propostas/nova-empresa-proposta.html`).
+
+Ainda sem layout aprovado: Login, Fila de lote, modal Não interessado, Configurações e Ajuda, telas mobile e tema escuro (página "Pendente de aprovação" do Figma).
 
 Requisitos de interface: responsivo (uso no celular), estados de carregamento, sucesso, erro e vazio, poucos cliques, acessibilidade, componentes reutilizáveis. Indicadores só com dados reais.
 

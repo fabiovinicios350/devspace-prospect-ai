@@ -63,7 +63,7 @@ function diferencas(original: Empresa, atual: Empresa | undefined) {
   }));
 }
 
-const classeCampo =
+export const classeCampo =
   'w-full rounded-sm border border-line bg-surface px-3 py-2 text-sm text-ink placeholder:text-muted hover:border-ink-2 disabled:opacity-60';
 
 function Vazio({ texto }: { texto: string }) {

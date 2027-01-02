@@ -33,6 +33,8 @@ Verificação rápida:
 | `GET /api/me` | Sessão | E-mail da sessão atual |
 | `GET /api/empresas` | Sessão | Empresas da Base de leads (`{ total, empresas, linhasIgnoradas }`); cada empresa traz `prazo` (atrasado, hoje ou futuro, calculado no fuso de São Paulo) |
 | `GET /api/empresas/:id` | Sessão | Detalhe de uma empresa: dados, histórico (mais recente primeiro), contatos anteriores, estratégia do segmento e princípios da abordagem |
+| `POST /api/empresas` | Sessão e origem | Cadastra uma empresa (R38): ID = maior + 1, fim da Base, fórmulas F e G copiadas, Histórico "Empresa cadastrada"; responde 201 `{ id, idRegistro }` |
+| `GET /api/empresas/parecidas` | Sessão | `?nome=&numero=`: empresas com o mesmo número ou nome praticamente igual (aviso de duplicidade do cadastro) |
 | `PATCH /api/empresas/:id` | Sessão e origem | Edita os dados da empresa (`{ atualizadoEm, alteracoes: { campo: { antes, depois } } }`); grava Base + Histórico "Dados editados" juntos; 409 `CONFLITO` com `detalhes.atual` se a linha mudou desde a leitura |
 | `GET /api/historico` | Sessão | Registros do Histórico de Prospecção (`{ total, registros }`) |
 

@@ -1,6 +1,7 @@
-import { CalendarClock, CheckCircle2, Phone, UserRound, X } from 'lucide-react';
-import { useEffect, useId, useRef, useState } from 'react';
-import { useLocation, useNavigate, useOutletContext, useParams } from 'react-router';
+import { CalendarClock, CheckCircle2, Phone, UserRound } from 'lucide-react';
+import { useId, useState } from 'react';
+import { useLocation, useOutletContext, useParams } from 'react-router';
+import { PainelLateral } from './PainelLateral';
 import { api } from '../../../api/cliente';
 import type { DetalheEmpresa, ResultadoEdicao } from '../../../api/tipos';
 import type { ContextoEmpresas } from '../EmpresasPage';
@@ -77,15 +78,17 @@ function Cabecalho({ detalhe, idTitulo }: { detalhe: DetalheEmpresa; idTitulo: s
 function Conteudo({
   detalhe,
   idTitulo,
+  avisoInicial,
   aoGravar,
 }: {
   detalhe: DetalheEmpresa;
   idTitulo: string;
+  avisoInicial: string | null;
   /** Depois de gravar: lê a empresa e a lista de novo, sem tirá-las da tela. */
   aoGravar: () => void;
 }) {
   const [aba, setAba] = useState<Aba>('dados');
-  const [aviso, setAviso] = useState<string | null>(null);
+  const [aviso, setAviso] = useState<string | null>(avisoInicial);
 
   const aoSalvar = (resultado: ResultadoEdicao) => {
     if (resultado.gravado) {
@@ -155,41 +158,15 @@ function Conteudo({
 export function DetalhePainel() {
   const { id } = useParams();
   const numero = Number(id);
-  const navigate = useNavigate();
-  const { search } = useLocation();
   const idTitulo = useId();
-  const fechar = useRef<HTMLButtonElement>(null);
   const recurso = useRecurso(() => api.empresa(numero), numero);
   // Aberto por cima da lista (rota filha de /empresas): avisa a lista quando algo é gravado.
   const contexto = useOutletContext<ContextoEmpresas | undefined>();
-
-  const voltar = () => navigate({ pathname: '/empresas', search });
-
-  useEffect(() => {
-    fechar.current?.focus();
-    const esc = (evento: KeyboardEvent) => evento.key === 'Escape' && voltar();
-    document.addEventListener('keydown', esc);
-    return () => document.removeEventListener('keydown', esc);
-  }, [numero]);
+  // Aviso trazido de outra tela (ex.: cadastro concluído).
+  const avisoInicial = (useLocation().state as { aviso?: string } | null)?.aviso ?? null;
 
   return (
-    <div className="fixed inset-0 z-30">
-      <div aria-hidden className="absolute inset-0 bg-scrim" onClick={voltar} />
-      <aside
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby={idTitulo}
-        className="absolute bottom-4 right-4 top-4 flex w-[min(44rem,calc(100%-2rem))] flex-col overflow-hidden rounded-lg bg-surface shadow-overlay"
-      >
-        <button
-          ref={fechar}
-          type="button"
-          onClick={voltar}
-          aria-label="Fechar detalhe"
-          className="absolute right-5 top-6 z-10 grid size-11 place-items-center rounded-pill border border-line bg-surface text-ink-2 hover:border-ink-2"
-        >
-          <X aria-hidden className="size-5" />
-        </button>
+    <PainelLateral idTitulo={idTitulo} rotuloFechar="Fechar detalhe" chave={numero}>
         {recurso.status === 'carregando' && (
           <div className="mt-20">
             <h2 id={idTitulo} className="sr-only">
@@ -211,13 +188,13 @@ export function DetalhePainel() {
             key={numero}
             detalhe={recurso.dados}
             idTitulo={idTitulo}
+            avisoInicial={avisoInicial}
             aoGravar={() => {
               recurso.atualizar();
               contexto?.atualizarLista();
             }}
           />
         )}
-      </aside>
-    </div>
+    </PainelLateral>
   );
 }

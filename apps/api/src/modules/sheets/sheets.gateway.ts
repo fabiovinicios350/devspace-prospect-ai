@@ -20,6 +20,19 @@ export interface GravacaoCelulas {
 }
 
 /**
+ * Copia células seguidas de uma linha para outra, como o "colar especial" da planilha:
+ * `formulas` cola só as fórmulas (com as referências ajustadas à linha nova); `formato` cola
+ * só a formatação e a validação. `colunas` = [primeira, última], 0 = coluna A.
+ */
+export interface CopiaLinha {
+  aba: string;
+  deLinha: number;
+  paraLinha: number;
+  colunas: [number, number];
+  colar: 'formulas' | 'formato';
+}
+
+/**
  * A única peça que fala com a Sheets API. Tudo acima dela trabalha com linhas de texto,
  * e os testes usam um dublê desta interface, sem acessar a planilha real.
  */
@@ -29,7 +42,7 @@ export interface SheetsGateway {
    * Grava tudo numa única chamada `spreadsheets.batchUpdate`: ou entra tudo, ou nada.
    * Gravar de novo as mesmas células dá o mesmo resultado, então a nova tentativa é segura.
    */
-  gravar(gravacoes: GravacaoCelulas[]): Promise<void>;
+  gravar(gravacoes: GravacaoCelulas[], copias?: CopiaLinha[]): Promise<void>;
 }
 
 /** Valor da API para uma célula (exportado para teste). */
@@ -71,8 +84,8 @@ export function criarSheetsGoogle(config: Config): SheetsGateway {
       );
     },
 
-    async gravar(gravacoes) {
-      if (gravacoes.length === 0) return;
+    async gravar(gravacoes, copias = []) {
+      if (gravacoes.length === 0 && copias.length === 0) return;
       // As abas são gravadas pelo ID numérico (sheetId), lido a cada gravação: é uma chamada
       // leve e evita gravar na aba errada se alguém renomear ou recriar uma aba.
       const { data } = await api.spreadsheets.get(
@@ -82,18 +95,40 @@ export function criarSheetsGoogle(config: Config): SheetsGateway {
       const abas = new Map(
         (data.sheets ?? []).map((s) => [s.properties?.title ?? '', s.properties ?? {}] as const),
       );
-
-      const requests: sheets_v4.Schema$Request[] = [];
       const linhasNecessarias = new Map<number, { atual: number; necessaria: number }>();
-      for (const g of gravacoes) {
-        const aba = abas.get(g.aba);
+      function abaPronta(titulo: string, ateLinha: number): number {
+        const aba = abas.get(titulo);
         const sheetId = aba?.sheetId;
         if (sheetId === undefined || sheetId === null) {
-          throw Object.assign(new Error(`aba não encontrada: ${g.aba}`), { status: 404 });
+          throw Object.assign(new Error(`aba não encontrada: ${titulo}`), { status: 404 });
         }
         const atual = aba?.gridProperties?.rowCount ?? 0;
         const anterior = linhasNecessarias.get(sheetId)?.necessaria ?? 0;
-        linhasNecessarias.set(sheetId, { atual, necessaria: Math.max(anterior, g.linha) });
+        linhasNecessarias.set(sheetId, { atual, necessaria: Math.max(anterior, ateLinha) });
+        return sheetId;
+      }
+
+      const requests: sheets_v4.Schema$Request[] = [];
+      for (const c of copias) {
+        const sheetId = abaPronta(c.aba, Math.max(c.deLinha, c.paraLinha));
+        const faixa = (linha: number) => ({
+          sheetId,
+          startRowIndex: linha - 1,
+          endRowIndex: linha,
+          startColumnIndex: c.colunas[0],
+          endColumnIndex: c.colunas[1] + 1,
+        });
+        requests.push({
+          copyPaste: {
+            source: faixa(c.deLinha),
+            destination: faixa(c.paraLinha),
+            pasteType: c.colar === 'formulas' ? 'PASTE_FORMULA' : 'PASTE_FORMAT',
+            pasteOrientation: 'NORMAL',
+          },
+        });
+      }
+      for (const g of gravacoes) {
+        const sheetId = abaPronta(g.aba, g.linha);
         requests.push({
           updateCells: {
             start: { sheetId, rowIndex: g.linha - 1, columnIndex: g.coluna },
