@@ -1,4 +1,5 @@
 import { Copy, MapPin } from 'lucide-react';
+import { Link, useLocation, useNavigate } from 'react-router';
 import type { Empresa } from '../../api/tipos';
 import { SeloNaoContatar, SeloStatus } from '../../components/SeloStatus';
 import { iniciais, textoPrazo } from './formato';
@@ -7,8 +8,11 @@ const CABECALHOS = ['Empresa', 'Cidade', 'Status', 'Oportunidade', 'Pts', 'Próx
 
 function Linha({ empresa }: { empresa: Empresa }) {
   const atrasado = empresa.prazo?.situacao === 'atrasado';
+  const { search } = useLocation();
+  const navigate = useNavigate();
+  const destino = { pathname: '/empresas/' + empresa.id, search };
   return (
-    <tr className="border-t border-line">
+    <tr className="cursor-pointer border-t border-line hover:bg-surface-2" onClick={() => navigate(destino)}>
       <td className="py-3.5 pl-5 pr-4">
         <div className="flex items-center gap-3">
           <span
@@ -18,7 +22,13 @@ function Linha({ empresa }: { empresa: Empresa }) {
             {iniciais(empresa.empresa)}
           </span>
           <div className="min-w-0">
-            <p className="truncate font-semibold text-ink">{empresa.empresa}</p>
+            <Link
+              to={destino}
+              onClick={(e) => e.stopPropagation()}
+              className="block truncate font-semibold text-ink hover:underline"
+            >
+              {empresa.empresa}
+            </Link>
             <p className="truncate text-sm text-muted">{empresa.segmento}</p>
             {empresa.duplicidade && (
               <p className="mt-0.5 inline-flex items-center gap-1 text-xs text-ink-2">

@@ -103,3 +103,22 @@ export function intervaloHistorico(): string {
 export function normalizarCabecalho(texto: string): string {
   return texto.replace(/\s+/g, ' ').trim();
 }
+
+export const ABA_ESTRATEGIA = 'Estratégia comercial';
+/** Cabeçalho da tabela de estratégias; depois dela vêm os "Princípios da abordagem". */
+export const LINHA_CABECALHO_ESTRATEGIA = 4;
+
+export const COLUNAS_ESTRATEGIA = [
+  { letra: 'A', cabecalho: 'Segmento', campo: 'segmento' },
+  { letra: 'B', cabecalho: 'Problemas digitais mais comuns', campo: 'problemas' },
+  { letra: 'C', cabecalho: 'Soluções que podem ser oferecidas', campo: 'solucoes' },
+  { letra: 'D', cabecalho: 'Benefícios a destacar', campo: 'beneficios' },
+  { letra: 'E', cabecalho: 'Argumento para iniciar a conversa', campo: 'argumento' },
+  { letra: 'F', cabecalho: 'Exemplo de abordagem consultiva', campo: 'exemplo' },
+] as const satisfies readonly Coluna<string>[];
+
+export type CampoEstrategia = (typeof COLUNAS_ESTRATEGIA)[number]['campo'];
+
+export function intervaloEstrategia(): string {
+  return `'${ABA_ESTRATEGIA}'!A${LINHA_CABECALHO_ESTRATEGIA}:F`;
+}

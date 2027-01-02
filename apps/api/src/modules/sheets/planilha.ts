@@ -2,15 +2,20 @@ import type { FastifyBaseLogger } from 'fastify';
 import { AppError, resumirErro } from '../../shared/errors.js';
 import {
   ABA_BASE,
+  ABA_ESTRATEGIA,
   ABA_HISTORICO,
   COLUNAS_BASE,
+  COLUNAS_ESTRATEGIA,
   COLUNAS_HISTORICO,
   intervaloBase,
+  intervaloEstrategia,
   intervaloHistorico,
   LINHA_CABECALHO_BASE,
+  LINHA_CABECALHO_ESTRATEGIA,
   LINHA_CABECALHO_HISTORICO,
   normalizarCabecalho,
   type CampoBase,
+  type CampoEstrategia,
   type CampoHistorico,
   type Coluna,
 } from './colunas.js';
@@ -42,9 +47,19 @@ export interface LeituraBase {
   linhasIgnoradas: number[];
 }
 
+/** Estratégia comercial de um segmento (aba Estratégia comercial). */
+export type Estrategia = Record<CampoEstrategia, string>;
+
+export interface LeituraEstrategia {
+  estrategias: Estrategia[];
+  /** "Princípios da abordagem", sem o marcador ▸. */
+  principios: string[];
+}
+
 export interface Planilha {
   lerBase(): Promise<LeituraBase>;
   lerHistorico(): Promise<RegistroHistorico[]>;
+  lerEstrategia(): Promise<LeituraEstrategia>;
 }
 
 export interface OpcoesPlanilha {
@@ -157,6 +172,34 @@ export function converterHistorico(linhas: Linhas): RegistroHistorico[] {
   return registros;
 }
 
+/**
+ * A tabela de estratégias vai até a primeira linha de uma célula só ("Princípios da
+ * abordagem"); as linhas seguintes com texto são os princípios.
+ */
+export function converterEstrategia(linhas: Linhas): LeituraEstrategia {
+  const [cabecalho, ...dados] = linhas;
+  conferirCabecalho(ABA_ESTRATEGIA, LINHA_CABECALHO_ESTRATEGIA, COLUNAS_ESTRATEGIA, cabecalho);
+
+  const estrategias: Estrategia[] = [];
+  const principios: string[] = [];
+  let naTabela = true;
+  for (const linha of dados) {
+    const preenchidas = linha.filter((c) => c.trim() !== '').length;
+    if (preenchidas === 0) continue;
+    if (naTabela && preenchidas === 1 && (linha[0] ?? '').trim() !== '' && linha.length <= 1) {
+      naTabela = false;
+      continue;
+    }
+    if (naTabela) {
+      const estrategia = celulas(COLUNAS_ESTRATEGIA, linha);
+      if (estrategia.segmento !== '') estrategias.push(estrategia);
+    } else {
+      principios.push((linha[0] ?? '').replace(/^[▸•\-\s]+/u, '').trim());
+    }
+  }
+  return { estrategias, principios: principios.filter(Boolean) };
+}
+
 // ---------- falhas ----------
 
 /** Converte a falha da Sheets API na mensagem que a tela vai mostrar. */
@@ -225,6 +268,9 @@ export function criarPlanilha(gateway: SheetsGateway, opcoes: OpcoesPlanilha): P
     },
     async lerHistorico() {
       return converterHistorico(await lerComCache(intervaloHistorico()));
+    },
+    async lerEstrategia() {
+      return converterEstrategia(await lerComCache(intervaloEstrategia()));
     },
   };
 }

@@ -7,7 +7,11 @@ export type EstadoRecurso<T> =
   | { status: 'ok'; dados: T };
 
 /** Carrega um recurso da API com os estados carregando, erro e ok, e permite recarregar. */
-export function useRecurso<T>(carregar: () => Promise<T>): EstadoRecurso<T> & { recarregar: () => void } {
+/** `chave`: quando muda, recarrega (ex.: o ID da empresa). */
+export function useRecurso<T>(
+  carregar: () => Promise<T>,
+  chave: unknown = null,
+): EstadoRecurso<T> & { recarregar: () => void } {
   const [estado, setEstado] = useState<EstadoRecurso<T>>({ status: 'carregando' });
   const [versao, setVersao] = useState(0);
 
@@ -26,7 +30,7 @@ export function useRecurso<T>(carregar: () => Promise<T>): EstadoRecurso<T> & { 
     return () => {
       ativo = false;
     };
-  }, [versao]);
+  }, [versao, chave]);
 
   const recarregar = useCallback(() => setVersao((v) => v + 1), []);
   return { ...estado, recarregar };

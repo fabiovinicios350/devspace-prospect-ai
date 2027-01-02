@@ -1,5 +1,5 @@
 import { useMemo } from 'react';
-import { useSearchParams } from 'react-router';
+import { Outlet, useSearchParams } from 'react-router';
 import { api } from '../../api/cliente';
 import type { RespostaEmpresas } from '../../api/tipos';
 import { useRecurso } from '../../api/useRecurso';
@@ -101,6 +101,7 @@ export function EmpresasPage() {
         </div>
       )}
       {recurso.status === 'ok' && <Lista dados={recurso.dados} />}
+      <Outlet />
     </section>
   );
 }

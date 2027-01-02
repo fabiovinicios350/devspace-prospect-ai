@@ -1,4 +1,4 @@
-import type { Empresa } from '../api/tipos';
+import type { DetalheEmpresa, Empresa } from '../api/tipos';
 
 /** Empresa fictícia para testes. */
 export function empresaFicticia(parcial: Partial<Empresa> = {}): Empresa {
@@ -7,25 +7,56 @@ export function empresaFicticia(parcial: Partial<Empresa> = {}): Empresa {
     id: 1,
     empresa: 'Padaria Exemplo',
     status: 'Não abordado',
+    ultimoContato: '',
+    proximaAcao: '',
+    pontuacao: 50,
+    classificacao: 'Prioridade alta',
     segmento: 'Padaria',
     grupoSegmento: 'Comércio e outros',
     cidade: 'Cidade Fictícia',
     bairro: 'Centro',
-    classificacao: 'Prioridade alta',
+    endereco: 'Rua Fictícia, 100',
     telefone: '',
+    whatsappAnalise: '',
+    site: '',
+    instagram: '',
+    facebook: '',
+    googleMaps: '',
     presencaDigital: 'Presença digital básica',
-    lote: 'Lote 1',
-    solucaoCategoria: 'Landing Page',
     oportunidade: 'Texto fictício',
-    pontuacao: 50,
+    solucaoCategoria: 'Landing Page',
+    solucaoRecomendada: '',
+    justificativa: '',
+    beneficio: '',
+    evidencias: '',
+    notaGoogle: '',
+    numeroAvaliacoes: '',
+    fonte: 'Google Maps',
+    dataVerificacao: '',
+    lote: 'Lote 1',
+    anotacoes: '',
     numeroWhatsapp: '',
-    naoContatar: false,
+    contatoAtual: '',
+    dataProspeccao: '',
+    ultimaAcao: '',
     dataProximoContato: '',
+    naoContatar: false,
     atualizadoEm: '',
     prazo: null,
     grupo: 'nao-abordadas',
     comecarPorAqui: false,
     duplicidade: null,
+    ...parcial,
+  };
+}
+
+export function detalheFicticio(parcial: Partial<DetalheEmpresa> = {}): DetalheEmpresa {
+  return {
+    empresa: empresaFicticia(),
+    historico: [],
+    contatosAnteriores: [],
+    estrategia: null,
+    principios: [],
     ...parcial,
   };
 }

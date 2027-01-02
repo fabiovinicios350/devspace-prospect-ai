@@ -1,4 +1,4 @@
-import type { CorpoErro, RespostaEmpresas, RespostaMe } from './tipos';
+import type { CorpoErro, DetalheEmpresa, RespostaEmpresas, RespostaMe } from './tipos';
 
 export class ErroApi extends Error {
   constructor(
@@ -53,5 +53,6 @@ async function pedir<T>(caminho: string, init: RequestInit = {}): Promise<T> {
 export const api = {
   me: () => pedir<RespostaMe>('/api/me'),
   empresas: () => pedir<RespostaEmpresas>('/api/empresas'),
+  empresa: (id: number) => pedir<DetalheEmpresa>(`/api/empresas/${id}`),
   sair: () => pedir<void>('/auth/logout', { method: 'POST' }),
 };
