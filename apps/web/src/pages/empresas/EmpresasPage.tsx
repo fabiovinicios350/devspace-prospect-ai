@@ -1,7 +1,8 @@
 import { useMemo } from 'react';
-import { Outlet, useSearchParams } from 'react-router';
+import { Plus } from 'lucide-react';
+import { Link, Outlet, useSearchParams } from 'react-router';
 import { api } from '../../api/cliente';
-import type { RespostaEmpresas } from '../../api/tipos';
+import type { Empresa, RespostaEmpresas } from '../../api/tipos';
 import { useRecurso } from '../../api/useRecurso';
 import { Carregando, EstadoErro, EstadoVazio } from '../../components/Estados';
 import { Abas } from './Abas';
@@ -14,6 +15,8 @@ import { TabelaEmpresas } from './TabelaEmpresas';
 export interface ContextoEmpresas {
   /** Busca a lista de novo sem tirá-la da tela (depois de uma gravação). */
   atualizarLista: () => void;
+  /** Empresas já carregadas (sugestões de cidade, segmento e lote no cadastro). */
+  empresas: Empresa[];
 }
 
 function Lista({ dados }: { dados: RespostaEmpresas }) {
@@ -83,10 +86,12 @@ function Lista({ dados }: { dados: RespostaEmpresas }) {
 
 export function EmpresasPage() {
   const recurso = useRecurso(api.empresas);
+  const [params] = useSearchParams();
 
   return (
     <section>
-      <header className="mb-6">
+      <header className="mb-6 flex items-start justify-between gap-4">
+        <div>
         <h1 className="flex items-baseline gap-2 text-[28px] font-bold tracking-tight text-ink">
           Empresas
           {recurso.status === 'ok' && (
@@ -94,6 +99,14 @@ export function EmpresasPage() {
           )}
         </h1>
         <p className="text-muted">Base de leads da planilha, ordenada por pontuação</p>
+        </div>
+        <Link
+          to={{ pathname: '/empresas/nova', search: params.toString() }}
+          className="inline-flex shrink-0 items-center gap-2 rounded-pill bg-primary px-4 py-2 text-sm font-semibold text-on-primary hover:bg-primary-hover"
+        >
+          <Plus aria-hidden className="size-4" />
+          Nova empresa
+        </Link>
       </header>
 
       {recurso.status === 'carregando' && (
@@ -107,7 +120,14 @@ export function EmpresasPage() {
         </div>
       )}
       {recurso.status === 'ok' && <Lista dados={recurso.dados} />}
-      <Outlet context={{ atualizarLista: recurso.atualizar } satisfies ContextoEmpresas} />
+      <Outlet
+        context={
+          {
+            atualizarLista: recurso.atualizar,
+            empresas: recurso.status === 'ok' ? recurso.dados.empresas : [],
+          } satisfies ContextoEmpresas
+        }
+      />
     </section>
   );
 }
