@@ -27,3 +27,27 @@ export function textoPrazo(prazo: Prazo | null): string {
   const [, mes, dia] = prazo.data.split('-');
   return `${dia}/${mes}`;
 }
+
+/**
+ * Telefone mascarado para o cabeçalho do detalhe: "(19) 9····-412".
+ * Aceita o Número WhatsApp (55 + DDD + número) ou o telefone como a planilha mostra.
+ */
+export function mascararTelefone(numero: string): string {
+  let digitos = numero.replace(/\D/g, '');
+  if (digitos.length >= 12 && digitos.startsWith('55')) digitos = digitos.slice(2);
+  if (digitos.length < 10) return digitos ? `····${digitos.slice(-3)}` : '';
+  const ddd = digitos.slice(0, 2);
+  const resto = digitos.slice(2);
+  return `(${ddd}) ${resto[0]}····-${resto.slice(-3)}`;
+}
+
+/** Só devolve o endereço se for http(s): texto da planilha nunca vira link perigoso. */
+export function linkSeguro(texto: string): string | null {
+  const valor = texto.trim();
+  if (!/^https?:\/\//i.test(valor)) return null;
+  try {
+    return new URL(valor).href;
+  } catch {
+    return null;
+  }
+}

@@ -1,9 +1,12 @@
 import {
   COLUNAS_BASE,
+  COLUNAS_ESTRATEGIA,
   COLUNAS_HISTORICO,
   intervaloBase,
+  intervaloEstrategia,
   intervaloHistorico,
   type CampoBase,
+  type CampoEstrategia,
   type CampoHistorico,
   type Coluna,
 } from '../modules/sheets/colunas.js';
@@ -30,6 +33,7 @@ export const linhaHistorico = (v: Partial<Record<CampoHistorico, string>>) => li
 export class SheetsFake implements SheetsGateway {
   base: Linhas = [cabecalhoBase()];
   historico: Linhas = [cabecalhoHistorico()];
+  estrategia: Linhas = [cabecalhoEstrategia()];
   falhas: unknown[] = [];
   chamadas = 0;
 
@@ -40,6 +44,7 @@ export class SheetsFake implements SheetsGateway {
     return intervalos.map((intervalo) => {
       if (intervalo === intervaloBase()) return this.base;
       if (intervalo === intervaloHistorico()) return this.historico;
+      if (intervalo === intervaloEstrategia()) return this.estrategia;
       throw new Error(`intervalo inesperado: ${intervalo}`);
     });
   }
@@ -49,3 +54,6 @@ export class SheetsFake implements SheetsGateway {
 export function erroHttp(status: number): Error {
   return Object.assign(new Error(`HTTP ${status}`), { status, code: status });
 }
+
+export const cabecalhoEstrategia = () => cabecalho(COLUNAS_ESTRATEGIA);
+export const linhaEstrategia = (v: Partial<Record<CampoEstrategia, string>>) => linha(COLUNAS_ESTRATEGIA, v);

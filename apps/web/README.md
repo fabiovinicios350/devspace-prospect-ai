@@ -30,7 +30,8 @@ src/
     useRecurso.ts        estados carregando, erro e ok, com recarregar
   components/            Layout (menu lateral), SeloStatus, estados de carregando, erro e vazio
   pages/
-    empresas/            tela Empresas (lista) e formatação
+    empresas/            tela Empresas: lista, abas, busca e filtros (filtros.ts, na URL)
+      detalhe/           painel lateral /empresas/:id com as abas Dados, Análise e Histórico
     EmBreve.tsx          Painel e Em andamento, até a F4
   test/                  configuração dos testes e dados fictícios
 ```

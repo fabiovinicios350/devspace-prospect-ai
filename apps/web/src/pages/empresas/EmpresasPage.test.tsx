@@ -125,7 +125,7 @@ describe('EmpresasPage: abas, busca e filtros', () => {
     });
 
   function nomesVisiveis() {
-    return screen.getAllByRole('row').slice(1).map((linha) => linha.querySelector('p')?.textContent);
+    return screen.getAllByRole('row').slice(1).map((linha) => linha.querySelector('a')?.textContent);
   }
 
   it('abas mostram contagens e filtram', async () => {

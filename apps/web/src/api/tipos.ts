@@ -20,25 +20,46 @@ export interface Duplicidade {
   porNome: number[];
 }
 
+/** Uma linha da Base de leads, como a planilha mostra, mais o que a API calcula. */
 export interface Empresa {
   linha: number;
   id: number;
   empresa: string;
   status: string;
+  ultimoContato: string;
+  proximaAcao: string;
+  pontuacao: number | null;
+  classificacao: string;
   segmento: string;
   grupoSegmento: string;
   cidade: string;
   bairro: string;
-  classificacao: string;
+  endereco: string;
   telefone: string;
+  whatsappAnalise: string;
+  site: string;
+  instagram: string;
+  facebook: string;
+  googleMaps: string;
   presencaDigital: string;
-  lote: string;
-  solucaoCategoria: string;
   oportunidade: string;
-  pontuacao: number | null;
+  solucaoCategoria: string;
+  solucaoRecomendada: string;
+  justificativa: string;
+  beneficio: string;
+  evidencias: string;
+  notaGoogle: string;
+  numeroAvaliacoes: string;
+  fonte: string;
+  dataVerificacao: string;
+  lote: string;
+  anotacoes: string;
   numeroWhatsapp: string;
-  naoContatar: boolean;
+  contatoAtual: string;
+  dataProspeccao: string;
+  ultimaAcao: string;
   dataProximoContato: string;
+  naoContatar: boolean;
   atualizadoEm: string;
   prazo: Prazo | null;
   /** Aba da tela Empresas (null = status fora dos 8). */
@@ -51,6 +72,42 @@ export interface RespostaEmpresas {
   total: number;
   empresas: Empresa[];
   linhasIgnoradas: number[];
+}
+
+export interface RegistroHistorico {
+  linha: number;
+  idRegistro: string;
+  dataHora: string;
+  idEmpresa: number | null;
+  empresa: string;
+  tipoAcao: string;
+  mensagem: string;
+  statusAnterior: string;
+  novoStatus: string;
+  contato: string;
+  telefone: string;
+  observacoes: string;
+  proximaEtapa: string;
+  dataProximoContato: string;
+  envioRegistrado: boolean;
+  registroDesfeito: string;
+}
+
+export interface Estrategia {
+  segmento: string;
+  problemas: string;
+  solucoes: string;
+  beneficios: string;
+  argumento: string;
+  exemplo: string;
+}
+
+export interface DetalheEmpresa {
+  empresa: Empresa;
+  historico: RegistroHistorico[];
+  contatosAnteriores: string[];
+  estrategia: Estrategia | null;
+  principios: string[];
 }
 
 export interface RespostaMe {

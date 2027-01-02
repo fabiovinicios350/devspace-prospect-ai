@@ -32,6 +32,7 @@ Verificação rápida:
 | `POST /auth/logout` | Origem do painel | Apaga a sessão |
 | `GET /api/me` | Sessão | E-mail da sessão atual |
 | `GET /api/empresas` | Sessão | Empresas da Base de leads (`{ total, empresas, linhasIgnoradas }`); cada empresa traz `prazo` (atrasado, hoje ou futuro, calculado no fuso de São Paulo) |
+| `GET /api/empresas/:id` | Sessão | Detalhe de uma empresa: dados, histórico (mais recente primeiro), contatos anteriores, estratégia do segmento e princípios da abordagem |
 | `GET /api/historico` | Sessão | Registros do Histórico de Prospecção (`{ total, registros }`) |
 
 Toda rota em `/api` exige sessão, exceto as listadas em `ROTAS_PUBLICAS` (`src/modules/auth/guards.ts`). Requisições que alteram dados (POST, PUT, PATCH, DELETE) só são aceitas com `Origin` igual a `APP_BASE_URL`.
