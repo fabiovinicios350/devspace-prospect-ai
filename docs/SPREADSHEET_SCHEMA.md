@@ -94,6 +94,8 @@ Tipos de ação: Saudação enviada, Responsável solicitado, Responsável confi
 4. Colunas de fórmula (F, G e Y a AE) nunca são gravadas pelo painel.
 5. O painel não ordena, não insere no meio e não apaga linhas. Empresa nova entra no fim, com ID = maior ID + 1, e as fórmulas F e G são copiadas da linha anterior.
 6. Telefones são gravados como texto.
+7. Todo texto é gravado como valor de texto (R37): nunca vira fórmula, mesmo começando com `=`, `+`, `-` ou `@`. Datas são gravadas como data no horário de São Paulo.
+8. "Atualizado em" (AS) é gravado a cada gravação do painel. Edições feitas direto na planilha não o atualizam; por isso o painel também compara os valores dos campos que vai gravar.
 
 ## 5. Ajustes necessários nas abas de fórmulas
 

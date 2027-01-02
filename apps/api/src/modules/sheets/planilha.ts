@@ -6,7 +6,9 @@ import {
   ABA_HISTORICO,
   COLUNAS_BASE,
   COLUNAS_ESTRATEGIA,
+  COLUNAS_FORMULA_BASE,
   COLUNAS_HISTORICO,
+  indiceDoCampo,
   intervaloBase,
   intervaloEstrategia,
   intervaloHistorico,
@@ -20,7 +22,7 @@ import {
   type Coluna,
 } from './colunas.js';
 import { comNovasTentativas, statusDoErro, type OpcoesNovaTentativa } from './retry.js';
-import type { Linhas, SheetsGateway } from './sheets.gateway.js';
+import type { GravacaoCelulas, Linhas, SheetsGateway, ValorCelula } from './sheets.gateway.js';
 
 type CamposTexto<C extends string, Especiais extends string> = Record<Exclude<C, Especiais>, string>;
 
@@ -56,10 +58,31 @@ export interface LeituraEstrategia {
   principios: string[];
 }
 
+export interface OpcoesLeitura {
+  /** Ignora o cache e lê a planilha agora (antes de gravar, para comparar com o que a tela leu). */
+  fresca?: boolean;
+}
+
+/** Campos a gravar numa linha da Base, localizada pelo ID numa leitura recente. */
+export interface GravacaoEmpresa {
+  linha: number;
+  campos: Partial<Record<CampoBase, ValorCelula>>;
+}
+
+/** Linha nova do Histórico. O ID do registro é gerado aqui (H-000001, H-000002...). */
+export type NovoRegistro = Partial<Record<Exclude<CampoHistorico, 'idRegistro'>, ValorCelula>>;
+
 export interface Planilha {
-  lerBase(): Promise<LeituraBase>;
-  lerHistorico(): Promise<RegistroHistorico[]>;
+  lerBase(opcoes?: OpcoesLeitura): Promise<LeituraBase>;
+  lerHistorico(opcoes?: OpcoesLeitura): Promise<RegistroHistorico[]>;
   lerEstrategia(): Promise<LeituraEstrategia>;
+  /**
+   * Roda a tarefa sem outra gravação no meio: reler, comparar e gravar acontecem em
+   * sequência. Basta uma trava local, porque o serviço tem uma instância só.
+   */
+  exclusivo<T>(tarefa: () => Promise<T>): Promise<T>;
+  /** Grava a Base e acrescenta a linha do Histórico numa única chamada: tudo ou nada. */
+  registrar(gravacao: { base: GravacaoEmpresa; historico: NovoRegistro }): Promise<{ idRegistro: string }>;
 }
 
 export interface OpcoesPlanilha {
@@ -202,8 +225,17 @@ export function converterEstrategia(linhas: Linhas): LeituraEstrategia {
 
 // ---------- falhas ----------
 
+/** Próximo ID do Histórico: maior número já usado + 1, no formato H-000001. */
+export function proximoIdRegistro(registros: RegistroHistorico[]): string {
+  const maior = registros.reduce((max, r) => {
+    const numero = /^H-(\d+)$/.exec(r.idRegistro)?.[1];
+    return numero === undefined ? max : Math.max(max, Number(numero));
+  }, 0);
+  return `H-${String(maior + 1).padStart(6, '0')}`;
+}
+
 /** Converte a falha da Sheets API na mensagem que a tela vai mostrar. */
-export function traduzirFalha(erro: unknown): AppError {
+export function traduzirFalha(erro: unknown, operacao: 'ler' | 'gravar' = 'ler'): AppError {
   if (erro instanceof AppError) return erro;
   const status = statusDoErro(erro);
   if (status === 403 || status === 404) {
@@ -216,13 +248,17 @@ export function traduzirFalha(erro: unknown): AppError {
   if (status === 429 || (status !== undefined && status >= 500)) {
     return new AppError(
       'SERVICO_INDISPONIVEL',
-      'A planilha não respondeu. Tente de novo em instantes.',
+      operacao === 'ler'
+        ? 'A planilha não respondeu. Tente de novo em instantes.'
+        : 'A planilha não respondeu e nada foi registrado. Tente de novo em instantes.',
       { cause: erro },
     );
   }
-  return new AppError('ERRO_INTERNO', 'Não foi possível ler a planilha. Tente de novo.', {
-    cause: erro,
-  });
+  const mensagem =
+    operacao === 'ler'
+      ? 'Não foi possível ler a planilha. Tente de novo.'
+      : 'Não foi possível gravar na planilha. Nada foi registrado; tente de novo.';
+  return new AppError('ERRO_INTERNO', mensagem, { cause: erro });
 }
 
 // ---------- serviço com cache ----------
@@ -247,9 +283,9 @@ export function criarPlanilha(gateway: SheetsGateway, opcoes: OpcoesPlanilha): P
   }
 
   /** Leituras iguais dentro da validade reaproveitam a mesma resposta (e a mesma chamada). */
-  function lerComCache(intervalo: string): Promise<Linhas> {
+  function lerComCache(intervalo: string, { fresca = false }: OpcoesLeitura = {}): Promise<Linhas> {
     const existente = cache.get(intervalo);
-    if (existente && existente.expiraEm > agora()) return existente.valor;
+    if (!fresca && existente && existente.expiraEm > agora()) return existente.valor;
 
     const valor = lerComFalhasTratadas(intervalo);
     cache.set(intervalo, { expiraEm: agora() + cacheMs, valor });
@@ -258,19 +294,79 @@ export function criarPlanilha(gateway: SheetsGateway, opcoes: OpcoesPlanilha): P
     return valor;
   }
 
+  let fila: Promise<unknown> = Promise.resolve();
+  function exclusivo<T>(tarefa: () => Promise<T>): Promise<T> {
+    const resultado = fila.then(tarefa, tarefa);
+    fila = resultado.catch(() => undefined);
+    return resultado;
+  }
+
+  function gravacoesDaBase({ linha, campos }: GravacaoEmpresa): GravacaoCelulas[] {
+    if (linha <= LINHA_CABECALHO_BASE) throw new AppError('ERRO_INTERNO', 'Linha da Base inválida.');
+    return Object.entries(campos).map(([campo, valor]) => {
+      const coluna = indiceDoCampo(COLUNAS_BASE, campo as CampoBase);
+      const letra = COLUNAS_BASE[coluna]?.letra ?? '';
+      // Proteção que não depende de quem chama: fórmulas e ID nunca são regravados.
+      if (COLUNAS_FORMULA_BASE.has(letra) || campo === 'id') {
+        throw new AppError('ERRO_INTERNO', `O painel não grava a coluna ${letra} da Base.`);
+      }
+      return { aba: ABA_BASE, linha, coluna, valores: [valor as ValorCelula] };
+    });
+  }
+
+  async function registrar({ base, historico }: { base: GravacaoEmpresa; historico: NovoRegistro }) {
+    const gravacoesBase = gravacoesDaBase(base);
+    const linhasHistorico = await lerComCache(intervaloHistorico(), { fresca: true });
+    const idRegistro = proximoIdRegistro(converterHistorico(linhasHistorico));
+    // A leitura vem até a última linha com conteúdo; a nova entra logo depois, no fim.
+    const linhaNova = LINHA_CABECALHO_HISTORICO + Math.max(linhasHistorico.length, 1);
+    const registro: Partial<Record<CampoHistorico, ValorCelula>> = {
+      ...historico,
+      idRegistro: { texto: idRegistro },
+    };
+    const gravacoes: GravacaoCelulas[] = [
+      ...gravacoesBase,
+      {
+        aba: ABA_HISTORICO,
+        linha: linhaNova,
+        coluna: 0,
+        valores: COLUNAS_HISTORICO.map((c) => registro[c.campo] ?? { texto: '' }),
+      },
+    ];
+
+    try {
+      // Regravar as mesmas células dá o mesmo resultado: repetir depois de uma falha é seguro.
+      await comNovasTentativas(() => gateway.gravar(gravacoes), {
+        ...novaTentativa,
+        aoTentarDeNovo: (tentativa, erro) =>
+          log.warn({ tentativa, motivo: resumirErro(erro) }, 'sheets: nova tentativa de gravação'),
+      });
+    } catch (erro) {
+      const falha = traduzirFalha(erro, 'gravar');
+      log.error({ codigo: falha.codigo, motivo: resumirErro(erro) }, 'sheets: falha na gravação');
+      throw falha;
+    } finally {
+      // Depois de gravar (ou de uma falha), a próxima leitura vem da planilha.
+      cache.clear();
+    }
+    return { idRegistro };
+  }
+
   return {
-    async lerBase() {
-      const leitura = converterBase(await lerComCache(intervaloBase()));
+    async lerBase(opcoes) {
+      const leitura = converterBase(await lerComCache(intervaloBase(), opcoes));
       if (leitura.linhasIgnoradas.length > 0) {
         log.warn({ linhas: leitura.linhasIgnoradas }, 'base: linhas sem ID válido ignoradas');
       }
       return leitura;
     },
-    async lerHistorico() {
-      return converterHistorico(await lerComCache(intervaloHistorico()));
+    async lerHistorico(opcoes) {
+      return converterHistorico(await lerComCache(intervaloHistorico(), opcoes));
     },
     async lerEstrategia() {
       return converterEstrategia(await lerComCache(intervaloEstrategia()));
     },
+    exclusivo,
+    registrar,
   };
 }

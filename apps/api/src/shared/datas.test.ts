@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { diasEntre, hojeEmSaoPaulo, lerDataPlanilha } from './datas.js';
+import { diasEntre, hojeEmSaoPaulo, lerDataPlanilha, serialPlanilha, textoDoSerial } from './datas.js';
 
 describe('hojeEmSaoPaulo', () => {
   it('usa o fuso de São Paulo, não o UTC do servidor', () => {
@@ -30,5 +30,19 @@ describe('diasEntre', () => {
     expect(diasEntre('2026-12-30', '2027-01-02')).toBe(3);
     expect(diasEntre('2027-01-02', '2026-12-30')).toBe(-3);
     expect(diasEntre('2027-01-01', '2027-01-01')).toBe(0);
+  });
+});
+
+describe('serialPlanilha', () => {
+  it('grava a hora de São Paulo como número de série da planilha', () => {
+    // 02/01/2027 00:00 em São Paulo = 03:00 UTC: série inteira (46389)
+    expect(serialPlanilha(Date.UTC(2027, 0, 2, 3, 0))).toBe((Date.UTC(2027, 0, 2) - Date.UTC(1899, 11, 30)) / 86_400_000);
+    // 02/01/2027 14:30 em São Paulo (17:30 UTC)
+    const serial = serialPlanilha(Date.UTC(2027, 0, 2, 17, 30));
+    expect(textoDoSerial(serial)).toBe('02/01/2027 14:30');
+  });
+
+  it('perto da meia-noite usa o dia de São Paulo, não o do UTC', () => {
+    expect(textoDoSerial(serialPlanilha(Date.UTC(2027, 0, 2, 2, 30)))).toBe('01/01/2027 23:30');
   });
 });

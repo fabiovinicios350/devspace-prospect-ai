@@ -3,18 +3,25 @@ import { z } from 'zod';
 import { AppError } from '../../shared/errors.js';
 import type { Planilha } from '../sheets/planilha.js';
 import { contatosAnteriores, historicoDaEmpresa, type DetalheEmpresa } from './detalhe.js';
+import { corpoEdicao, editarEmpresa, type ResultadoEdicao } from './edicao.js';
 import { montarEmpresas } from './empresas.service.js';
 import { estrategiaDoSegmento } from './estrategia-segmentos.js';
 
-export interface LeituraDeps {
+export interface EmpresasDeps {
   planilha: Planilha;
   agora: () => number;
 }
 
 const parametrosEmpresa = z.object({ id: z.coerce.number().int().positive() });
 
-/** Leitura da planilha. Protegidas pelo guarda de sessão, como toda rota /api. */
-export async function leituraRoutes(app: FastifyInstance, { planilha, agora }: LeituraDeps): Promise<void> {
+/** Leitura e edição das empresas. Protegidas pelo guarda de sessão, como toda rota /api. */
+export async function empresasRoutes(app: FastifyInstance, { planilha, agora }: EmpresasDeps): Promise<void> {
+  app.patch('/api/empresas/:id', async (request): Promise<ResultadoEdicao> => {
+    const { id } = parametrosEmpresa.parse(request.params);
+    const corpo = corpoEdicao.parse(request.body);
+    return editarEmpresa({ planilha, agora, log: request.log }, id, corpo);
+  });
+
   app.get('/api/empresas', async () => {
     const leitura = await planilha.lerBase();
     const empresas = montarEmpresas(leitura, agora());

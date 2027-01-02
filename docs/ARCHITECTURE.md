@@ -75,7 +75,7 @@ Requisitos de interface: responsivo (uso no celular), estados de carregamento, s
 - Login: verificação do token Google no backend e comparação com o e-mail permitido (variável de ambiente). Qualquer outro e-mail recebe 403.
 - Todas as rotas da API exigem sessão; proteção CSRF por SameSite e verificação de origem.
 - Logs estruturados sem nome, telefone ou mensagem de terceiros; registram ID da empresa e tipo de ação.
-- Entradas validadas com Zod; textos gravados na planilha escapados para não virarem fórmula (prefixo `'` quando começam com `=`, `+`, `-`, `@`).
+- Entradas validadas com Zod; textos gravados na planilha como valor de texto, que nunca vira fórmula (R37; substitui o prefixo `'`).
 - Planilha compartilhada só com o Fábio e com a conta de serviço.
 
 ## 7. Estrutura do repositório [APROVADO apps/web e apps/api em 15/12/2026; packages/shared ainda PROPOSTA]
