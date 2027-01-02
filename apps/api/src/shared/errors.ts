@@ -23,6 +23,8 @@ export interface CorpoErro {
   erro: {
     codigo: CodigoErro;
     mensagem: string;
+    /** Dados para a tela resolver o erro (ex.: a versão atual da empresa num conflito). */
+    detalhes?: unknown;
   };
 }
 
@@ -45,14 +47,19 @@ export class AppError extends Error {
   constructor(
     readonly codigo: CodigoErro,
     mensagem: string,
-    options?: { cause?: unknown },
+    options?: { cause?: unknown; detalhes?: unknown },
   ) {
     super(mensagem, options);
     this.name = 'AppError';
     this.statusCode = CODIGOS_ERRO[codigo];
+    this.detalhes = options?.detalhes;
   }
 
+  readonly detalhes: unknown;
+
   toBody(): CorpoErro {
-    return { erro: { codigo: this.codigo, mensagem: this.message } };
+    const erro: CorpoErro['erro'] = { codigo: this.codigo, mensagem: this.message };
+    if (this.detalhes !== undefined) erro.detalhes = this.detalhes;
+    return { erro };
   }
 }

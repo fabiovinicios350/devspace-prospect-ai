@@ -1,10 +1,19 @@
-import type { CorpoErro, DetalheEmpresa, RespostaEmpresas, RespostaMe } from './tipos';
+import type {
+  CorpoEdicao,
+  CorpoErro,
+  DetalheEmpresa,
+  RespostaEmpresas,
+  RespostaMe,
+  ResultadoEdicao,
+} from './tipos';
 
 export class ErroApi extends Error {
   constructor(
     readonly codigo: string,
     mensagem: string,
     readonly status: number,
+    /** Dados que o back-end manda para resolver o erro (ex.: a versão atual num conflito). */
+    readonly detalhes?: unknown,
   ) {
     super(mensagem);
   }
@@ -44,7 +53,9 @@ async function pedir<T>(caminho: string, init: RequestInit = {}): Promise<T> {
 
   const corpo: unknown = await resposta.json().catch(() => null);
   if (!resposta.ok) {
-    if (ehCorpoErro(corpo)) throw new ErroApi(corpo.erro.codigo, corpo.erro.mensagem, resposta.status);
+    if (ehCorpoErro(corpo)) {
+      throw new ErroApi(corpo.erro.codigo, corpo.erro.mensagem, resposta.status, corpo.erro.detalhes);
+    }
     throw new ErroApi('ERRO_INTERNO', 'Erro inesperado no servidor. Tente de novo.', resposta.status);
   }
   return corpo as T;
@@ -54,5 +65,11 @@ export const api = {
   me: () => pedir<RespostaMe>('/api/me'),
   empresas: () => pedir<RespostaEmpresas>('/api/empresas'),
   empresa: (id: number) => pedir<DetalheEmpresa>(`/api/empresas/${id}`),
+  editarEmpresa: (id: number, corpo: CorpoEdicao) =>
+    pedir<ResultadoEdicao>(`/api/empresas/${id}`, {
+      method: 'PATCH',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify(corpo),
+    }),
   sair: () => pedir<void>('/auth/logout', { method: 'POST' }),
 };

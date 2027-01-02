@@ -10,6 +10,12 @@ import { contarPorAba, escreverFiltros, filtrar, lerFiltros, temFiltroAtivo, typ
 import { ordenarPorPontuacao } from './formato';
 import { TabelaEmpresas } from './TabelaEmpresas';
 
+/** O que a lista oferece ao detalhe aberto por cima dela (rota filha). */
+export interface ContextoEmpresas {
+  /** Busca a lista de novo sem tirá-la da tela (depois de uma gravação). */
+  atualizarLista: () => void;
+}
+
 function Lista({ dados }: { dados: RespostaEmpresas }) {
   const [params, setParams] = useSearchParams();
   const filtros = lerFiltros(params);
@@ -101,7 +107,7 @@ export function EmpresasPage() {
         </div>
       )}
       {recurso.status === 'ok' && <Lista dados={recurso.dados} />}
-      <Outlet />
+      <Outlet context={{ atualizarLista: recurso.atualizar } satisfies ContextoEmpresas} />
     </section>
   );
 }

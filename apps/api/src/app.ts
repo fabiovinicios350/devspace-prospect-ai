@@ -5,7 +5,7 @@ import type { Config } from './config/env.js';
 import { authRoutes } from './modules/auth/auth.routes.js';
 import { criarGoogleOidc, type GoogleOidc } from './modules/auth/google-oidc.js';
 import { registerGuards } from './modules/auth/guards.js';
-import { leituraRoutes } from './modules/empresas/empresas.routes.js';
+import { empresasRoutes } from './modules/empresas/empresas.routes.js';
 import { healthRoutes } from './modules/health/health.routes.js';
 import { criarPlanilha } from './modules/sheets/planilha.js';
 import type { OpcoesNovaTentativa } from './modules/sheets/retry.js';
@@ -63,7 +63,7 @@ export function buildApp({
     google: google ?? criarGoogleOidc(config),
     agora,
   });
-  app.register(leituraRoutes, { planilha, agora });
+  app.register(empresasRoutes, { planilha, agora });
 
   return app;
 }

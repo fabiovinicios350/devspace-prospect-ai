@@ -115,5 +115,32 @@ export interface RespostaMe {
 }
 
 export interface CorpoErro {
-  erro: { codigo: string; mensagem: string };
+  erro: { codigo: string; mensagem: string; detalhes?: unknown };
+}
+
+/** Campos que o botão Editar pode mudar (o back-end recusa os demais). */
+export type CampoEditavel =
+  | 'empresa'
+  | 'contatoAtual'
+  | 'numeroWhatsapp'
+  | 'telefone'
+  | 'segmento'
+  | 'grupoSegmento'
+  | 'endereco'
+  | 'bairro'
+  | 'cidade'
+  | 'anotacoes'
+  | 'fonte';
+
+/** PATCH /api/empresas/:id: o "Atualizado em" lido e, por campo mudado, o valor visto e o novo. */
+export interface CorpoEdicao {
+  atualizadoEm: string;
+  alteracoes: Partial<Record<CampoEditavel, { antes: string; depois: string }>>;
+}
+
+export type ResultadoEdicao = { gravado: false } | { gravado: true; idRegistro: string };
+
+/** Detalhes do erro CONFLITO: a empresa como está agora na planilha. */
+export interface DetalhesConflito {
+  atual?: Empresa;
 }

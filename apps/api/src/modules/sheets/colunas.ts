@@ -122,3 +122,13 @@ export type CampoEstrategia = (typeof COLUNAS_ESTRATEGIA)[number]['campo'];
 export function intervaloEstrategia(): string {
   return `'${ABA_ESTRATEGIA}'!A${LINHA_CABECALHO_ESTRATEGIA}:F`;
 }
+
+/** Colunas de fórmula da Base (F, G e Y a AE): o painel nunca grava nelas. */
+export const COLUNAS_FORMULA_BASE: ReadonlySet<string> = new Set(['F', 'G', 'Y', 'Z', 'AA', 'AB', 'AC', 'AD', 'AE']);
+
+/** Índice da coluna de um campo (0 = coluna A). */
+export function indiceDoCampo<C extends string>(colunas: readonly Coluna<C>[], campo: C): number {
+  const indice = colunas.findIndex((c) => c.campo === campo);
+  if (indice < 0) throw new Error(`campo sem coluna: ${campo}`);
+  return indice;
+}

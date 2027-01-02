@@ -41,3 +41,45 @@ export function lerDataPlanilha(texto: string): string | null {
 export function diasEntre(de: string, ate: string): number {
   return Math.round((Date.parse(`${ate}T00:00:00Z`) - Date.parse(`${de}T00:00:00Z`)) / 86_400_000);
 }
+
+const formatoDataHora = new Intl.DateTimeFormat('en-CA', {
+  timeZone: FUSO,
+  year: 'numeric',
+  month: '2-digit',
+  day: '2-digit',
+  hour: '2-digit',
+  minute: '2-digit',
+  second: '2-digit',
+  hourCycle: 'h23',
+});
+
+function partesEmSaoPaulo(agora: number): Record<'year' | 'month' | 'day' | 'hour' | 'minute' | 'second', number> {
+  const partes = Object.fromEntries(
+    formatoDataHora.formatToParts(new Date(agora)).map((p) => [p.type, Number(p.value)]),
+  );
+  return partes as Record<'year' | 'month' | 'day' | 'hour' | 'minute' | 'second', number>;
+}
+
+/** Dia zero das datas da planilha (Google Sheets e Excel): 30/12/1899. */
+const DIA_ZERO_PLANILHA = Date.UTC(1899, 11, 30);
+
+/**
+ * Data e hora de São Paulo como número de série da planilha (dias desde 30/12/1899, com a
+ * hora como fração). Gravado assim, vale a mesma data seja qual for o fuso ou o idioma da
+ * planilha; a formatação da coluna (dd/mm/aaaa hh:mm) cuida da exibição.
+ */
+export function serialPlanilha(agora: number): number {
+  const p = partesEmSaoPaulo(agora);
+  const relogioLocal = Date.UTC(p.year, p.month - 1, p.day, p.hour, p.minute, p.second);
+  return (relogioLocal - DIA_ZERO_PLANILHA) / 86_400_000;
+}
+
+/** Número de série da planilha como "dd/mm/aaaa hh:mm" (como a planilha mostra). */
+export function textoDoSerial(serial: number): string {
+  const data = new Date(DIA_ZERO_PLANILHA + Math.round(serial * 86_400_000));
+  const dois = (n: number) => String(n).padStart(2, '0');
+  return (
+    `${dois(data.getUTCDate())}/${dois(data.getUTCMonth() + 1)}/${data.getUTCFullYear()} ` +
+    `${dois(data.getUTCHours())}:${dois(data.getUTCMinutes())}`
+  );
+}

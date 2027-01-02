@@ -1,8 +1,9 @@
-import { CalendarClock, Phone, UserRound, X } from 'lucide-react';
+import { CalendarClock, CheckCircle2, Phone, UserRound, X } from 'lucide-react';
 import { useEffect, useId, useRef, useState } from 'react';
-import { useLocation, useNavigate, useParams } from 'react-router';
+import { useLocation, useNavigate, useOutletContext, useParams } from 'react-router';
 import { api } from '../../../api/cliente';
-import type { DetalheEmpresa } from '../../../api/tipos';
+import type { DetalheEmpresa, ResultadoEdicao } from '../../../api/tipos';
+import type { ContextoEmpresas } from '../EmpresasPage';
 import { useRecurso } from '../../../api/useRecurso';
 import { Carregando, EstadoErro } from '../../../components/Estados';
 import { SeloNaoContatar, SeloStatus } from '../../../components/SeloStatus';
@@ -73,8 +74,27 @@ function Cabecalho({ detalhe, idTitulo }: { detalhe: DetalheEmpresa; idTitulo: s
   );
 }
 
-function Conteudo({ detalhe, idTitulo }: { detalhe: DetalheEmpresa; idTitulo: string }) {
+function Conteudo({
+  detalhe,
+  idTitulo,
+  aoGravar,
+}: {
+  detalhe: DetalheEmpresa;
+  idTitulo: string;
+  /** Depois de gravar: lê a empresa e a lista de novo, sem tirá-las da tela. */
+  aoGravar: () => void;
+}) {
   const [aba, setAba] = useState<Aba>('dados');
+  const [aviso, setAviso] = useState<string | null>(null);
+
+  const aoSalvar = (resultado: ResultadoEdicao) => {
+    if (resultado.gravado) {
+      setAviso(`Dados salvos na planilha (registro ${resultado.idRegistro}).`);
+      aoGravar();
+    } else {
+      setAviso('Nada mudou: nenhum dado foi gravado.');
+    }
+  };
   const abas: { id: Aba; rotulo: string; contagem?: number }[] = [
     { id: 'dados', rotulo: 'Dados' },
     { id: 'analise', rotulo: 'Análise' },
@@ -105,7 +125,25 @@ function Conteudo({ detalhe, idTitulo }: { detalhe: DetalheEmpresa; idTitulo: st
         </div>
       </div>
       <div role="tabpanel" className="flex-1 overflow-y-auto px-7 py-6">
-        {aba === 'dados' && <AbaDados detalhe={detalhe} />}
+        {aviso && (
+          <p
+            role="status"
+            className="mb-5 flex items-center gap-2 rounded-md bg-success-bg px-4 py-3 text-sm font-medium text-success"
+          >
+            <CheckCircle2 aria-hidden className="size-4 shrink-0" />
+            {aviso}
+          </p>
+        )}
+        {aba === 'dados' && (
+          <AbaDados
+            detalhe={detalhe}
+            aoSalvar={aoSalvar}
+            aoRecarregar={() => {
+              setAviso(null);
+              aoGravar();
+            }}
+          />
+        )}
         {aba === 'analise' && <AbaAnalise detalhe={detalhe} />}
         {aba === 'historico' && <AbaHistorico historico={detalhe.historico} />}
       </div>
@@ -122,6 +160,8 @@ export function DetalhePainel() {
   const idTitulo = useId();
   const fechar = useRef<HTMLButtonElement>(null);
   const recurso = useRecurso(() => api.empresa(numero), numero);
+  // Aberto por cima da lista (rota filha de /empresas): avisa a lista quando algo é gravado.
+  const contexto = useOutletContext<ContextoEmpresas | undefined>();
 
   const voltar = () => navigate({ pathname: '/empresas', search });
 
@@ -166,7 +206,17 @@ export function DetalhePainel() {
             <EstadoErro erro={recurso.erro} aoTentarDeNovo={recurso.recarregar} />
           </div>
         )}
-        {recurso.status === 'ok' && <Conteudo key={numero} detalhe={recurso.dados} idTitulo={idTitulo} />}
+        {recurso.status === 'ok' && (
+          <Conteudo
+            key={numero}
+            detalhe={recurso.dados}
+            idTitulo={idTitulo}
+            aoGravar={() => {
+              recurso.atualizar();
+              contexto?.atualizarLista();
+            }}
+          />
+        )}
       </aside>
     </div>
   );

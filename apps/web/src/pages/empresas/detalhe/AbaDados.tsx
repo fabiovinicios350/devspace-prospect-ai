@@ -1,10 +1,50 @@
-import type { DetalheEmpresa } from '../../../api/tipos';
+import { Pencil } from 'lucide-react';
+import { useState } from 'react';
+import type { DetalheEmpresa, ResultadoEdicao } from '../../../api/tipos';
 import { Campo, LinkOuTexto, Secao } from './Campo';
+import { FormularioDados } from './FormularioDados';
 
-export function AbaDados({ detalhe }: { detalhe: DetalheEmpresa }) {
+export function AbaDados({
+  detalhe,
+  aoSalvar,
+  aoRecarregar,
+}: {
+  detalhe: DetalheEmpresa;
+  aoSalvar: (resultado: ResultadoEdicao) => void;
+  aoRecarregar: () => void;
+}) {
   const { empresa, contatosAnteriores } = detalhe;
+  const [editando, setEditando] = useState(false);
+
+  if (editando) {
+    return (
+      <FormularioDados
+        empresa={empresa}
+        aoCancelar={() => setEditando(false)}
+        aoSalvar={(resultado) => {
+          setEditando(false);
+          aoSalvar(resultado);
+        }}
+        aoRecarregar={() => {
+          setEditando(false);
+          aoRecarregar();
+        }}
+      />
+    );
+  }
+
   return (
     <>
+      <div className="-mt-1 mb-2 flex justify-end">
+        <button
+          type="button"
+          onClick={() => setEditando(true)}
+          className="inline-flex items-center gap-2 rounded-md border border-line px-3 py-1.5 text-sm font-semibold text-ink-2 hover:border-ink-2"
+        >
+          <Pencil aria-hidden className="size-4" />
+          Editar
+        </button>
+      </div>
       <Secao titulo="Contato">
         <Campo rotulo="Contato atual">{empresa.contatoAtual}</Campo>
         <Campo rotulo="Contatos anteriores">{contatosAnteriores.join(', ')}</Campo>

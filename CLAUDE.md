@@ -108,7 +108,7 @@ Detalhes: `docs/ARCHITECTURE.md` e `docs/INTEGRATIONS.md`.
 - **Base de leads**: uma linha por empresa. Cabeçalho na linha 4, dados a partir da linha 5. ID na coluna A, Status na C. Colunas A a AL são as originais (dados, análise, fórmulas de pontuação). Colunas AM a AS foram criadas para o painel: Número WhatsApp, Contato atual, Data de prospecção, Última ação, Data do próximo contato (= prazo de retorno), Não contatar, Atualizado em.
 - **Histórico de Prospecção**: uma linha por ação, colunas A a O, **só inclusão**. Tipos de ação fechados (lista em `SPREADSHEET_SCHEMA.md` §3).
 - **Estratégia comercial**: só leitura, mostrada como apoio no detalhe da empresa.
-- Regras de gravação: localizar a linha sempre pelo ID; reler e comparar "Atualizado em" antes de gravar (se mudou, mostrar a diferença e não sobrescrever); nunca gravar colunas de fórmula (F, G, Y a AE); nunca ordenar, inserir no meio ou apagar linhas; empresa nova entra no fim com ID = maior ID + 1; telefones como texto; texto que comece com `=`, `+`, `-` ou `@` recebe o prefixo `'`.
+- Regras de gravação: localizar a linha sempre pelo ID; reler e comparar "Atualizado em" antes de gravar (se mudou, mostrar a diferença e não sobrescrever); nunca gravar colunas de fórmula (F, G, Y a AE); nunca ordenar, inserir no meio ou apagar linhas; empresa nova entra no fim com ID = maior ID + 1; telefones como texto; texto nunca vira fórmula (gravado como valor de texto, R37, o que substitui o prefixo `'`).
 - O ID da planilha **nunca** aparece no código: vem de variável de ambiente.
 
 Detalhes: `docs/SPREADSHEET_SCHEMA.md`.
